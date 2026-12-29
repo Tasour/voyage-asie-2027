@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.fr https://upload.wikimedia.org; connect-src 'self' https://*.tile.openstreetmap.fr https://en.wikipedia.org https://upload.wikimedia.org; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0d6b5b"><title>Carte du voyage · Malaisie, Thaïlande, Cambodge 2027</title>
+<style>@@LCSS@@</style><style>@@CSS@@</style></head><body>
+<div id="map"></div>
+<div class="bar"><div class="row1"><div class="brand">Asie 2027<small>3 → 29 janv. · hors-ligne</small></div><div class="sp"></div>
+<button class="ib" id="bSr" aria-label="Rechercher">🔍</button><button class="ib" id="bGps" aria-label="Ma position">📍</button><button class="ib" id="bLay" aria-label="Couches">🗂</button><button class="ib" id="bToday" aria-label="Aujourd’hui">📆</button></div>
+<div id="chips"></div></div>
+<div style="position:fixed;z-index:450;left:8px;top:122px;display:flex;flex-direction:column;gap:4px"><button class="ib" id="zi" aria-label="Zoom avant" style="width:36px;height:36px">+</button><button class="ib" id="zo" aria-label="Zoom arrière" style="width:36px;height:36px">−</button></div>
+<div id="lay"><b>Couches</b><div id="layl"></div><div style="margin-top:8px"><button class="bt s" id="bCache">Mettre en cache la zone visible</button><div class="m">Tuiles en cache : <span id="cn">…</span></div></div>
+<div class="leg-k"><span><i style="border-color:#e5342b"></i>A</span><span><i style="border-color:#f08c00"></i>B</span><span><i style="border-color:#7a8aa0"></i>C</span></div></div>
+<div id="sr"><input type="text" id="q" placeholder="Chercher un lieu (étapes + bibliothèque)"><ul id="res"></ul></div>
+<div class="badge" id="net">📴 Hors-ligne</div><div id="toast"></div>
+<aside id="panel"><div id="grab"><i></i></div><nav id="tabs"><button class="tab" data-t="day">📅 Jour</button><button class="tab" data-t="trip">🚆 Trajets</button><button class="tab" data-t="bud">💰 Budget</button><button class="tab" data-t="bor">🛂 Frontières</button><button class="tab" data-t="res">🎫 Résa</button><button class="tab" data-t="pra">🧰 Pratique</button><button class="tab" data-t="loc">🏥 Local</button></nav><div id="nx" role="status" hidden></div><div id="pc"></div></aside>
+<script>@@LJS@@</script>
+<script>window.BASE=@@BASE@@;window.LIB=@@LIB@@;window.BORDER=@@BORDER@@;window.BUF50=@@B50@@;window.BUF20=@@B20@@;window.NE=@@NE@@;window.SNAP=@@SNAP@@;</script>
+<script>@@DATA@@</script>
+<script>@@APP@@</script></body></html>

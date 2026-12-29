@@ -1,0 +1,116 @@
+/* Jours 1-8 : Malaisie. k: s=sommeil v=visite f=repas n=nature/vue a=aéroport x=gare/terminal b=frontière p=port
+   c = coût POUR 2 [montant, devise] ; ap:1 = position approximative ; legs a/b = index dans pts */
+const M='MYR',T='THB',U='USD';
+window.DAYS=window.DAYS||[];
+DAYS.push(
+{n:1,d:'2027-01-03',t:'Arrivée à Kuala Lumpur',cc:'MY',sun:'7:20 / 19:20',
+ sleep:{nm:'Kuala Lumpur · Bukit Bintang',ll:[3.1466,101.7106],c:[260,M]},food:[110,M],
+ pts:[
+  {nm:'Aéroport KLIA',ll:[2.7456,101.7099],k:'a',t:'selon vol',n:'Contrôle passeport, retrait distributeur (RM), eSIM/SIM. MDAC faite ? Ouvrir l’appli Grab.'},
+  {nm:'Hôtel · Bukit Bintang',ll:[3.1466,101.7106],k:'s',t:'dès ≈ 15h',n:'Dépôt des sacs. Zone centrale, métro/monorail et nourriture à pied.'},
+  {nm:'Jalan Alor (dîner de rue)',ll:[3.1458,101.7087],k:'f',t:'19:00',d:'Rue de cantines : satay, poisson grillé, durian en saison.',c:[80,M]},
+  {nm:'Tours Petronas de nuit + parc KLCC',ll:[3.1579,101.7117],k:'v',t:'20:30',d:'Fontaines du lac Symphony vers 20h, 21h, 22h. Entrée libre. Sky Bridge + belvédère ≈ 34 USD/pers. via revendeur (Klook), tarif officiel non lu ; non prévu. Fermé le lundi (sauf 2e et 4e lundi).',c:[0,M]}],
+ legs:[{a:0,b:1,m:'grab',nm:'Grab direct (prix fixe)',dur:'45-60 min',c:[100,M],n:'Même coût que KLIA Ekspres (RM 55/pers.) mais porte-à-porte. Évite 17h-19h.',opt:'L01',p:[[2.7456,101.7099],[2.9300,101.6900],[3.0700,101.6900],[3.1466,101.7106]]}],
+ alerts:[],tips:['Jour léger : décalage horaire et chaleur humide.','Grab : le prix s’affiche avant la course, aucune négociation. Prévoir RM en liquide pour les petits repas.','KL est à UTC+8, comme Perth : aucun décalage.'],
+ book:['Bus KL → Tanah Rata de demain (5 janv., terminal TBS)']},
+
+{n:2,d:'2027-01-04',t:'KL culturel',cc:'MY',sun:'7:20 / 19:20',
+ sleep:{nm:'Kuala Lumpur · Bukit Bintang',ll:[3.1466,101.7106],c:[260,M]},food:[110,M],
+ pts:[
+  {nm:'Hôtel · Bukit Bintang',ll:[3.1466,101.7106],k:'s',t:'6:45'},
+  {nm:'Batu Caves',ll:[3.2374,101.6839],k:'v',t:'7:30',d:'272 marches, singes (rien en main). Grotte du temple gratuite ; Dark Cave : probablement fermée (non confirmé ; ancien tarif RM 35). Ouvert 7h-20h.',c:[0,M],n:'Épaules et genoux couverts. Arriver avant 9h : chaleur et foule.'},
+  {nm:'Merdeka Square',ll:[3.1488,101.6935],k:'v',t:'10:30',d:'Place de l’Indépendance, Sultan Abdul Samad Building (extérieur).'},
+  {nm:'Masjid Jamek',ll:[3.1494,101.6960],k:'v',t:'11:30',d:'Mosquée au confluent des deux rivières. Tenue couvrante (voile/robe prêtés).'},
+  {nm:'Central Market + Chinatown (Petaling St)',ll:[3.1445,101.6962],k:'f',t:'12:30',d:'Déjeuner kopitiam, artisanat.',c:[45,M]},
+  {nm:'Sri Mahamariamman Temple',ll:[3.1450,101.6975],k:'v',t:'14:00',d:'Plus ancien temple hindou de KL (déchausser). Entrée libre.'},
+  {nm:'Bukit Bintang (retour)',ll:[3.1466,101.7106],k:'s',t:'16:00',n:'Pause, puis préparer le bus de demain.'}],
+ legs:[{a:0,b:1,m:'grab',nm:'Grab',dur:'35-45 min',c:[30,M],opt:'L01b',p:[[3.1466,101.7106],[3.19,101.70],[3.2374,101.6839]]},
+       {a:1,b:2,m:'tr',nm:'KTM Komuter Batu Caves → KL Sentral puis Grab/LRT',dur:'45 min',c:[15,M],n:'Komuter ≈ RM 2,6/pers. ; ou Grab ≈ RM 30.',p:[[3.2374,101.6839],[3.1488,101.6935]]},
+       {a:2,b:3,m:'walk',nm:'À pied',dur:'5 min',c:[0,M]},{a:3,b:4,m:'walk',nm:'À pied',dur:'10 min',c:[0,M]},{a:4,b:5,m:'walk',nm:'À pied',dur:'5 min',c:[0,M]},
+       {a:5,b:6,m:'tr',nm:'LRT/Monorail',dur:'20 min',c:[8,M]}],
+ alerts:[],tips:['Éviter 17h-19h en Grab : embouteillages.','Eau en bouteille, crème solaire. Prendre la polaire pour le bus de demain.'],
+ book:['Billet de bus de demain (TBS) confirmé']},
+
+{n:3,d:'2027-01-05',t:'KL → Cameron Highlands',cc:'MY',sun:'7:20 / 19:20',
+ sleep:{nm:'Tanah Rata',ll:[4.4686,101.3763],c:[170,M]},food:[100,M],
+ pts:[
+  {nm:'Hôtel · Bukit Bintang',ll:[3.1466,101.7106],k:'s',t:'7:15'},
+  {nm:'Terminal TBS',ll:[3.0775,101.7129],k:'x',t:'8:30-9:00',d:'Terminal Bersepadu Selatan. Arriver 45 min avant. Quai indiqué sur les écrans.',n:'Billet en ligne (agrégateurs de bus malaisiens). Sac 55 L en soute avec étiquette, 40 L à bord.'},
+  {nm:'Tanah Rata (arrivée)',ll:[4.4686,101.3763],k:'s',t:'13:00-13:30',d:'Altitude ≈ 1 450 m, 12-22 °C. Hôtel avec bureau de tours.'},
+  {nm:'Balade Tanah Rata · thé',ll:[4.4710,101.3790],k:'f',t:'15:30',d:'Scones et thé, Jalan Besar, sentier court Parit Falls.',c:[40,M]}],
+ legs:[{a:0,b:1,m:'grab',nm:'Grab vers TBS',dur:'30-40 min',c:[25,M]},
+       {a:1,b:2,m:'bus',nm:'Bus TBS → Tanah Rata',dur:'4-4,5 h',c:[80,M],w:'Billet en ligne (≈ RM 35-45/pers.). Plusieurs départs 8h-14h.',opt:'L02',p:[[3.0775,101.7129],[3.2130,101.5760],[3.6790,101.5200],[4.1060,101.2930],[4.1990,101.2610],[4.3570,101.3500],[4.4686,101.3763]]}],
+ alerts:[],tips:['Bus très climatisé : polaire en cabine.','Papiers, argent et médicaments dans le 40 L, jamais en soute.'],
+ book:['Land Rover Mossy Forest de demain (via l’hôtel)']},
+
+{n:4,d:'2027-01-06',t:'Cameron Highlands',cc:'MY',sun:'7:20 / 19:20',
+ sleep:{nm:'Tanah Rata',ll:[4.4686,101.3763],c:[170,M]},food:[90,M],
+ pts:[
+  {nm:'Tanah Rata (départ du tour)',ll:[4.4686,101.3763],k:'s',t:'8:30'},
+  {nm:'Mossy Forest (boardwalk)',ll:[4.5224,101.3925],k:'n',t:'9:00',d:'Forêt moussue à ≈ 2 000 m, passerelle de bois, brume. Très fréquenté après 10h.',n:'Entrée étrangers RM 30/pers. si non inclus dans le tour. ⚠ Une source indique une fermeture possible du boardwalk de novembre à janvier : confirmer avec le tour avant de réserver.',ap:1},
+  {nm:'Boh Sungai Palas (plantation de thé)',ll:[4.5164,101.4162],k:'v',t:'10:45',d:'Vue sur les terrasses, salon de thé. Fermé le lundi : ouvert aujourd’hui (mercredi).',c:[30,M]},
+  {nm:'Ferme à papillons / abeilles',ll:[4.4985,101.3890],k:'v',t:'12:30',d:'Arrêt de tour. Fraises, miel.',c:[30,M],ap:1}],
+ legs:[{a:0,b:1,m:'jeep',nm:'Land Rover (demi-journée, partagé)',dur:'4-5 h au total',c:[120,M],w:'Via l’hôtel, la veille. ≈ RM 50-60/pers. en groupe.',p:[[4.4686,101.3763],[4.5000,101.3800],[4.5224,101.3925],[4.5164,101.4162],[4.4985,101.3890],[4.4686,101.3763]]}],
+ alerts:[],tips:['Les sites sont très fréquentés après 10h : départ matinal.','Chaussures fermées, polaire fine ; sangsues possibles après la pluie.'],
+ book:['Horaire du bus Tanah Rata → Ipoh à confirmer au guichet']},
+
+{n:5,d:'2027-01-07',t:'Tanah Rata → Ipoh',cc:'MY',sun:'7:20 / 19:20',
+ sleep:{nm:'Ipoh · Vieille ville',ll:[4.5960,101.0800],c:[150,M]},food:[90,M],
+ pts:[
+  {nm:'Tanah Rata (gare routière)',ll:[4.4686,101.3763],k:'x',t:'≈ 9:00-10:00',n:'Horaires à confirmer au guichet la veille. Peu de départs/jour.'},
+  {nm:'Terminal bus d’Ipoh (Meru Raya, ex-Amanjaya)',ll:[4.67028,101.07194],k:'x',t:'≈ 12:00',n:'Éloigné du centre : Grab jusqu’à l’hôtel (≈ RM 25).'},
+  {nm:'Hôtel · Vieille ville d’Ipoh',ll:[4.5960,101.0800],k:'s',t:'12:45'},
+  {nm:'Concubine Lane · street art · café blanc',ll:[4.5958,101.0775],k:'f',t:'14:00',d:'Vieux café blanc, street art. Déjeuner de dim sum / poulet aux germes.',c:[55,M]},
+  {nm:'Kek Lok Tong (grotte-temple)',ll:[4.5700,101.1190],k:'v',t:'16:30',d:'Grotte avec jardin intérieur ; fin d’après-midi.',ap:1}],
+ legs:[{a:0,b:1,m:'bus',nm:'Bus Tanah Rata → Ipoh',dur:'2 h 30',c:[36,M],w:'Guichet / agrégateur de bus (≈ RM 15-20/pers.).',opt:'L03',p:[[4.4686,101.3763],[4.3570,101.3500],[4.1990,101.2610],[4.4780,101.1680],[4.6600,101.1250]]},
+       {a:1,b:2,m:'grab',nm:'Grab',dur:'20-30 min',c:[25,M]},
+       {a:2,b:3,m:'walk',nm:'À pied',dur:'5 min',c:[0,M]},{a:3,b:4,m:'grab',nm:'Grab',dur:'20 min',c:[20,M]}],
+ alerts:[],tips:['Terminal éloigné du centre : Grab.','Ipoh = capitale du café blanc.'],book:['ETS Ipoh → Butterworth du 9 janv. (appli KTMB)']},
+
+{n:6,d:'2027-01-08',t:'Ipoh et Kuala Kangsar',cc:'MY',sun:'7:20 / 19:20',
+ sleep:{nm:'Ipoh · Vieille ville',ll:[4.5960,101.0800],c:[150,M]},food:[90,M],
+ pts:[
+  {nm:'Hôtel · Ipoh',ll:[4.5960,101.0800],k:'s',t:'8:00'},
+  {nm:'Perak Tong',ll:[4.6442,101.0992],k:'v',t:'8:30',d:'Grotte bouddhiste, 400 marches vers la vue. Ouvert ≈ 8h-17h, don.'},
+  {nm:'Sam Poh Tong',ll:[4.5637,101.1154],k:'v',t:'10:00',d:'Temple dans la grotte, jardin de tortues. Don libre.'},
+  {nm:'Gare d’Ipoh (ETS/Komuter)',ll:[4.5977,101.0905],k:'x',t:'11:00',d:'Train pour Kuala Kangsar (≈ 30 min). Confirmer horaire sur l’appli KTMB.',ap:1},
+  {nm:'Mosquée Ubudiah · Kuala Kangsar',ll:[4.7655,100.9395],k:'v',t:'13:00',d:'Mosquée dorée (extérieur surtout). Ville royale du Perak, musée royal.',c:[0,M],ap:1},
+  {nm:'Retour Ipoh · repas de rue',ll:[4.5960,101.0800],k:'f',t:'19:00',d:'Hawkers de Lorong Ipoh Garden / Sin Yoon Loong. Nasi ganja, tauge ayam.',c:[60,M]}],
+ legs:[{a:0,b:1,m:'grab',nm:'Grab',dur:'20 min',c:[18,M]},{a:1,b:2,m:'grab',nm:'Grab',dur:'20 min',c:[18,M]},{a:2,b:3,m:'grab',nm:'Grab',dur:'15 min',c:[15,M]},
+       {a:3,b:4,m:'tr',nm:'Train Ipoh → Kuala Kangsar',dur:'≈ 30-45 min',c:[40,M],w:'Billet au guichet/appli KTMB. Retour train ou Grab ≈ RM 90.',p:[[4.5977,101.0905],[4.7000,101.0000],[4.7655,100.9395]]},
+       {a:4,b:5,m:'tr',nm:'Train / Grab retour',dur:'≈ 45 min',c:[40,M]}],
+ alerts:['Si l’horaire de train ne convient pas : Grab aller-retour ≈ RM 160-180.'],tips:['Dim sum le matin et café blanc avant 11h.'],
+ book:['ETS du 9 janv. confirmé sur l’appli KTMB']},
+
+{n:7,d:'2027-01-09',t:'Ipoh → Penang',cc:'MY',sun:'7:20 / 19:20',
+ sleep:{nm:'George Town',ll:[5.4160,100.3380],c:[200,M]},food:[100,M],
+ pts:[
+  {nm:'Gare d’Ipoh',ll:[4.5977,101.0905],k:'x',t:'à confirmer',d:'ETS vers Butterworth. Arriver 20 min avant.'},
+  {nm:'Gare de Butterworth (Penang Sentral)',ll:[5.3993,100.3637],k:'x',t:'≈ +1h50',d:'Terminal ferry à 300 m, passerelle couverte.'},
+  {nm:'Ferry Butterworth → George Town',ll:[5.4128,100.3449],k:'p',t:'≈ +20 min',d:'Départ toutes les 20-30 min, quelques ringgit. Vue sur le pont.'},
+  {nm:'Clan Jetties (Chew)',ll:[5.4118,100.3435],k:'v',t:'après-midi',d:'Village sur pilotis, entrée libre. Coucher de soleil depuis le ponton.'},
+  {nm:'Pinang Peranakan Mansion',ll:[5.4202,100.3358],k:'v',t:'15:00',d:'Visite ≈ 1h, ≈ RM 25/pers. (à confirmer). Fermé parfois en début de mois.',c:[50,M]},
+  {nm:'Armenian Street (street art)',ll:[5.4147,100.3366],k:'v',t:'16:30',d:'Fresques, boutiques, dîner de rue.',c:[0,M]},
+  {nm:'Hôtel · George Town',ll:[5.4160,100.3380],k:'s',t:'—'}],
+ legs:[{a:0,b:1,m:'tr',nm:'ETS Ipoh → Butterworth',dur:'1 h 50',c:[80,M],w:'Appli KTMB dès l’ouverture des ventes (≈ RM 35-45/pers. selon classe).',opt:'L04',p:[[4.5977,101.0905],[4.8500,100.7300],[5.1200,100.4950],[5.3630,100.4590],[5.3993,100.3637]]},
+       {a:1,b:2,m:'ferry',nm:'Ferry vers George Town',dur:'20 min',c:[3,M],p:[[5.3993,100.3637],[5.4060,100.3560],[5.4128,100.3449]]},
+       {a:2,b:3,m:'walk',nm:'À pied / Rapid Penang CAT (gratuit)',dur:'15 min',c:[0,M]},{a:3,b:4,m:'walk',nm:'À pied',dur:'20 min',c:[0,M]},{a:4,b:5,m:'walk',nm:'À pied',dur:'10 min',c:[0,M]}],
+ alerts:['Week-end : files d’attente au ferry et dans les cafés.'],tips:['Vélo de location possible à George Town (≈ RM 15-25/jour) : centre plat, circulation dense, rester sur les petites rues.','Penang : bus CAT gratuit dans le centre historique.'],
+ book:['Ferry et horaire du train du 11 janv.','Choisir la variante du 11 janv. (A terre / C avion) AVANT d’y être']},
+
+{n:8,d:'2027-01-10',t:'Penang',cc:'MY',sun:'7:20 / 19:20',
+ sleep:{nm:'George Town',ll:[5.4160,100.3380],c:[200,M]},food:[100,M],
+ pts:[
+  {nm:'Hôtel · George Town',ll:[5.4160,100.3380],k:'s',t:'6:45'},
+  {nm:'Penang Hill (funiculaire)',ll:[5.4038,100.2755],k:'n',t:'7:30',d:'Arriver à l’ouverture (queues dès 9h). Vue sur l’île. Retour avant 11h.',c:[80,M],n:'Billet officiel : RM 40/pers. aller-retour (file normale), RM 80 en voie express. Départ ≈ toutes les 30 min, 6h30-23h.'},
+  {nm:'Kek Lok Si',ll:[5.3983,100.2731],k:'v',t:'11:00',d:'Plus grand temple bouddhiste de Malaisie. Ouvert 8h30-17h30. Temple gratuit ; pagode RM 2 ; ascenseur incliné ≈ RM 3-6.',c:[10,M]},
+  {nm:'Khoo Kongsi',ll:[5.4144,100.3370],k:'v',t:'14:30',d:'Maison de clan chinoise. RM 15/pers. étrangers ; 9h-17h tous les jours (fermé au Nouvel An chinois).',c:[30,M]},
+  {nm:'Little India · Chulia Street',ll:[5.4153,100.3390],k:'f',t:'17:30',d:'Thali, dosa, sucré indien ; dîner Chulia Street.',c:[80,M]}],
+ legs:[{a:0,b:1,m:'grab',nm:'Grab',dur:'25 min',c:[25,M],p:[[5.4160,100.3380],[5.4100,100.3000],[5.4038,100.2755]]},
+       {a:1,b:2,m:'bus',nm:'Rapid Penang / Grab',dur:'15 min',c:[15,M]},
+       {a:2,b:3,m:'bus',nm:'Rapid Penang 201/203 ou Grab',dur:'25 min',c:[20,M],p:[[5.3983,100.2731],[5.4144,100.3370]]},
+       {a:3,b:4,m:'walk',nm:'À pied',dur:'5 min',c:[0,M]}],
+ alerts:['Préparer ce soir : sacs, passeports, 500-1 000 THB en liquide (distributeurs en Thaïlande avec frais fixes), TDAC (8-10 janv.).'],
+ tips:['Reposer les jambes : demain est une longue journée.'],
+ book:['TDAC Thaïlande (8-10 janv.)','Horaires Komuter Butterworth → Padang Besar']}
+);
