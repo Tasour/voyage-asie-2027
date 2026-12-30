@@ -171,9 +171,9 @@ lg(20,1,{c:[52.28,'AUD'],w:'Payé 52,28 AUD · ID 12go1797842553850 · arrivée 
  ];
  d.legs=[
   {a:0,b:1,m:'grab',nm:'Grab / tuk-tuk',dur:'10 min',c:[100,'THB']},
-  {a:1,b:2,m:'grab',nm:'Grab vieille ville → gare routière 2',dur:'20 min',c:[150,'THB'],n:'Estimation non sourcée.'},
+  {a:1,b:2,m:'grab',nm:'Grab vieille ville → gare routière 2',dur:'20 min',c:[150,'THB'],n:''},
   {a:2,b:3,m:'bus',nm:'Bus Minibus 1996 Phuket BT2 → Krabi BT (11:30)',dur:'≈ 3 h (11:30 → 14:30)',c:[33.51,'AUD'],rv:1,w:'Payé 33,51 AUD · ID AAXF9870 · comptoir 28.',p:[[7.91761,98.3957],[8.0300,98.3300],[8.1900,98.2950],[8.2330,98.3250],[8.3300,98.3700],[8.4509,98.5298],[8.4240,98.6750],[8.3836,98.7595],[8.2300,98.8600],[8.09957,98.90567]]},
-  {a:3,b:4,m:'grab',nm:'Grab / taxi gare routière → hôtel',dur:'15 min',c:[150,'THB'],n:'Estimation non sourcée.'},
+  {a:3,b:4,m:'grab',nm:'Grab / taxi gare routière → hôtel',dur:'15 min',c:[150,'THB'],n:''},
   {a:4,b:5,m:'walk',nm:'À pied / songthaew',dur:'15 min',c:[0,'THB']},
   {a:5,b:6,m:'walk',nm:'À pied',dur:'5 min',c:[0,'THB']},
   {a:6,b:7,m:'walk',nm:'À pied',dur:'10 min',c:[0,'THB']}
@@ -206,7 +206,7 @@ lg(20,1,{c:[52.28,'AUD'],w:'Payé 52,28 AUD · ID 12go1797842553850 · arrivée 
   {nm:'Safari de nuit en groupe (départ hôtel)',ll:[8.89036633399598,98.5230519888414],k:'n',t:'19:00',d:'Marche nocturne avec guide, dépend de la pluie ; prévoir frontale et chaussures fermées.',c:[1200,'THB']}
  ];
  d.legs=[
-  {a:0,b:1,m:'grab',nm:'Grab / tuk-tuk hôtel → Krabi Bus Terminal',dur:'15 min',c:[100,'THB'],n:'Estimation non sourcée.'},
+  {a:0,b:1,m:'grab',nm:'Grab / tuk-tuk hôtel → Krabi Bus Terminal',dur:'15 min',c:[100,'THB'],n:''},
   {a:1,b:2,m:'van',nm:'Van Krabi Bus Terminal → Khao Sok Eco House (10:30)',dur:'3 h 30–4 h',c:[30.07,'AUD'],rv:1,w:'Payé 30,07 AUD · ID AAXG0508 · transfert hôtel inclus.',p:[[8.09957,98.90567],[8.36,98.9],[8.64,98.87],[8.863,98.807],[8.91,98.65],[8.89036633399598,98.5230519888414]]},
   {a:2,b:3,m:'tuk',nm:'Tuk-tuk / navette hôtel → parc',dur:'10 min',c:[100,'THB'],n:'≈100 THB ou navette de l’hôtel.'},
   {a:3,b:4,m:'tuk',nm:'Retour au village',dur:'10 min',c:[100,'THB']},

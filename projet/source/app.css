@@ -103,7 +103,7 @@ textarea{min-height:64px}
 .cty{display:inline-block;transform:translate(-50%,-50%);background:var(--ac);color:#fff;border:2px solid #fff;border-radius:10px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .ctl{font-weight:800;letter-spacing:.35em;font-size:15px;white-space:nowrap;text-transform:uppercase}
 .sea{font-style:italic;font-size:12px;white-space:nowrap}
-.leaflet-tooltip.lbl{background:rgba(255,255,255,.93);color:#111;border:1px solid #bbb;font-size:11px;padding:1px 5px;box-shadow:none}
+.leaflet-tooltip.lbl{background:rgba(255,255,255,.93);color:#111;border:1px solid #bbb;font-size:11px;padding:1px 5px;box-shadow:none;max-width:170px;overflow:hidden;text-overflow:ellipsis}
 .leaflet-popup-content{margin:10px 12px;font-size:13px;line-height:1.35}
 .leaflet-popup-content b{font-size:13.5px}
 #lay{position:fixed;z-index:700;top:60px;right:8px;width:min(310px,calc(100vw - 16px));max-height:calc(100% - 80px);overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);padding:10px 12px;display:none}

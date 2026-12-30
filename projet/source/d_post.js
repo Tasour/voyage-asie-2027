@@ -33,7 +33,7 @@ DAYS[12].pts=[{nm:'Hôtel · Khao Sok',ll:H.kho.ll,k:'s',t:'≈ 10:30',d:'Matin�
  {nm:'Aéroport de Surat Thani (URT)',ll:DAYS[12].pts[2].ll,k:'a',t:'≈ 13:30',d:'Vol 15:55 (réservé). Bagage limité à 15 kg sur ce vol.'},
  {nm:'Aéroport de Bangkok Don Mueang (DMK)',ll:DAYS[12].pts[3].ll,k:'a',t:'17:10',d:'Vol 1 h 15. Grab/taxi officiel ≈ 400 THB DMK → centre.'},
  {nm:'Hôtel · Bangkok',ll:[13.7620,100.4980],k:'s',t:'≈ 19:00'}];
-DAYS[12].legs=[{a:0,b:1,m:'van',nm:'Minivan / taxi Khao Sok → aéroport de Surat Thani',dur:'≈ 2 h',c:[700,'THB'],w:'Estimation non sourcée ; durée tirée de l’ancien plan.'},{a:1,b:2,m:'fl',nm:'Vol Surat Thani → Bangkok DMK (15:55 → 17:10)',dur:'1 h 15',c:[0,'THB'],w:'Réservé · payé 208,80 $ · bagage limité à 15 kg.',p:[DAYS[12].pts[1].ll,DAYS[12].pts[2].ll]},{a:2,b:3,m:'grab',nm:'Grab / taxi DMK → Banglamphu',dur:'40-60 min',c:[400,'THB']}];
+DAYS[12].legs=[{a:0,b:1,m:'van',nm:'Minivan / taxi Khao Sok → aéroport de Surat Thani',dur:'≈ 2 h',c:[700,'THB'],w:''},{a:1,b:2,m:'fl',nm:'Vol Surat Thani → Bangkok DMK (15:55 → 17:10)',dur:'1 h 15',c:[0,'THB'],w:'Réservé · payé 208,80 $ · bagage limité à 15 kg.',p:[DAYS[12].pts[1].ll,DAYS[12].pts[2].ll]},{a:2,b:3,m:'grab',nm:'Grab / taxi DMK → Banglamphu',dur:'40-60 min',c:[400,'THB']}];
 DAYS[12].t='Khao Sok → Bangkok (vol 15:55)';DAYS[12].alerts=['Vol de 15:55 : départ de l’hôtel vers 10:30 (voir « Marges »).'];DAYS[12].tips=['Pas de vol plus tard le même jour.','Bagage limité à 15 kg sur ce vol.'];DAYS[12].book=['Transfert Khao Sok → aéroport de Surat Thani (hôtel, la veille)'];
 /* Phuket : hébergement Rassada Road ; Krabi Town */
 DAYS[7].pts[4].d='Hébergement réservé.';
@@ -172,11 +172,11 @@ DAYS[8].legs=[{a:0,b:1,m:'grab',nm:'Grab / tuk-tuk',dur:'10 min',c:[100,'THB']},
  pier.nm='Ao Nang · embarcadère longtail';pier.t='7:45';ra.t='8:15';
  DAYS[9].pts=[DAYS[9].pts[0],pier,ra,ptx('Ao Nang · retour en longtail',[8.031,98.818],'p','12:45','Dernier longtail de retour avant 18:00 ; ne pas attendre le soir.'),tc,ptx('Hôtel · Krabi Town',H.kra.ll,'s','18:30','',{ap:1,rv:1})];
  DAYS[9].pts[0].t='7:00';
- DAYS[9].legs=[{a:0,b:1,m:'van',nm:'Songthaew / taxi Krabi Town → Ao Nang',dur:'30 min',c:[200,'THB'],w:'Estimation non sourcée.',p:[[8.085,98.91],[8.0700,98.8700],[8.0450,98.8300],[8.0306,98.8190]]},
+ DAYS[9].legs=[{a:0,b:1,m:'van',nm:'Songthaew / taxi Krabi Town → Ao Nang',dur:'30 min',c:[200,'THB'],w:'',p:[[8.085,98.91],[8.0700,98.8700],[8.0450,98.8300],[8.0306,98.8190]]},
   {a:1,b:2,m:'boat',nm:'Longtail Ao Nang → Railay',dur:'15 min',c:[400,'THB'],w:'100 THB/pers. l’aller, bateaux de 8:00 à 18:00 sans réservation (A/R pour 2 compté ici).',p:[[8.031,98.818],[8.02,98.825],[8.0106,98.8394]]},
   {a:2,b:3,m:'boat',nm:'Longtail Railay → Ao Nang',dur:'15 min',c:[0,'THB'],p:[[8.0106,98.8394],[8.02,98.825],[8.031,98.818]]},
-  {a:3,b:4,m:'tuk',nm:'Taxi Ao Nang → Tiger Cave',dur:'≈ 40 min',c:[450,'THB'],w:'Estimation non sourcée.',p:[[8.0306,98.8190],[8.0450,98.8300],[8.0700,98.8700],[8.0863,98.9063],[8.1000,98.9150],[8.1155,98.9266]]},
-  {a:4,b:5,m:'tuk',nm:'Taxi Tiger Cave → Krabi Town',dur:'20 min',c:[250,'THB'],w:'Estimation non sourcée.',p:[[8.1155,98.9266],[8.1000,98.9150],[8.085,98.91]]}];
+  {a:3,b:4,m:'tuk',nm:'Taxi Ao Nang → Tiger Cave',dur:'≈ 40 min',c:[450,'THB'],w:'',p:[[8.0306,98.8190],[8.0450,98.8300],[8.0700,98.8700],[8.0863,98.9063],[8.1000,98.9150],[8.1155,98.9266]]},
+  {a:4,b:5,m:'tuk',nm:'Taxi Tiger Cave → Krabi Town',dur:'20 min',c:[250,'THB'],w:'',p:[[8.1155,98.9266],[8.1000,98.9150],[8.085,98.91]]}];
  DAYS[9].alerts=['Gilets de sauvetage obligatoires sur les bateaux.','Marées de Railay : non vérifiées, un retour à marée haute peut mouiller jusqu’aux genoux (témoignage).'];
  DAYS[9].t='Krabi · Railay le matin, Tiger Cave en fin d’après-midi'})();
 /* Khao Sok (13-14 janv.) */
@@ -316,9 +316,9 @@ DAYS[7].legs[2].nm='Vol Penang (PEN) → Phuket (HKT), départ 14:45, arrivée 1
   hot.t='≈ 15:45';wat.t='≈ 17:00';
   d.pts=[d.pts[0],d.pts[1],t2,kb,hot,wat];
   d.legs=[{a:0,b:1,m:'grab',nm:'Grab / tuk-tuk',dur:'10 min',c:[100,'THB']},
-   {a:1,b:2,m:'grab',nm:'Grab vieille ville → gare routière 2',dur:'20 min',c:[150,'THB'],w:'Estimation non sourcée.'},
+   {a:1,b:2,m:'grab',nm:'Grab vieille ville → gare routière 2',dur:'20 min',c:[150,'THB'],w:''},
    {a:2,b:3,m:'bus',nm:'Bus Phuket → Krabi (11:30)',dur:'≈ 3 h 45',c:[33.48,A],rv:1,w:'Payé 33,48 $.',opt:'LP1',p:[[7.9296,98.3778],[8.0300,98.3300],[8.1900,98.2950],[8.2330,98.3250],[8.3300,98.3700],[8.4509,98.5298],[8.4240,98.6750],[8.3836,98.7595],[8.2300,98.8600],[8.1005,98.9295]]},
-   {a:3,b:4,m:'grab',nm:'Grab / taxi gare routière → hôtel',dur:'15 min',c:[150,'THB'],w:'Estimation non sourcée.'},
+   {a:3,b:4,m:'grab',nm:'Grab / taxi gare routière → hôtel',dur:'15 min',c:[150,'THB'],w:''},
    {a:4,b:5,m:'walk',nm:'À pied / songthaew',dur:'15 min',c:[0,'THB']}];
   d.tips=['Départ du bus à 11:30 : être à la gare routière à 11:00.'];
   d.book=['Billet de bus Phuket → Krabi 11:30 (réservé)'];
@@ -330,7 +330,7 @@ DAYS[7].legs[2].nm='Vol Penang (PEN) → Phuket (HKT), départ 14:45, arrivée 1
   var st=ptx('Krabi · station de vans · départ 10:30',[8.0900,98.9070],'x','10:15','Van réservé à 10:30 avec transfert jusqu’à l’hôtel (station de vans de Khao Sok → hôtel). Position approximative.',{ap:1,rv:1});
   kh.t='≈ 13:30';pk.t='15:00';
   d.pts=[h0,st,kh,pk,d.pts[3]];
-  d.legs=[{a:0,b:1,m:'grab',nm:'Grab / tuk-tuk hôtel → station de vans',dur:'10 min',c:[100,'THB'],w:'Estimation non sourcée.'},
+  d.legs=[{a:0,b:1,m:'grab',nm:'Grab / tuk-tuk hôtel → station de vans',dur:'10 min',c:[100,'THB'],w:''},
    {a:1,b:2,m:'van',nm:'Van Krabi → Khao Sok + transfert hôtel (10:30)',dur:'2 h 30-3 h',c:[30.05,A],rv:1,w:'Payé 30,05 $.',p:[[8.09,98.907],[8.36,98.9],[8.64,98.87],[8.863,98.807],[8.91,98.65],[8.912,98.534]]}];
   d.alerts=['Van réservé à 10:30, hôtel de Khao Sok desservi directement.'];
   d.tips=['Le village et le quai du lac sont distants d’environ une heure.'];

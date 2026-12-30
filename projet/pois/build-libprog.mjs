@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CITIES, hav, normName, optimizeItinerary } from './lib.mjs';
+import { CITIES, hav, normName, optimizeItinerary, routeOSRM } from './lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE = path.resolve(HERE, '..', 'source');
@@ -42,6 +42,15 @@ function nameSim(a, b) {
   return common / Math.max(1, Math.min(A.length, B.length));
 }
 
+function truncTxt(s, n) {
+  s = String(s || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= n) return s;
+  let c = s.slice(0, n);
+  const cut = Math.max(c.lastIndexOf(' '), c.lastIndexOf(','), c.lastIndexOf(';'), c.lastIndexOf('.'));
+  if (cut > n * 0.5) c = c.slice(0, cut);
+  return c.replace(/[\s,;:.]+$/g, '') + '…';
+}
+
 /* 1) Enrichissement des points LIB par les fiches OSM/Wikivoyage */
 const allPois = [];
 for (const [city, data] of Object.entries(POIS)) {
@@ -66,8 +75,8 @@ LIB.forEach((r, idx) => {
   const key = lat.toFixed(4) + ',' + lon.toFixed(4);
   LIBINFO[key] = {
     k: CAT[r[4]] || r[4] || '',
-    ...(best.d ? { d: best.d.slice(0, 170) } : {}),
-    ...(best.h ? { h: best.h.slice(0, 90) } : {}),
+    ...(best.d ? { d: truncTxt(best.d, 170) } : {}),
+    ...(best.h ? { h: truncTxt(best.h, 90) } : {}),
     ...(best.u ? { u: best.u } : {}),
     ...(best.p ? { p: best.p } : {}),
     ...(best.l ? { l: best.l } : {}),
@@ -143,9 +152,17 @@ for (let i = 0; i < DAYS.length; i++) {
       ...abArr.map((x) => hav(anchor[0], anchor[1], x.lat, x.lon)),
       hav(anchor[0], anchor[1], end[0], end[1])
     );
-    const profile = maxD <= 2.5 ? 'foot' : 'car';
+    let profile = maxD <= 2.5 ? 'foot' : 'car';
     try {
-      const opt = await optimizeItinerary(profile, anchor, end, abArr);
+      let opt = await optimizeItinerary(profile, anchor, end, abArr);
+      if (profile === 'foot' && opt.route.duration > 2700) {
+        profile = 'car';
+        opt = await optimizeItinerary(profile, anchor, end, abArr);
+      }
+      let base = { duration: 0, distance: 0 };
+      if (endKind === 'next') {
+        try { base = await routeOSRM(profile, [anchor, end]); } catch {}
+      }
       const orderedAB = opt.order.map((i) => abArr[i]);
       let prev = 0;
       orderedAB.forEach((x, pos) => {
@@ -161,6 +178,8 @@ for (let i = 0; i < DAYS.length; i++) {
         dur: Math.round(opt.route.duration),
         dist: Math.round(opt.route.distance),
         end: endKind,
+        extra_dur: Math.max(0, Math.round(opt.route.duration - base.duration)),
+        extra_dist: Math.max(0, Math.round(opt.route.distance - base.distance)),
         geom: opt.route.geometry,
         order: orderedAB.map((x) => x.n)
       };
