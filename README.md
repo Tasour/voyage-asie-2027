@@ -25,6 +25,7 @@ Leaflet (BSD-2), Natural Earth (domaine public), OpenStreetMap (ODbL), Wikipédi
 - Les cercles de la carte sont la **Bibliothèque** (`lib.json`) : niveau A rouge (incontournable), B orange (à voir), C gris (option).
 - Les fiches sont enrichies par correspondance nom + proximité avec OpenStreetMap (ODbL) et Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors).
 - Chaque étape du programme affiche, dans la timeline, les suggestions de la bibliothèque autour d’elle (A/B visibles, C dans un dépliant gris).
+- Les suggestions A/B (et C si le calque gris est activé) sont tracées sur la carte en pointillés depuis l’étape d’ancrage, avec marqueurs et popups ; le partage/impression du jour inclut ces détours.
 - Régénérer les suggestions : `cd projet/pois && node build-libprog.mjs` → `projet/source/d_libprog.js`.
 - MCP local `organic-maps` : OSM/Wikivoyage + exports KMZ/GeoJSON/GPX (outil `export_organicmaps`, fichiers dans `projet/pois/exports/`).
 
