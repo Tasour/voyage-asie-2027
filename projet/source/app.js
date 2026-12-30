@@ -146,7 +146,7 @@ function prepTrip(){if(!navigator.onLine){toast('Hors-ligne : impossible de tél
 /* bibliothèque */
 var libR=L.canvas({pane:'lib',padding:.3}),libG=L.layerGroup().addTo(map),LIBM={A:[],B:[],C:[]};
 var TC={A:['#e5342b',7],B:['#f08c00',5],C:['#7a8aa0',3.2]};
-LIB.forEach(function(r){var m=L.circleMarker([r[0],r[1]],{renderer:libR,radius:TC[r[3]][1],color:'#fff',weight:1,fillColor:TC[r[3]][0],fillOpacity:.92});m._r=r;m.bindPopup(function(){var kb=kmBorder(r[0],r[1]);return '<b>'+esc(r[2])+'</b><br><span class="m">Bibliothèque · niveau '+r[3]+(r[4]?' · '+esc(r[4]):'')+'</span>'+(kb<50?'<br><b class="'+(kb<20?'r':'o')+'">⚠ '+Math.round(kb)+' km de la frontière TH–KH</b>':'')+'<br><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+r[0]+'&mlon='+r[1]+'#map=16/'+r[0]+'/'+r[1]+'">OSM ↗</a>'});LIBM[r[3]].push(m)});
+LIB.forEach(function(r){var m=L.circleMarker([r[0],r[1]],{renderer:libR,radius:TC[r[3]][1],color:'#fff',weight:1,fillColor:TC[r[3]][0],fillOpacity:.92});m._r=r;m.bindPopup(function(){var kb=kmBorder(r[0],r[1]);var info=(window.LIBINFO||{})[r[0].toFixed(4)+','+r[1].toFixed(4)];var lv={A:'A · incontournable',B:'B · à voir',C:'C · option'}[r[3]]||r[3];var h='<b>'+esc(r[2])+'</b><br><span class="m">Bibliothèque · niveau '+lv+(r[4]?' · '+esc((info&&info.k)||r[4]):'')+'</span>';if(info&&info.d)h+='<br>'+esc(info.d);if(info&&info.h)h+='<br>🕘 '+esc(info.h);if(info&&(info.u||info.p))h+='<br>'+(info.u?'<a class="lk" target="_blank" rel="noopener" href="'+esc(info.u)+'">site ↗</a> ':'')+(info.p?'<a class="lk" target="_blank" rel="noopener" href="'+esc(info.p)+'">Wikivoyage ↗</a>':'');if(kb<50&&r[1]>0)h+='<br><b class="'+(kb<20?'r':'o')+'">⚠ '+Math.round(kb)+' km de la frontière TH–KH</b>';return h+'<br><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+r[0]+'&mlon='+r[1]+'#map=16/'+r[0]+'/'+r[1]+'">OSM ↗</a>'});LIBM[r[3]].push(m)});
 var OP=Object.assign({roads:true,rail:true,riv:true,prov:true,plc:true,snap:true},LS.get('layers',{osm:true,A:true,B:true,C:false,near:true,ov:true,ds:true,lab:true,trace:true}));
 function saveOP(){LS.set('layers',OP)}
 var curPts=[];
@@ -233,6 +233,21 @@ function poisHtml(i,v){
  }).join('')+'</ul><div class="m">OpenStreetMap contributors (ODbL) · Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors). Distance à vol d’oiseau depuis les étapes du jour ; top 12 le plus proche.</div>';
  return det('pois'+i,'🧭 À voir autour · '+list.length+' lieux (OSM + Wikivoyage)',b,0);
 }
+function libColor(t){return t==='A'?'#e5342b':t==='B'?'#f08c00':'#7a8aa0'}
+function libItemHtml(x){
+ var d=x.dist<1?Math.round(x.dist*1000)+' m':x.dist.toFixed(1).replace('.',',')+' km';
+ var h='<div class="libi"><span class="dot" style="background:'+libColor(x.t)+'"></span> <a href="#" data-fly="'+x.lat+','+x.lon+',16"><b>'+esc(x.n)+'</b></a> <span class="tag" style="color:'+libColor(x.t)+'">'+esc(x.t)+' · '+esc(x.c||'')+'</span> <span class="m">à ≈ '+d+'</span>';
+ if(x.d)h+='<div class="m">'+esc(x.d)+'</div>';
+ if(x.h)h+='<div class="m">🕘 '+esc(x.h)+'</div>';
+ if(x.u||x.p)h+='<div class="m">'+(x.u?'<a class="lk" target="_blank" rel="noopener" href="'+esc(x.u)+'">site ↗</a> ':'')+(x.p?'<a class="lk" target="_blank" rel="noopener" href="'+esc(x.p)+'">Wikivoyage ↗</a>':'')+'</div>';
+ return h+'</div>'}
+function libStepHtml(i,k){
+ var dl=window.DAYLIB&&window.DAYLIB[i];if(!dl||!dl.steps)return '';
+ var arr=dl.steps[k];if(!arr||!arr.length)return '';
+ var ab=arr.filter(function(x){return x.t!=='C'}),cs=arr.filter(function(x){return x.t==='C'}),h='';
+ if(ab.length)h+='<div class="libbox"><div class="libh">📚 Bibliothèque autour de cette étape</div>'+ab.map(libItemHtml).join('')+'</div>';
+ if(cs.length)h+='<details class="libc"><summary>⚪ Options C · '+cs.length+' lieu'+(cs.length>1?'x':'')+'</summary>'+cs.map(libItemHtml).join('')+'</details>';
+ return h}
 function tabDay(){var i=S.day;
  if(i<0){var tot=0,h='<h3>🌏 Tout le voyage · '+N+' jours</h3><div class="m">Touchez un jour pour l’ouvrir sur la carte.</div>';var t=todayIdx();if(t<0)h+='<div class="bn low">Départ dans <b>'+(-t)+' jour'+(-t>1?'s':'')+'</b> (3 janvier 2027).</div>';
   for(var d=0;d<N;d++){var v=V(d),c=dayCost(d);tot+=c.tot;h+='<div class="card" data-day="'+d+'" style="cursor:pointer"><b>J'+(d+1)+' · '+dl(d)+'</b> <span class="tag" style="color:'+(ccOf(v)==='MY'?'#2f9e6b':ccOf(v)==='TH'?'#e08a1e':'#6b5bd6')+'">'+ccOf(v)+'</span><br>'+esc(v.t)+(v.risk==='mod'?' <span class="tag o">frontière</span>':'')+'<div class="m">🛏️ '+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+' · ≈ '+fmtU(c.tot)+' pour 2</div></div>'}
@@ -250,15 +265,13 @@ function tabDay(){var i=S.day;
  h+=margHtml(v);
  if(td===i)h+=nowCard(i);
  h+=guideCard(v);
- h+='<h3>Programme</h3><div class="tl">';
+ h+='<h3>Programme</h3><div class="liblegend m"><span class="dot" style="background:#e5342b"></span> A incontournable · <span class="dot" style="background:#f08c00"></span> B à voir · <span class="dot" style="background:#7a8aa0"></span> C option · suggestions de la bibliothèque autour de chaque étape</div><div class="tl">';
  v.pts.forEach(function(p,k){var K=KIND[p.k]||KIND.v,kb=kmBorder(p.ll[0],p.ll[1]);
   h+='<div class="st"><div class="nb" style="background:'+K[1]+'">'+(k+1)+'</div><div class="bd">'+photoHtml(p)+'<div class="tt"><span class="tm">'+esc(p.t||'')+'</span><span class="nm">'+K[0]+' '+esc(p.nm)+'</span>'+(p.rv?' <span class="tag g">Réservé</span>':'')+'</div>'+(p.d?'<div class="ds">'+esc(p.d)+'</div>':'')+(p.c&&p.c[0]&&p.k!=='f'?'<div class="nt">💰 <span class="cs">'+mon(p.c)+'</span> pour 2</div>':p.c&&p.c[0]?'<div class="nt">🍽️ ≈ '+mon(p.c)+' pour 2</div>':'')+(p.n?'<div class="nt">ℹ️ '+esc(p.n)+(p.cp?copyBtn(p.cp):'')+'</div>':'')+(p.ap?'<div class="nt">📍 position approximative</div>':'')+(kb<50&&p.ll[0]>0?'<div class="nt"><b class="'+(kb<20?'r':'o')+'">⚠ '+Math.round(kb)+' km de la frontière TH–KH</b></div>':'')+''+hrLine(p)+locLine(p)+'<div class="ac"><button class="lk" data-pt="'+k+'">🗺 Voir sur la carte</button><details class="more"><summary>Plus d’actions</summary><div class="more-in"><button class="lk" data-guide="'+k+'">🧭 Guider</button><a class="lk" href="'+geoLink(p)+'">📱 appli carte</a><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?route=%3B'+p.ll[0]+'%2C'+p.ll[1]+'">Itinéraire ↗</a></div></details></div></div></div>';
-  v.legs.forEach(function(l){if(l.a===k)h+=lgHtml(l)})});
+  v.legs.forEach(function(l){if(l.a===k)h+=lgHtml(l)});h+=libStepHtml(i,k)});
  h+='</div>';if(v.pts.some(wkOf))h+='<div class="m">📷 Photos : Wikipédia / Wikimedia Commons (licences libres ; touchez une photo pour sa source). Téléchargées en ligne, puis gardées sur l’appareil.</div>';
- h+=poisHtml(i,v);
  if(v.tips&&v.tips.length)h+=det('tips','💡 Astuces','<ul class="p">'+v.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>',1);
  if(v.book&&v.book.length)h+=det('book','✅ À vérifier / réserver','<ul class="k">'+v.book.map(function(x,k){var id='bk'+i+'_'+k;return '<li><label><input type="checkbox" data-ck="'+id+'" '+(LS.get(id,false)?'checked':'')+'>'+esc(x)+'</label></li>'}).join('')+'</ul>',1);
- var near=nearby(v);if(near.length)h+=det('near','📚 Dans ta bibliothèque, à proximité',near.map(function(r){return '<div class="m" style="padding:3px 0"><span class="dot" style="background:'+TC[r[3]][0]+'"></span><a href="#" data-fly="'+r[0]+','+r[1]+'">'+esc(r[2])+'</a> · '+r[3]+' · '+r[6].toFixed(1)+' km</div>'}).join(''),0);
  h+=det('note','📝 Notes','<textarea data-note="'+i+'" placeholder="Notes du jour (enregistrées sur cet appareil)">'+esc(LS.get('note'+i,''))+'</textarea>',1);
  h+=det('exp','💸 Dépenses réelles',expHtml(i),0);
  return h}
@@ -370,7 +383,7 @@ $('#bGps').onclick=function(){if(gpsW!=null){navigator.geolocation.clearWatch(gp
 $('#zi').onclick=function(){map.zoomIn()};$('#zo').onclick=function(){map.zoomOut()};
 $$('.tab').forEach(function(b){b.onclick=function(){setTab(b.dataset.t)}});
 /* couches */
-(function(){var h=[['osm','Fond de carte en ligne (OpenStreetMap France, mis en cache)'],['A','Bibliothèque · niveau A (immanquables)'],['B','Bibliothèque · niveau B'],['C','Bibliothèque · niveau C'],['near','Bibliothèque : seulement ±14 km du jour'],['ov','Frontière TH–KH, zones 20/50 km, couloir Padang Besar–Hat Yai'],['prov','Provinces et avis officiels (Yala, Pattani, Narathiwat, Songkhla, Satun, Phatthalung)'],['roads','Routes principales (Natural Earth)'],['rail','Voies ferrées'],['riv','Rivières et lacs'],['plc','Noms de villes'],['snap','Trajets calés sur les routes quand c’est possible'],['lab','Étiquettes des étapes']];
+(function(){var h=[['osm','Fond de carte en ligne (OpenStreetMap France, mis en cache)'],['A','Cercles bibliothèque : niveau A · rouge (incontournable)'],['B','Cercles bibliothèque : niveau B · orange (à voir)'],['C','Cercles bibliothèque : niveau C · gris (option)'],['near','Bibliothèque : seulement ±14 km du jour'],['ov','Frontière TH–KH, zones 20/50 km, couloir Padang Besar–Hat Yai'],['prov','Provinces et avis officiels (Yala, Pattani, Narathiwat, Songkhla, Satun, Phatthalung)'],['roads','Routes principales (Natural Earth)'],['rail','Voies ferrées'],['riv','Rivières et lacs'],['plc','Noms de villes'],['snap','Trajets calés sur les routes quand c’est possible'],['lab','Étiquettes des étapes']];
  $('#layl').innerHTML=h.map(function(a){return '<label><input type="checkbox" data-op="'+a[0]+'" '+(OP[a[0]]?'checked':'')+'>'+a[1]+'</label>'}).join('');
  $$('[data-op]').forEach(function(e){e.onchange=function(){OP[e.dataset.op]=e.checked;saveOP();applyLayers();if(e.dataset.op==='lab'||e.dataset.op==='snap')renderMap()}});
  var zh=document.createElement('div');zh.className='m';zh.id='zh';$('#layl').appendChild(zh);function uz(){var z=map.getZoom();zh.textContent='Zoom '+z+' · '+(z<8?'fond vectoriel hors-ligne seul : zoomez à ≥ 10 pour voir rues et sites (tuiles en ligne ou en cache).':z<10?'tuiles de fond en cache si disponibles ; détails de ville à partir de 10.':'niveau ville : tuiles en cache si téléchargées.')}map.on('zoomend',uz);uz();

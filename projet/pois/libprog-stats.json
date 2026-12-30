@@ -1,0 +1,169 @@
+{
+ "lib": 1147,
+ "matched": 382,
+ "totalSuggestions": 354,
+ "byDay": [
+  {
+   "day": 1,
+   "city": "kl",
+   "total": 18,
+   "steps": 3
+  },
+  {
+   "day": 2,
+   "city": "kl",
+   "total": 18,
+   "steps": 3
+  },
+  {
+   "day": 3,
+   "city": "cameron",
+   "total": 11,
+   "steps": 2
+  },
+  {
+   "day": 4,
+   "city": "cameron",
+   "total": 14,
+   "steps": 5
+  },
+  {
+   "day": 5,
+   "city": "ipoh",
+   "total": 13,
+   "steps": 3
+  },
+  {
+   "day": 6,
+   "city": "penang",
+   "total": 18,
+   "steps": 3
+  },
+  {
+   "day": 7,
+   "city": "penang",
+   "total": 18,
+   "steps": 4
+  },
+  {
+   "day": 8,
+   "city": "phuket",
+   "total": 1,
+   "steps": 1
+  },
+  {
+   "day": 9,
+   "city": "krabi",
+   "total": 3,
+   "steps": 2
+  },
+  {
+   "day": 10,
+   "city": "krabi",
+   "total": 6,
+   "steps": 3
+  },
+  {
+   "day": 11,
+   "city": "khaosok",
+   "total": 1,
+   "steps": 1
+  },
+  {
+   "day": 12,
+   "city": "khaosok",
+   "total": 1,
+   "steps": 1
+  },
+  {
+   "day": 13,
+   "city": "bangkok",
+   "total": 18,
+   "steps": 1
+  },
+  {
+   "day": 14,
+   "city": "bangkok",
+   "total": 18,
+   "steps": 5
+  },
+  {
+   "day": 15,
+   "city": "bangkok",
+   "total": 18,
+   "steps": 3
+  },
+  {
+   "day": 16,
+   "city": "bangkok",
+   "total": 18,
+   "steps": 2
+  },
+  {
+   "day": 17,
+   "city": "siemreap",
+   "total": 17,
+   "steps": 2
+  },
+  {
+   "day": 18,
+   "city": "siemreap",
+   "total": 18,
+   "steps": 6
+  },
+  {
+   "day": 19,
+   "city": "siemreap",
+   "total": 18,
+   "steps": 4
+  },
+  {
+   "day": 20,
+   "city": "siemreap",
+   "total": 16,
+   "steps": 1
+  },
+  {
+   "day": 21,
+   "city": "phnompenh",
+   "total": 18,
+   "steps": 3
+  },
+  {
+   "day": 22,
+   "city": "phnompenh",
+   "total": 18,
+   "steps": 4
+  },
+  {
+   "day": 23,
+   "city": "phnompenh",
+   "total": 18,
+   "steps": 5
+  },
+  {
+   "day": 24,
+   "city": "kampot",
+   "total": 4,
+   "steps": 2
+  },
+  {
+   "day": 25,
+   "city": "kampot",
+   "total": 13,
+   "steps": 3
+  },
+  {
+   "day": 26,
+   "city": "phnompenh",
+   "total": 18,
+   "steps": 2
+  },
+  {
+   "day": 27,
+   "city": "phnompenh",
+   "total": 2,
+   "steps": 1
+  }
+ ]
+}

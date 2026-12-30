@@ -20,7 +20,7 @@ export const CITIES = {
   kampot:    { label: 'Kampot · Kep',          fr: 'Kampot',            en: 'Kampot',                lat: 10.61,   lon: 104.18,   radius: 23000 }
 };
 
-export const DAY_CITY = ['kl','kl','cameron','cameron','ipoh','penang','penang','phuket','phuket','krabi','krabi','khaosok','khaosok','bangkok','bangkok','bangkok','bangkok','siemreap','siemreap','siemreap','siemreap','phnompenh','phnompenh','phnompenh','kampot','kampot','kampot','phnompenh'];
+export const DAY_CITY = ['kl','kl','cameron','cameron','ipoh','penang','penang','phuket','krabi','krabi','khaosok','khaosok','bangkok','bangkok','bangkok','bangkok','siemreap','siemreap','siemreap','siemreap','phnompenh','phnompenh','phnompenh','kampot','kampot','phnompenh','phnompenh'];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

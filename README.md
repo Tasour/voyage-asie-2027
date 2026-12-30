@@ -20,6 +20,14 @@ Toutes les réservations vérifiées (13 hébergements, 5 vols, 8 billets 12Go, 
 
 Leaflet (BSD-2), Natural Earth (domaine public), OpenStreetMap (ODbL), Wikipédia (photos mises en cache).
 
+## POI touristiques — bibliothèque A/B/C + enrichissements OSM/Wikivoyage
+
+- Les cercles de la carte sont la **Bibliothèque** (`lib.json`) : niveau A rouge (incontournable), B orange (à voir), C gris (option).
+- Les fiches sont enrichies par correspondance nom + proximité avec OpenStreetMap (ODbL) et Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors).
+- Chaque étape du programme affiche, dans la timeline, les suggestions de la bibliothèque autour d’elle (A/B visibles, C dans un dépliant gris).
+- Régénérer les suggestions : `cd projet/pois && node build-libprog.mjs` → `projet/source/d_libprog.js`.
+- MCP local `organic-maps` : OSM/Wikivoyage + exports KMZ/GeoJSON/GPX (outil `export_organicmaps`, fichiers dans `projet/pois/exports/`).
+
 ## POI touristiques (OpenStreetMap + Wikivoyage)
 
 - Onglet Jour : section repliable « À voir autour » (top 12 autour des étapes du jour), sources OpenStreetMap (ODbL) et Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors).
