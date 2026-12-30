@@ -212,6 +212,27 @@ var pc=$('#pc');
 function setTab(t){S.tab=t;LS.set('tab',t);$$('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});renderPanel();pc.scrollTop=0;if(innerWidth<900&&$('#panel').classList.contains('peek'))setPanel('half')}
 function renderPanel(){SCL=[];var f={day:tabDay,trip:tabTrip,bud:tabBud,bor:tabBor,res:tabRes,pra:tabPra,loc:tabLoc}[S.tab]||tabDay;pc.innerHTML=f();bindPanel();hydrate(pc);updGuide()}
 function lgHtml(l){var M=MODE[l.m]||MODE.bus;return '<div class="lg" style="--lc:'+M[2]+'"><b>'+M[0]+' '+esc(l.nm)+'</b>'+(l.rv?' <span class="tag g">Réservé</span>':'')+' · '+esc(l.dur||'')+(l.c&&l.c[0]?' · <span class="cs">'+mon(l.c)+'</span> <span class="m">pour 2</span>':'')+(l.w?'<div class="m">🎫 '+esc(l.w)+(l.cp?copyBtn(l.cp):'')+'</div>':'')+(l.n?'<div class="m">ℹ️ '+esc(l.n)+'</div>':'')+(l.opt?'<div><button class="lk" data-opt="'+l.opt+'">⚖ comparer les options</button></div>':'')+'</div>'}
+function poisHtml(i,v){
+ if(!window.POIS||!window.POIS_DAY)return '';
+ var key=window.POIS_DAY[i],c=window.POIS[key];if(!c||!c.items||!c.items.length)return '';
+ var anchors=v.pts.map(function(p){return p.ll}).filter(function(x){return Array.isArray(x)&&x.length===2});
+ if(!anchors.length)return '';
+ function dDay(x){var m=1e9;anchors.forEach(function(ll){var d=hav(ll[0],ll[1],x.lat,x.lon);if(d<m)m=d});return m}
+ function same(x){return anchors.some(function(ll){return hav(ll[0],ll[1],x.lat,x.lon)<0.08})}
+ function fmtD(d){return d<1?Math.round(d*1000)+' m':d.toFixed(1).replace('.',',')+' km'}
+ var list=c.items.filter(function(x){return !same(x)}).map(function(x){var d=dDay(x);return {x:x,d:d,r:d-(x.s&&x.s.indexOf('Wikivoyage')>=0?0.8:0)-(x.k==='À voir'?0.2:0)}})
+  .filter(function(o){return o.d<=3.0}).sort(function(a,b){return a.r-b.r}).slice(0,12);
+ if(!list.length)return '';
+ var b='<ul class="poil">'+list.map(function(o){var x=o.x;
+  return '<li><a href="#" data-fly="'+x.lat+','+x.lon+',16"><b>'+esc(x.n)+'</b></a> <span class="tag">'+esc(x.k)+'</span> <span class="m">à ≈ '+fmtD(o.d)+'</span>'+
+   (x.d?'<br><span class="m">'+esc(x.d)+'</span>':'')+
+   (x.h?'<br><span class="m">🕘 '+esc(x.h)+'</span>':'')+
+   '<br><span class="m">Source : '+esc(x.s)+'</span>'+
+   (x.u?' <a class="lk" target="_blank" rel="noopener" href="'+esc(x.u)+'">site ↗</a>':'')+
+   (x.p?' <a class="lk" target="_blank" rel="noopener" href="'+esc(x.p)+'">Wikivoyage ↗</a>':'')+'</li>'
+ }).join('')+'</ul><div class="m">OpenStreetMap contributors (ODbL) · Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors). Distance à vol d’oiseau depuis les étapes du jour ; top 12 le plus proche.</div>';
+ return det('pois'+i,'🧭 À voir autour · '+list.length+' lieux (OSM + Wikivoyage)',b,0);
+}
 function tabDay(){var i=S.day;
  if(i<0){var tot=0,h='<h3>🌏 Tout le voyage · '+N+' jours</h3><div class="m">Touchez un jour pour l’ouvrir sur la carte.</div>';var t=todayIdx();if(t<0)h+='<div class="bn low">Départ dans <b>'+(-t)+' jour'+(-t>1?'s':'')+'</b> (3 janvier 2027).</div>';
   for(var d=0;d<N;d++){var v=V(d),c=dayCost(d);tot+=c.tot;h+='<div class="card" data-day="'+d+'" style="cursor:pointer"><b>J'+(d+1)+' · '+dl(d)+'</b> <span class="tag" style="color:'+(ccOf(v)==='MY'?'#2f9e6b':ccOf(v)==='TH'?'#e08a1e':'#6b5bd6')+'">'+ccOf(v)+'</span><br>'+esc(v.t)+(v.risk==='mod'?' <span class="tag o">frontière</span>':'')+'<div class="m">🛏️ '+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+' · ≈ '+fmtU(c.tot)+' pour 2</div></div>'}
@@ -234,6 +255,7 @@ function tabDay(){var i=S.day;
   h+='<div class="st"><div class="nb" style="background:'+K[1]+'">'+(k+1)+'</div><div class="bd">'+photoHtml(p)+'<div class="tt"><span class="tm">'+esc(p.t||'')+'</span><span class="nm">'+K[0]+' '+esc(p.nm)+'</span>'+(p.rv?' <span class="tag g">Réservé</span>':'')+'</div>'+(p.d?'<div class="ds">'+esc(p.d)+'</div>':'')+(p.c&&p.c[0]&&p.k!=='f'?'<div class="nt">💰 <span class="cs">'+mon(p.c)+'</span> pour 2</div>':p.c&&p.c[0]?'<div class="nt">🍽️ ≈ '+mon(p.c)+' pour 2</div>':'')+(p.n?'<div class="nt">ℹ️ '+esc(p.n)+(p.cp?copyBtn(p.cp):'')+'</div>':'')+(p.ap?'<div class="nt">📍 position approximative</div>':'')+(kb<50&&p.ll[0]>0?'<div class="nt"><b class="'+(kb<20?'r':'o')+'">⚠ '+Math.round(kb)+' km de la frontière TH–KH</b></div>':'')+''+hrLine(p)+locLine(p)+'<div class="ac"><button class="lk" data-pt="'+k+'">🗺 Voir sur la carte</button><details class="more"><summary>Plus d’actions</summary><div class="more-in"><button class="lk" data-guide="'+k+'">🧭 Guider</button><a class="lk" href="'+geoLink(p)+'">📱 appli carte</a><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?route=%3B'+p.ll[0]+'%2C'+p.ll[1]+'">Itinéraire ↗</a></div></details></div></div></div>';
   v.legs.forEach(function(l){if(l.a===k)h+=lgHtml(l)})});
  h+='</div>';if(v.pts.some(wkOf))h+='<div class="m">📷 Photos : Wikipédia / Wikimedia Commons (licences libres ; touchez une photo pour sa source). Téléchargées en ligne, puis gardées sur l’appareil.</div>';
+ h+=poisHtml(i,v);
  if(v.tips&&v.tips.length)h+=det('tips','💡 Astuces','<ul class="p">'+v.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>',1);
  if(v.book&&v.book.length)h+=det('book','✅ À vérifier / réserver','<ul class="k">'+v.book.map(function(x,k){var id='bk'+i+'_'+k;return '<li><label><input type="checkbox" data-ck="'+id+'" '+(LS.get(id,false)?'checked':'')+'>'+esc(x)+'</label></li>'}).join('')+'</ul>',1);
  var near=nearby(v);if(near.length)h+=det('near','📚 Dans ta bibliothèque, à proximité',near.map(function(r){return '<div class="m" style="padding:3px 0"><span class="dot" style="background:'+TC[r[3]][0]+'"></span><a href="#" data-fly="'+r[0]+','+r[1]+'">'+esc(r[2])+'</a> · '+r[3]+' · '+r[6].toFixed(1)+' km</div>'}).join(''),0);

@@ -19,3 +19,10 @@ Toutes les réservations vérifiées (13 hébergements, 5 vols, 8 billets 12Go, 
 ## Crédits
 
 Leaflet (BSD-2), Natural Earth (domaine public), OpenStreetMap (ODbL), Wikipédia (photos mises en cache).
+
+## POI touristiques (OpenStreetMap + Wikivoyage)
+
+- Onglet Jour : section repliable « À voir autour » (top 12 autour des étapes du jour), sources OpenStreetMap (ODbL) et Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors).
+- Export Organic Maps : `projet/pois/exports/voyage-asie-2027-pois.kmz` (1 188 lieux, dossiers par ville), plus GeoJSON et GPX.
+- MCP local `organic-maps` : `~/.config/opencode/mcp-organic-maps/server.mjs` (tools `pois_osm`, `wikivoyage_page`, `wikivoyage_listings`, `pois_merged`, `export_organicmaps`).
+- Régénérer : `cd projet/pois && node fetch-pois.mjs` (cache dans `cache/`, puis `projet/source/d_pois.js` et exports).

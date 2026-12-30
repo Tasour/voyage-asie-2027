@@ -65,6 +65,9 @@ h4{margin:10px 0 4px;font-size:.9rem}
 .sum div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 9px;font-size:.8rem}
 .sum b{display:block;font-size:1.02rem}
 .sum .sub{display:block;font-size:.68rem;color:var(--mut);margin-top:2px}
+ul.poil{list-style:none;padding:0;margin:4px 0}
+ul.poil li{padding:5px 0;border-bottom:1px solid var(--bd);font-size:.82rem;line-height:1.35}
+ul.poil li:last-child{border-bottom:0}
 .daytools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 2px;font-size:.78rem}
 .cp{border:1px solid var(--bd);background:var(--card);border-radius:7px;font-size:.72rem;padding:1px 5px;margin-left:4px;cursor:pointer;color:var(--ac)}
 .ac details.more{display:inline-block}
