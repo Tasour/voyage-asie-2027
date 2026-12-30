@@ -232,7 +232,7 @@ function selDay(i,noFit){var _prev=S.day;S.day=i;S.dayRoute=false;LS.set('day',i
 /* ---------- panneau ---------- */
 var pc=$('#pc');
 function setTab(t){S.tab=t;LS.set('tab',t);$$('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});renderPanel();pc.scrollTop=0;if(innerWidth<900&&$('#panel').classList.contains('peek'))setPanel('half')}
-function renderPanel(){SCL=[];var f={day:tabDay,trip:tabTrip,bud:tabBud,bor:tabBor,res:tabRes,pra:tabPra,loc:tabLoc}[S.tab]||tabDay;pc.innerHTML=f();bindPanel();hydrate(pc);updGuide()}
+function renderPanel(){SCL=[];var f={day:tabDay,trip:tabTrip,bud:tabBud,bor:tabBor,res:tabRes,pra:tabPra,loc:tabLoc,env:tabEnv}[S.tab]||tabDay;pc.innerHTML=f();bindPanel();hydrate(pc);updGuide()}
 function lgHtml(l){var M=MODE[l.m]||MODE.bus;var ex=S.day>=0?legRoute(V(S.day),l):null;var rt=ex?'<div class="m">🗺️ Tracé exact OSRM : '+(ex.dist<1000?ex.dist+' m':(ex.dist/1000).toFixed(1).replace('.',',')+' km')+' · '+fmtDur(ex.dur)+' ('+(ex.p==='foot'?'à pied':ex.p==='bike'?'vélo':'voiture')+')</div>':'';return '<div class="lg" style="--lc:'+M[2]+'"><b>'+M[0]+' '+esc(l.nm)+'</b>'+(l.rv?' <span class="tag g">Réservé</span>':'')+' · '+esc(l.dur||'')+(l.c&&l.c[0]?' · <span class="cs">'+mon(l.c)+'</span> <span class="m">pour 2</span>':'')+rt+(l.w?'<div class="m">🎫 '+esc(l.w)+(l.cp?copyBtn(l.cp):'')+'</div>':'')+(l.n?'<div class="m">ℹ️ '+esc(l.n)+'</div>':'')+(l.opt?'<div><button class="lk" data-opt="'+l.opt+'">⚖ comparer les options</button></div>':'')+'</div>'}
 function poisHtml(i,v){
  if(!window.POIS||!window.POIS_DAY)return '';
@@ -277,6 +277,24 @@ function libStepHtml(i,k){
  if(ab.length)h+='<div class="libbox"><div class="libh">↳ Détours bibliothèque optimisés'+rh+'</div>'+ab.map(libItemHtml).join('')+'</div>';
  if(cs.length)h+='<details class="libc"><summary>⚪ Options C · '+cs.length+' lieu'+(cs.length>1?'x':'')+'</summary>'+cs.map(libItemHtml).join('')+'</details>';
  return h}
+var ENV=(window.ENVIES||[]);ENV.forEach(function(e,i){e.i=i});
+var ENV_ST={ok:['✅','g','déjà au programme'],add:['➕','o','à ajouter'],choice:['🔀','o','choix'],out:['⛔','','hors créneau']};
+function envUl(list){return '<ul class="p">'+list.map(function(e){var st=ENV_ST[e.s]||['','',''];var ck='ev'+e.i;return '<li><label><input type="checkbox" data-ck="'+ck+'" '+(LS.get(ck,false)?'checked':'')+'> <b>'+esc(e.n)+'</b> <span class="tag '+st[1]+'">'+st[0]+' '+esc(st[2])+'</span>'+(e.x?'<br><span class="m">'+esc(e.x)+'</span>':'')+'</label></li>'}).join('')+'</ul>'}
+function enviesHtml(i){var list=ENV.filter(function(e){return e.d===i+1});if(!list.length)return '';var by={ok:[],add:[],choice:[],out:[]};list.forEach(function(e){if(by[e.s])by[e.s].push(e)});
+ var h='';if(by.add.length)h+='<h4>➕ À ajouter au créneau</h4>'+envUl(by.add);
+ if(by.choice.length)h+='<h4>🔀 Choix et alternatives</h4>'+envUl(by.choice);
+ if(by.ok.length)h+='<details class="more"><summary>✅ Déjà au programme ('+by.ok.length+')</summary>'+envUl(by.ok)+'</details>';
+ if(by.out.length)h+='<details class="more"><summary>⛔ Hors créneau ('+by.out.length+')</summary>'+envUl(by.out)+'</details>';
+ var open=(by.add.length||by.choice.length)?1:0;
+ return det('env'+i,'🎯 Envies & choix du jour ('+list.length+')',h,open)}
+function tabEnv(){var E=ENV,checked=0;E.forEach(function(e){if(LS.get('ev'+e.i,false))checked++});var h='<h3>🎯 Envies & choix du voyage</h3><div class="m">'+E.length+' envies de la liste, confrontées aux 27 jours. '+checked+' cochée'+ (checked>1?'s':'')+'. Les ➕ sont à ajouter dans un créneau ; les 🔀 sont des alternatives (à choisir à la place du programme, sans modifier les réservations) ; les ⛔ sont hors créneau.</div>';
+ var C=window.ENVIES_CITIES||{};Object.keys(C).forEach(function(c){var list=E.filter(function(e){return e.c===c});if(!list.length)return;var by={add:[],choice:[],ok:[],out:[]};list.forEach(function(e){if(by[e.s])by[e.s].push(e)});
+  h+='<h3>'+esc(C[c])+' <span class="m">('+list.length+' items)</span></h3>';
+  if(by.add.length)h+='<h4>➕ À ajouter ('+by.add.length+')</h4>'+envUl(by.add);
+  if(by.choice.length)h+='<h4>🔀 Choix et alternatives ('+by.choice.length+')</h4>'+envUl(by.choice);
+  if(by.ok.length)h+='<h4>✅ Déjà au programme ('+by.ok.length+')</h4>'+envUl(by.ok);
+  if(by.out.length)h+='<h4>⛔ Hors créneau ('+by.out.length+')</h4>'+envUl(by.out)});
+ return h}
 function tabDay(){var i=S.day;
  if(i<0){var tot=0,h='<h3>🌏 Tout le voyage · '+N+' jours</h3><div class="m">Touchez un jour pour l’ouvrir sur la carte.</div>';var t=todayIdx();if(t<0)h+='<div class="bn low">Départ dans <b>'+(-t)+' jour'+(-t>1?'s':'')+'</b> (3 janvier 2027).</div>';
   for(var d=0;d<N;d++){var v=V(d),c=dayCost(d);tot+=c.tot;h+='<div class="card" data-day="'+d+'" style="cursor:pointer"><b>J'+(d+1)+' · '+dl(d)+'</b> <span class="tag" style="color:'+(ccOf(v)==='MY'?'#2f9e6b':ccOf(v)==='TH'?'#e08a1e':'#6b5bd6')+'">'+ccOf(v)+'</span><br>'+esc(v.t)+(v.risk==='mod'?' <span class="tag o">frontière</span>':'')+'<div class="m">🛏️ '+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+' · ≈ '+fmtU(c.tot)+' pour 2</div></div>'}
@@ -299,6 +317,7 @@ function tabDay(){var i=S.day;
   h+='<div class="st"><div class="nb" style="background:'+K[1]+'">'+(k+1)+'</div><div class="bd">'+photoHtml(p)+'<div class="tt"><span class="tm">'+esc(p.t||'')+'</span><span class="nm">'+K[0]+' '+esc(p.nm)+'</span>'+(p.rv?' <span class="tag g">Réservé</span>':'')+'</div>'+(p.d?'<div class="ds">'+esc(p.d)+'</div>':'')+(p.c&&p.c[0]&&p.k!=='f'?'<div class="nt">💰 <span class="cs">'+mon(p.c)+'</span> pour 2</div>':p.c&&p.c[0]?'<div class="nt">🍽️ ≈ '+mon(p.c)+' pour 2</div>':'')+(p.n?'<div class="nt">ℹ️ '+esc(p.n)+(p.cp?copyBtn(p.cp):'')+'</div>':'')+(p.ap?'<div class="nt">📍 position approximative</div>':'')+(kb<50&&p.ll[0]>0?'<div class="nt"><b class="'+(kb<20?'r':'o')+'">⚠ '+Math.round(kb)+' km de la frontière TH–KH</b></div>':'')+''+hrLine(p)+locLine(p)+'<div class="ac"><button class="lk" data-pt="'+k+'">🗺 Voir sur la carte</button><details class="more"><summary>Plus d’actions</summary><div class="more-in"><button class="lk" data-guide="'+k+'">🧭 Guider</button><a class="lk" href="'+geoLink(p)+'">📱 appli carte</a><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?route=%3B'+p.ll[0]+'%2C'+p.ll[1]+'">Itinéraire ↗</a></div></details></div></div></div>';
   v.legs.forEach(function(l){if(l.a===k)h+=lgHtml(l)});h+=libStepHtml(i,k)});
  h+='</div>';if(v.pts.some(wkOf))h+='<div class="m">📷 Photos : Wikipédia / Wikimedia Commons (licences libres ; touchez une photo pour sa source). Téléchargées en ligne, puis gardées sur l’appareil.</div>';
+ h+=enviesHtml(i);
  if(v.tips&&v.tips.length)h+=det('tips','💡 Astuces','<ul class="p">'+v.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>',1);
  if(v.book&&v.book.length)h+=det('book','✅ À vérifier / réserver','<ul class="k">'+v.book.map(function(x,k){var id='bk'+i+'_'+k;return '<li><label><input type="checkbox" data-ck="'+id+'" '+(LS.get(id,false)?'checked':'')+'>'+esc(x)+'</label></li>'}).join('')+'</ul>',1);
  h+=det('note','📝 Notes','<textarea data-note="'+i+'" placeholder="Notes du jour (enregistrées sur cet appareil)">'+esc(LS.get('note'+i,''))+'</textarea>',1);
