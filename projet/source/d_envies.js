@@ -17,22 +17,21 @@ A('kl',1,'choice',['The Linc KL'],'Centre commercial, alternative si vous restez
 A('kl',1,'choice',['Helipad Skybar'],'Nightcap après Petronas ou un autre soir');
 A('kl',1,'choice',['House of Wheat Cafe','Cookiecrumbs','Jamboo Concept Store'],'Pauses café/dessert optionnelles J1/J2');
 A('kl',1,'out',['Sunway Lagoon parc aquatique','Skyline Luge Kuala Lumpur (Mario Kart)'],'Demi-journée/journée loin du centre : hors créneau');
-A('kl',2,'ok',['Petaling Street','Chinatown','Batu Caves','Dataran Merdeka / Place de l’indépendance','Merdeka Square','Bangunan Sultan Abdul Samad','Masjid Jamek','Sri Mahamariamman Temple','Central Market'],'Programme J2');
-A('kl',2,'ok',['Jalan Alor Food Street','Bukit Bintang'],'Programme J1 (même liste KL)');
+A('kl',2,'ok',['Petaling Street','Chinatown','Batu Caves','Dataran Merdeka / Merdeka Square / Place de l’indépendance','Bangunan Sultan Abdul Samad','Masjid Jamek','Sri Mahamariamman Temple','Central Market'],'Programme J2');
+A('kl',1,'ok',['Jalan Alor Food Street','Bukit Bintang'],'Programme J1');
 A('kl',2,'add',['Kwai Chai Hong'],'J2 13h45–14h00, quartier Petaling Street');
 A('kl',2,'add',['REXKL (librairie)'],'J2 14h00–14h20, à côté de Petaling Street');
 A('kl',2,'add',['Guan Di Temple'],'J2 12h20–12h35, Jalan Tun H S Lee');
 A('kl',2,'add',['Kasturi Walk'],'J2, collé à Central Market');
 A('kl',2,'add',['River of Life'],'J2 11h30–11h50, juste après Masjid Jamek');
-A('kl',2,'choice',['Thean Hou Temple'],'Pause active J2 15h15–16h45 — choisir Thean Hou OU Masjid Negara + Perdana Botanical Garden');
+A('kl',2,'choice',['Thean Hou Temple (Thea Hou Temple)'],'Pause active J2 15h15–16h45 — choisir Thean Hou OU Masjid Negara + Perdana Botanical Garden');
 A('kl',2,'choice',['Mosquée Nationale Masjid Negara','Perdana Botanical Garden'],'Pause active J2 15h15–16h45 (ou Thean Hou Temple)');
 A('kl',2,'choice',['Taman Tugu'],'Alternative matinée à Batu Caves, ou ajout si matin libre');
 A('kl',2,'choice',['Masjid Putra (mosquée rose)','Masjid Wilayah','Secret Garden Putrajaya'],'Putrajaya : 30–40 min, demi-journée alternative');
 A('kl',2,'choice',['Chin Swee Caves Temple'],'Genting : 1 h, demi-journée alternative');
-A('kl',2,'out',['Masjid Putra — sortie Putrajaya (doublon)'],'Doublon de la ligne Masjid Putra ci-dessus');
 
 /* Cameron Highlands */
-A('cameron',4,'ok',['Mossy Forest','BOH TEA Plantation (Boh Sungai Palas)','Butterfly Farm','EE Feng Gu Bee Farm'],'Tour J4 : Mossy Forest 09h00, BOH 10h45, ferme papillons/abeilles 12h30');
+A('cameron',4,'ok',['Mossy Forest','BOH TEA Plantation (Boh Sungai Palas)','Butterfly Farm (Ferme à papillons)','EE Feng Gu Bee Farm (Ferme aux abeilles)'],'Tour J4 : Mossy Forest 09h00, BOH 10h45, ferme papillons/abeilles 12h30');
 A('cameron',3,'choice',['Trails 10 & 6'],'Alternative à la balade thé J3 15h30 (1–2 h, vérifier météo)');
 A('cameron',4,'add',['Flora Park','The Sheep Sanctuary'],'J4 après-midi 14h30–16h30, cluster Kea Farm');
 A('cameron',4,'add',['Lavender Garden','Strawberry Farm','Dream View Garden','Cactus Point'],'Cluster Kea Farm : choisir 2–3 arrêts au total avec Flora Park/Sheep Sanctuary');
@@ -41,14 +40,13 @@ A('cameron',4,'choice',['Cameron Valley Tea'],'Alternative à BOH Sungai Palas')
 A('cameron',4,'choice',['Lata Skandar'],'Cascade : trajet voiture, demi-journée');
 
 /* Ipoh */
-A('ipoh',5,'ok',['Ipoh Old Town','Heritage Trail','Mural Art Trail','Ipoh White Coffee','Concubine Lane','Sam Poh Tong','Kek Lok Tong / Gua Kek Look Tong','Perak Tong'],'Programme J5');
+A('ipoh',5,'ok',['Ipoh Old Town','Heritage Trail (patrimoine)','Mural Art Trail (street art)','Ipoh White Coffee','Concubine Lane','Sam Poh Tong','Kek Lok Tong / Gua Kek Look Tong','Perak Tong'],'Programme J5');
 A('ipoh',5,'add',['Kong Heng Square artisan market (Kong Penh Square)','BOOKXCESS'],'J5 12h15–13h15 autour de Concubine Lane (vérifier ouverture)');
 A('ipoh',5,'add',['Kinta Riverwalk'],'J5 20h00 après le dîner');
 A('ipoh',5,'add',['Nam Thean Tong','Ling Sen Tong'],'J5 13h45–14h45 autour de Sam Poh Tong (2 arrêts rapides)');
 A('ipoh',5,'choice',['Gunung Lang Recreational Park','Tasik Cermin 2 (excursion)'],'Remplacent Perak Tong selon l’envie (choisir un seul)');
 A('ipoh',5,'choice',['Canning Dim Sum'],'Déjeuner alternatif J5 (vérifier horaires)');
 A('ipoh',5,'choice',['Kin Loong Valley','Qing Xin Ling Leisure'],'Demi-journée alternative aux grottes');
-A('ipoh',5,'ok',['Gunung Lang Recreational ParkSam Poh Tong Temple (doublon)'],'Doublon de Gunung Lang + Sam Poh Tong, déjà traités ci-dessus');
 
 /* Penang */
 A('penang',6,'ok',['George Town','Chew Jetties / Clan Jetties','Street Art'],'Programme J6/J7/J8');
@@ -61,11 +59,12 @@ A('penang',6,'choice',['Komtar Tower','Top Tower'],'Rainbow Skywalk : à la plac
 A('penang',6,'choice',['Gurney Drive'],'Dîner hawker alternatif J6/J7');
 A('penang',6,'choice',['Tropical Spice Garden','Kampung Agong','Balik Pulau Paddy Field','Monkey Beach','Batu Feringgi Beach'],'Sorties nature/plage demi-journée : en choisir une seule à la place de Penang Hill/Kek Lok Si');
 A('penang',6,'choice',['TeddyVille Museum','Fotopause'],'Options pluie / photos');
-A('penang',6,'out',['Tropical Spice Garden — doublon'],'Doublon déjà listé');
 
 /* Phuket */
 A('phuket',8,'ok',['Phuket Old Town','Thalang Road','Soi Romanee','Old Town market (marché du dimanche)'],'Vieille ville J8 18h30, marché du dimanche Thalang Road');
-A('phuket',8,'add',['Dibuk Road','Cat Mongkol Nimit','Yellow Clock Tower','Yelloow Phuket','Hey Mango'],'Balade vieille ville J8/J9');
+A('phuket',8,'add',['Dibuk Road','Cat Mongkol Nimit'],'Balade vieille ville J8/J9');
+A('phuket',9,'ok',['Phuket Old Town · balade du matin'],'Balade cafés et ruelles J9 09h00 avant le bus de 11h30');
+A('phuket',9,'add',['Yellow Clock Tower','Yelloow Phuket','Hey Mango'],'Balade vieille ville J9 matin (avant le bus de 11h30)');
 A('phuket',8,'choice',['Cafe viewpoint'],'Pause café selon localisation');
 A('phuket',8,'out',['Giant Budha','Elephant Sanctuary','Ma doo bua','Don Phi phi viewpoint','Karon/Kata beaches','Promthep Cape'],'Loin de Phuket Town ou excursions mer : pas de temps avec l’arrivée J8 et le bus J9 à 11h30');
 
@@ -116,12 +115,11 @@ A('siemreap',20,'choice',['Lotus Silk Farm'],'J20 16h00–17h00, alternative à 
 A('siemreap',20,'choice',['Kampong Phluk floating village'],'Demi-journée Tonlé Sap : remplace plutôt la journée J20 sites éloignés');
 A('siemreap',20,'choice',['Phnom Kulen NP'],'Demi-journée/journée : alternative à J20 sites éloignés');
 A('siemreap',18,'choice',['Kun Khmer class'],'Fin d’après-midi J18/J19, réservation nécessaire');
-A('siemreap',20,'out',['Kampong Phluk (doublon)'],'Doublon de Kampong Phluk floating village');
 
 /* Phnom Penh */
 A('phnompenh',21,'ok',['Palais royal / Silver Pagoda'],'J21 15h45 : Palais royal + Pagode d’argent');
 A('phnompenh',23,'ok',['Wat Phnom','National Museum'],'Programme J23');
-A('phnompenh',22,'ok',['Killing Fields (Choeung Ek Genocidal Center)','Central Market','Phase Thom Thmey (Phsar Thom Thmey)'],'Programme J22');
+A('phnompenh',22,'ok',['Killing Fields (Choeung Ek Genocidal Center)','Central Market','Phase Thom Thmey (Phsar Thom Thmey / Marché central)'],'Programme J22');
 A('phnompenh',21,'add',['Koh Pich','Mékong / Tonle Chaktomuk'],'Balade quais Sisowath J21/J23 ; croisière Mékong en option');
 A('phnompenh',22,'add',['Bassac Lane'],'Verre/dîner J22 soir');
 A('phnompenh',22,'choice',['Norea Island'],'Demi-journée : remplace la pause de J22');
