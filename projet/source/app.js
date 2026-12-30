@@ -132,7 +132,8 @@ var TL=L.TileLayer.extend({createTile:function(c,done){var img=document.createEl
  function bad(){img.style.visibility='hidden';img.onload=img.onerror=null;img.src=BLANK;fin()}
  function show(b){var u=URL.createObjectURL(b);img.onload=function(){URL.revokeObjectURL(u);fin()};img.onerror=function(){URL.revokeObjectURL(u);bad()};img.src=u}
  function direct(){img.onload=fin;img.onerror=bad;img.src=url}
- tget(key).then(function(b){if(b)return show(b);if(!navigator.onLine)return bad();fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){tput(key,b);show(b)}).catch(bad)}).catch(bad);
+ function tryFetch(n){var u=url;if(n){var sub='abc'[(n-1)%3];u=url.replace(/:\/\/[abc]\.tile\.openstreetmap\.fr/,'://'+sub+'.tile.openstreetmap.fr')}fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){tput(key,b);show(b)}).catch(function(){if(n<2)setTimeout(function(){tryFetch(n+1)},350);else bad()})}
+ tget(key).then(function(b){if(b)return show(b);if(!navigator.onLine)return bad();tryFetch(0)}).catch(bad);
  return img}});
 var osm=new TL(turl(),{subdomains:'abc',tag:'f',maxZoom:18,attribution:'© OpenStreetMap contributors · tuiles OSM France',pane:'tiles',className:'osmt'});
 osm.options.zIndex=5;
@@ -208,7 +209,7 @@ function renderMap(){dayLayer.clearLayers();curPts=[];var i=S.day;
  var seenLL={};
  var seenLbl={};
  v.pts.forEach(function(p,k){if(!show(k))return;var key=p.ll[0].toFixed(4)+','+p.ll[1].toFixed(4),idx=seenLL[key]=(seenLL[key]||0);seenLL[key]++;var dx=0,dy=0;if(idx){var n=Math.ceil(idx/2);dx=(idx%2?1:-1)*n*20;dy=(n%2?1:-1)*n*15}
-  var m=L.marker(p.ll,{icon:mkIcon(p,k+1,dx,dy),zIndexOffset:500}).bindPopup(popPt(v,p,k)).addTo(dayLayer);m._k=k;var lk=String(p.nm||'').replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim().toLowerCase();if(OP.lab&&!seenLbl[lk]){seenLbl[lk]=1;m.bindTooltip(shortLbl(p.nm),{permanent:map.getZoom()>=10,direction:'auto',offset:[14+dx,dy],className:'lbl steplbl'})}p._m=m});
+  var m=L.marker(p.ll,{icon:mkIcon(p,k+1,dx,dy),zIndexOffset:500}).bindPopup(popPt(v,p,k)).addTo(dayLayer);m._k=k;var lk=String(p.nm||'').replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim().toLowerCase();if(OP.lab&&!seenLbl[lk]){seenLbl[lk]=1;m.bindTooltip(shortLbl(p.nm),{permanent:map.getZoom()>=10,direction:'auto',offset:[14+dx,dy],className:'lbl steplbl'});m.on('mouseover',function(){var t=m.getTooltip&&m.getTooltip();if(t&&t._container){t._container.style.display='';t._container.style.zIndex=900}});m.on('mouseout',function(){setTimeout(declutterLbl,20)})}p._m=m});
  var dlb=window.DAYLIB&&window.DAYLIB[i];
  if(dlb&&dlb.steps&&!S.dayRoute)Object.keys(dlb.steps).forEach(function(sk){
   var anchor=v.pts[+sk];if(!anchor||!anchor.ll)return;

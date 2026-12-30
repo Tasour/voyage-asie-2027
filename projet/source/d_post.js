@@ -27,7 +27,7 @@ DAYS[11]={n:12,d:'2027-01-14',t:'Lac Cheow Lan · excursion à la journée',cc:'
   {nm:'Quai du barrage (Ratchaprapha)',ll:[8.97714,98.82038],k:'p',t:'≈ 9:00',d:'Départ des longtails vers le lac (≈ 1 h de minivan depuis le village).'},
   {nm:'Lac Cheow Lan (longtail, kayak, grotte)',ll:[8.9500,98.7500],k:'n',t:'≈ 10:00',d:'Falaises karstiques, grotte, baignade ; déjeuner inclus selon l’agence. Position approximative.',ap:1},
   {nm:'Hôtel · Khao Sok',ll:H.kho.ll,k:'s',t:'≈ 17:00',d:'Retour au village.'}],
- legs:[{a:0,b:1,m:'van',nm:'Minivan jusqu’au quai',dur:'≈ 1 h',c:[0,'THB'],w:'Compris dans l’excursion (estimation).'},{a:1,b:2,m:'boat',nm:'Longtail',dur:'≈ 45 min',c:[3000,'THB'],w:'Excursion à la journée ≈ 1 500 THB/pers. : estimation non sourcée, à confirmer avec l’hôtel.',p:[[8.97714,98.82038],[8.9500,98.7500]]},{a:2,b:3,m:'van',nm:'Retour minivan + longtail',dur:'≈ 2 h',c:[0,'THB']}],
+ legs:[{a:0,b:1,m:'van',nm:'Minivan jusqu’au quai',dur:'≈ 1 h',c:[0,'THB'],w:'Compris dans l’excursion (estimation).'},{a:1,b:2,m:'boat',nm:'Longtail',dur:'≈ 45 min',c:[3000,'THB'],w:'Excursion à la journée ≈ 1 500 THB/pers. : estimation à confirmer avec l’hôtel.',p:[[8.97714,98.82038],[8.9500,98.7500]]},{a:2,b:3,m:'van',nm:'Retour minivan + longtail',dur:'≈ 2 h',c:[0,'THB']}],
  alerts:['Plus de nuit sur le lac : le raft house est remplacé par une excursion à la journée, car Farmer Family est réservé du 13 au 15 janv.'],tips:['Prendre le sac de jour seulement ; les gros sacs restent à l’hôtel.'],book:['Excursion à la journée au lac Cheow Lan du 14 janv. (hôtel / agence, la veille)']};
 DAYS[12].pts=[{nm:'Hôtel · Khao Sok',ll:H.kho.ll,k:'s',t:'≈ 10:30',d:'Matinée libre au village. Transfert vers l’aéroport de Surat Thani (à demander à l’hôtel la veille).'},
  {nm:'Aéroport de Surat Thani (URT)',ll:DAYS[12].pts[2].ll,k:'a',t:'≈ 13:30',d:'Vol 15:55 (réservé). Bagage limité à 15 kg sur ce vol.'},
@@ -265,7 +265,7 @@ DAYS[7].legs[2].nm='Vol Penang (PEN) → Phuket (HKT), départ 14:45, arrivée 1
 
 /* ---- 9. Compléments fournis par l'utilisateur (21 déc.), sans source en ligne : à confirmer sur place ---- */
 (function(){
- var u=DAYS[5].pts[2];u.hr='Fermée aux non-musulmans pour la prière du vendredi, ≈ 12:00-14:30 (info fournie par vous, non sourcée).';u.cw='Visite avant 11:30, idéalement dès le matin ; 8 janv. est un vendredi. Le train de 13:00 reste compatible.';u.src=null;
+ var u=DAYS[5].pts[2];u.hr='Fermée aux non-musulmans pour la prière du vendredi, ≈ 12:00-14:30 (info fournie par vous, à confirmer).';u.cw='Visite avant 11:30, idéalement dès le matin ; 8 janv. est un vendredi. Le train de 13:00 reste compatible.';u.src=null;
  var k=DAYS[6];k.pts[2].t='9:30';k.pts[3].t='13:00';k.pts[4].t='14:30';
  k.pts[2].hr='Ouvre vers 8:30 (info fournie par vous). Funiculaire du haut (Kuan Yin) : vérifier l’ouverture le matin même.';k.pts[2].cw='Y aller vers 8:30-9:30 évite la chaleur et les bus touristiques ; à 11:00, plein soleil dans les cours.';k.pts[2].src=null;
  k.pts[1].d=(k.pts[1].d||'')+' Descendre vers 9:00 pour Kek Lok Si ; pause chaleur à l’heure du déjeuner.';
