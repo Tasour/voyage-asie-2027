@@ -81,7 +81,13 @@ function det(k,t,b,o){var s=LS.get('dt_'+k,null);if(s===null)s=!!o;return '<deta
 function hospOf(s){if(!window.HOSP)return null;for(var i=0;i<HOSP.length;i++)if(HOSP[i].re.test(s))return HOSP[i];return null}
 function sleepHtml(v){var s=v.sleep;if(!s||s.nm==='—')return '';var h='<div class="card" style="border-left:6px solid #334155"><b>🛏️ Nuit · '+esc(s.nm)+'</b>'+(s.paid?' <span class="tag g">Réservé</span>':'');
  if(s.addr)h+='<div class="m">'+esc(s.addr)+'</div>';
- if(s.paid)h+='<div class="m">Payé '+nf(s.tot)+' $ pour '+s.n+' nuit'+(s.n>1?'s':'')+' (≈ '+fmtU(usd([s.tot,'AUD']))+' ; devise à confirmer)</div>';
+ if(s.paid)h+='<div class="m">Payé '+nf(s.tot)+' $ pour '+s.n+' nuit'+(s.n>1?'s':'')+'</div>';
+ if(s.payst&&!s.paid)h+='<div class="m"><b>'+esc(s.payst)+'</b></div>';
+ if(s.phone)h+='<div class="m">☎ '+esc(s.phone)+(s.email?' · '+esc(s.email):'')+'</div>';
+ if(s.book)h+='<div class="m">🎫 Booking '+esc(s.book)+(s.pin?' · PIN '+esc(s.pin):'')+(s.reg?' · n° enreg. '+esc(s.reg):'')+'</div>';
+ if(s.cancel)h+='<div class="m">Annulation : '+esc(s.cancel)+'</div>';
+ if(s.deposit)h+='<div class="m">Dépôt : '+esc(s.deposit)+'</div>';
+ if(s.wifi)h+='<div class="m">Wi-Fi : '+esc(s.wifi)+'</div>';
  if(s.ci)h+='<div class="m">Enregistrement : '+esc(s.ci)+' · départ : '+esc(s.co)+'</div>';
  if(s.note)h+='<div class="m">'+esc(s.note)+'</div>';
  if(s.ap)h+='<div class="m">📍 position approximative : confirmez l’adresse sur Booking.</div>';
@@ -262,9 +268,18 @@ function tabBor(){var C=['#1f7a3d','#e08a1e','#b3261e'],h='<h3>🛂 Passages de 
  h+='<h3>📏 Étapes proches de la frontière TH–KH</h3>';var rows=[];DAYS.forEach(function(d,i){var v=V(i);v.pts.forEach(function(p){if(p.nofit||p.ll[0]<0)return;var k=kmBorder(p.ll[0],p.ll[1]);if(k<60)rows.push([k,i,p.nm])})});rows.sort(function(a,b){return a[0]-b[0]});
  h+=rows.map(function(r){return '<div class="m">J'+(r[1]+1)+' · '+esc(r[2])+' : <b class="'+(r[0]<20?'r':r[0]<50?'o':'')+'">'+Math.round(r[0])+' km</b></div>'}).join('')||'<div class="m">Aucune.</div>';
  h+='<h3>Sources</h3><ul class="p">'+SOURCES.map(function(s){return '<li><a target="_blank" rel="noopener" href="'+s[1]+'">'+esc(s[0])+'</a></li>'}).join('')+'</ul>';return h}
+function ficheHtml(r){var b='<div class="m">'+esc(r.dates)+' · <b>'+esc(r.amount)+'</b> · <b>'+esc(r.pay)+'</b></div>';
+ if(r.refs)b+='<div class="m">🎫 '+esc(r.refs)+'</div>';
+ if(r.contact)b+='<div class="m">☎ '+esc(r.contact)+'</div>';
+ if(r.hours)b+='<div class="m">⏱ '+esc(r.hours)+'</div>';
+ if(r.gps)b+='<div class="m">📍 '+esc(r.gps)+'</div>';
+ if(r.notes)b+='<div class="m">'+esc(r.notes)+'</div>';
+ return det('res_'+r.id,r.cat+' · '+esc(r.title),b,0)}
 function tabRes(){var grp={},ord=[];BOOK.forEach(function(b){if(!grp[b[2]]){grp[b[2]]=[];ord.push(b[2])}grp[b[2]].push(b)});var tot=0,h='<h3>🎫 Réservations et échéances</h3>';
  ord.forEach(function(g){h+='<h4>'+esc(g)+'</h4><ul class="k">'+grp[g].map(function(b){if(b[4])tot+=usd(b[4]);return '<li><label><input type="checkbox" data-ck="'+b[0]+'" '+(LS.get(b[0],false)?'checked':'')+'><span><b>'+esc(b[1])+'</b><br><span class="m">'+esc(b[3])+(b[4]&&b[4][0]?' · '+mon(b[4])+' pour 2':'')+(b[5]?' · <a href="#" data-day="'+(b[5]-1)+'">J'+b[5]+'</a>':'')+'</span></span></label></li>'}).join('')+'</ul>'});
- return h+'<div class="card">Coût cumulé des billets listés : <b>'+fmtU(tot)+'</b> pour 2</div>'}
+ h+='<div class="card">Coût cumulé des billets listés : <b>'+fmtU(tot)+'</b> pour 2</div>';
+ if(window.RES&&window.RES.length)h+='<h3>📇 Fiches détaillées</h3><div class="m">Numéros de réservation, codes confidentiels, PNR, téléphones, horaires, GPS et statuts de paiement — tout est ici, hors-ligne.</div>'+window.RES.map(ficheHtml).join('');
+ return h}
 function tabPra(){var P=PRAT,h='<h3>🆘 Urgences</h3><div class="card" style="border-left:6px solid var(--red)">'+P.urgences.map(function(u){return '<div><b>'+esc(u[0])+'</b> : '+esc(u[1])+'</div>'}).join('')+'<div class="m">À confirmer avant le départ.</div></div>';
  function ul(t,a){return '<h3>'+t+'</h3><ul class="p">'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
  h+='<h3>📋 Formalités</h3><ul class="k">'+P.form.map(function(x,k){return '<li><label><input type="checkbox" data-ck="fm'+k+'" '+(LS.get('fm'+k,false)?'checked':'')+'>'+esc(x)+'</label></li>'}).join('')+'</ul>';
