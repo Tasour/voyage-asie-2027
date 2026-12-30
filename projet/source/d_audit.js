@@ -237,10 +237,10 @@ var HINFO={
  pp2:{nm:'STAY SWEET',addr:'#3 St 3A, More Village, Sangkat Dangkao, Khan Dangkao, Phnom Penh',tot:40.23}
 };
 DAYS.forEach(function(d,i){var s=d.sleep,k=KEYS[i],v=SLEEP[k],h=HINFO[k];if(!s||!v||!h)return;
+ delete s.ci;delete s.co;delete s.ap;delete s.note;
  for(var f in v){if(f==='pay'){s.payst=v[f];s.paid=/payé$/i.test(v[f]);}else s[f]=v[f]}
  if(!s.paid)delete s.paid;
  s.nm=h.nm;s.addr=h.addr;s.tot=h.tot;s.c=[h.tot,'AUD'];
- delete s.ap;delete s.note;
  d.pts.forEach(function(p){if(p.k==='s'&&/^Hôtel ·|^Retour à l’hôtel/.test(p.nm)){
   delete p.ap;
   p.nm=p.nm.replace(/Hébergement de Phuket \(nom non noté\)/g,'Hugger Hostel')

@@ -19,8 +19,11 @@ var SYM={USD:'US$',AUD:'A$',MYR:'RM',THB:'฿'};
 function usd(c){return c[0]*(RATES[c[1]]||1)}
 function inCur(u){return u/RATES[S.cur]}
 function nf(x){return Math.round(x).toLocaleString('fr-FR')}
+function nf2(x){return (+x).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fmtU(u){return nf(inCur(u))+' '+SYM[S.cur]}
 function mon(c){if(!c)return '';if(c[0]===0)return 'gratuit';var o=nf(c[0])+' '+SYM[c[1]];return c[1]===S.cur?o:o+' <span class="m">(≈ '+fmtU(usd(c))+')</span>'}
+function copyBtn(t){return '<button type="button" class="cp" data-copy="'+esc(t).replace(/"/g,'&quot;')+'" aria-label="Copier">📋</button>'}
+function doCopy(t){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){toast('Copié : '+t)},function(){toast('Copie impossible.')});return}var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Copié : '+t)}catch(e){toast('Copie impossible.')}a.remove()}
 /* ---------- dates / jours ---------- */
 function dateOf(i){var p=DAYS[i].d.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function dl(i){var d=dateOf(i);return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]}
@@ -79,19 +82,18 @@ function showScript(nm,s,l){var o=$('#ov');if(!o){o=document.createElement('div'
 function geoLink(p){return 'geo:'+p.ll[0]+','+p.ll[1]+'?q='+p.ll[0]+','+p.ll[1]+'('+encodeURIComponent(p.nm)+')'}
 function det(k,t,b,o){var s=LS.get('dt_'+k,null);if(s===null)s=!!o;return '<details class="dt" data-dt="'+k+'"'+(s?' open':'')+'><summary>'+t+'</summary>'+b+'</details>'}
 function hospOf(s){if(!window.HOSP)return null;for(var i=0;i<HOSP.length;i++)if(HOSP[i].re.test(s))return HOSP[i];return null}
-function sleepHtml(v){var s=v.sleep;if(!s||s.nm==='—')return '';var h='<div class="card" style="border-left:6px solid #334155"><b>🛏️ Nuit · '+esc(s.nm)+'</b>'+(s.paid?' <span class="tag g">Réservé</span>':'');
+function sleepHtml(v){var s=v.sleep;if(!s||s.nm==='—')return '';var h='<div class="card" style="border-left:6px solid #334155"><b>🛏️ Détails de l’hébergement</b>'+(s.paid?' <span class="tag g">Payé</span>':' <span class="tag o">À régler</span>');
  if(s.addr)h+='<div class="m">'+esc(s.addr)+'</div>';
- if(s.paid)h+='<div class="m">Payé '+nf(s.tot)+' $ pour '+s.n+' nuit'+(s.n>1?'s':'')+'</div>';
+ if(s.paid)h+='<div class="m">Payé <b>'+nf2(s.tot)+' AUD</b> pour '+s.n+' nuit'+(s.n>1?'s':'')+'</div>';
  if(s.payst&&!s.paid)h+='<div class="m"><b>'+esc(s.payst)+'</b></div>';
  if(s.phone)h+='<div class="m">☎ '+esc(s.phone)+(s.email?' · '+esc(s.email):'')+'</div>';
- if(s.book)h+='<div class="m">🎫 Booking '+esc(s.book)+(s.pin?' · PIN '+esc(s.pin):'')+(s.reg?' · n° enreg. '+esc(s.reg):'')+'</div>';
+ if(s.book)h+='<div class="m">🎫 Booking '+esc(s.book)+(s.pin?' · PIN '+esc(s.pin):'')+(s.reg?' · n° enreg. '+esc(s.reg):'')+copyBtn(s.book+(s.pin?' PIN '+s.pin:''))+'</div>';
  if(s.cancel)h+='<div class="m">Annulation : '+esc(s.cancel)+'</div>';
  if(s.deposit)h+='<div class="m">Dépôt : '+esc(s.deposit)+'</div>';
  if(s.wifi)h+='<div class="m">Wi-Fi : '+esc(s.wifi)+'</div>';
  if(s.ci)h+='<div class="m">Enregistrement : '+esc(s.ci)+' · départ : '+esc(s.co)+'</div>';
  if(s.note)h+='<div class="m">'+esc(s.note)+'</div>';
  if(s.ap)h+='<div class="m">📍 position approximative : confirmez l’adresse sur Booking.</div>';
- var hp=hospOf(s.nm+' '+(s.addr||''));if(hp)h+='<div class="m">🏥 '+esc(hp.h)+(hp.t?' · '+esc(hp.t):'')+' <button class="lk" data-tab="loc">détails</button></div>';
  return h+'</div>'}
 function margHtml(v){if(!v.marg)return '';return v.marg.map(function(m,j){var id='mg'+S.day+'_'+j;return '<div class="card" style="border-left:6px solid #d97706" role="group" aria-label="Marges de correspondance"><b>⏱ Marges · '+esc(m.lab)+'</b><table class="mt">'+m.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td></tr>'}).join('')+'</table><label class="m">Si j’ai du retard : <input type="range" min="0" max="'+Math.max(120,m.buf*2)+'" step="5" value="0" data-mg="'+m.buf+'" data-mgo="'+id+'" aria-label="Retard en minutes"> <b id="'+id+'v">0</b> min</label><div class="mr" id="'+id+'" aria-live="polite">Marge restante : <b>'+m.buf+' min</b> ✅</div><div class="m">'+esc(m.note||'')+'</div></div>'}).join('')}
 function mgUpd(e){var b=+e.dataset.mg,d=+e.value,r=b-d,o=$('#'+e.dataset.mgo);$('#'+e.dataset.mgo+'v').textContent=d;o.innerHTML=r>=b*.5?'Marge restante : <b>'+r+' min</b> ✅':r>0?'Marge restante : <b class="o">'+r+' min</b> ⚠ serré : partez maintenant':'<b class="r">Marge épuisée ('+r+' min) : activer le plan B</b>'}
@@ -179,7 +181,7 @@ var ovG=L.layerGroup();
  var cor=DAYS[8].legs[2].p;L.polyline(cor,{pane:'ov',color:'#f59e0b',weight:14,opacity:.28,lineCap:'round',interactive:false}).addTo(ovG)})();
 function applyLayers(){
  if(OP.osm){if(!map.hasLayer(osm))osm.addTo(map)}else map.removeLayer(osm);
- if(OP.ov){if(!map.hasLayer(ovG))ovG.addTo(map)}else map.removeLayer(ovG);
+ if(OP.ov&&S.day!==0){if(!map.hasLayer(ovG))ovG.addTo(map)}else map.removeLayer(ovG);
  ['roads','rail','riv','prov'].forEach(function(k){if(OP[k]){if(!map.hasLayer(neG[k]))neG[k].addTo(map)}else map.removeLayer(neG[k])});
  if(!map.hasLayer(plcG))plcG.addTo(map);updPlaces();
  refreshLib();dayLayer.eachLayer(function(l){});}
@@ -187,7 +189,7 @@ function applyLayers(){
 var dayLayer=L.layerGroup().addTo(map),gps=null,gpsC=null,gpsW=null;
 function padOpts(){var mob=innerWidth<900,p=$('#panel');return mob?{paddingTopLeft:[24,118],paddingBottomRight:[24,p.offsetHeight+12],maxZoom:15}:{paddingTopLeft:[24,118],paddingBottomRight:[p.offsetWidth+24,24],maxZoom:15}}
 function fit(ll){if(!ll.length)return;if(ll.length===1){map.setView(ll[0],13);return}map.fitBounds(L.latLngBounds(ll),padOpts())}
-function mkIcon(p,n){var K=KIND[p.k]||KIND.v;return L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html:'<div class="mk" style="background:'+K[1]+'">'+K[0]+'<em>'+n+'</em></div>'})}
+function mkIcon(p,n,dx,dy){var K=KIND[p.k]||KIND.v;return L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15+(dx||0),15+(dy||0)],html:'<div class="mk" style="background:'+K[1]+'">'+K[0]+'<em>'+n+'</em></div>'})}
 function popPt(v,p,i){var kb=kmBorder(p.ll[0],p.ll[1]);var wt=wkOf(p),lc=locOf(p);var h=(wt?'<a class="phl" hidden target="_blank" rel="noopener" href="#"><img data-wk="'+esc(wt)+'" alt="Photo : '+esc(p.nm)+'"></a>':'')+'<b>'+(i+1)+'. '+esc(p.nm)+'</b>'+(p.rv?' <span class="tag g">Réservé</span>':'')+(p.t?'<br>⏱ '+esc(p.t):'');if(p.d)h+='<br>'+esc(p.d);if(p.c&&p.c[0])h+='<br>💰 '+mon(p.c)+' pour 2';if(p.n)h+='<br>ℹ️ '+esc(p.n);if(p.hr)h+='<br>🕘 '+esc(p.hr);if(p.cw)h+='<br>👥 '+esc(p.cw);if(lc)h+='<br><span class="ls" lang="'+lc.l+'">'+esc(lc.s)+'</span>';if(p.ap)h+='<br><span class="m">📍 position approximative</span>';if(kb<50&&p.ll[0]>0)h+='<br><b class="'+(kb<20?'r':'o')+'">⚠ '+Math.round(kb)+' km de la frontière TH–KH</b>';return h+'<br><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+p.ll[0]+'&mlon='+p.ll[1]+'#map=16/'+p.ll[0]+'/'+p.ll[1]+'">OSM ↗</a> <a class="lk" href="'+geoLink(p)+'">📱 appli carte</a> <a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?route=%3B'+p.ll[0]+'%2C'+p.ll[1]+'">Itinéraire ↗</a>'}
 function popLeg(l){var M=MODE[l.m]||MODE.bus;return '<b>'+M[0]+' '+esc(l.nm)+'</b>'+(l.rv?' <span class="tag g">Réservé</span>':'')+'<br>⏱ '+esc(l.dur||'')+(l.c?'<br>💰 '+mon(l.c)+' pour 2':'')+(l.w?'<br>🎫 '+esc(l.w):'')+(l.n?'<br>ℹ️ '+esc(l.n):'')+'<br><span class="m">tracé indicatif</span>'}
 function lineOf(path,l,w,op){var M=MODE[l.m]||MODE.bus;return L.polyline(path,{color:M[2],weight:w,opacity:op,dashArray:M[3],lineCap:'round'})}
@@ -196,25 +198,29 @@ function renderMap(){dayLayer.clearLayers();curPts=[];var i=S.day;
   var s=v.sleep;if(s&&s.nm!=='—'){var k=s.nm;if(!seen[k])seen[k]={ll:s.ll,d:[]};seen[k].d.push(d+1)}}
   Object.keys(seen).forEach(function(k){var o=seen[k],a=o.d[0],b=o.d[o.d.length-1];L.marker(o.ll,{icon:L.divIcon({className:'',iconSize:[0,0],html:'<span class="cty">'+esc(k.split(' · ')[0])+' · J'+(a===b?a:a+'-'+b)+'</span>'})}).on('click',function(){selDay(a-1)}).addTo(dayLayer);curPts.push(o.ll);ll.push(o.ll)});
   fit(ll);refreshLib();return}
- var v=V(i),ll=[];
- v.pts.forEach(function(p,k){if(!p.nofit){ll.push(p.ll);curPts.push(p.ll)}});
- var has={};v.legs.forEach(function(l){if(typeof l.a==='number'&&typeof l.b==='number')has[l.a+'>'+l.b]=1;var p=legPath(v,l);if(OP.trace||true)lineOf(p,l,4.5,.9).addTo(dayLayer);var midI=Math.floor(p.length/2),mp=p[midI],M=MODE[l.m]||MODE.bus;if(pathKm(p)>.5&&l.m!=='walk'){L.marker(mp,{icon:L.divIcon({className:'',iconSize:[24,24],iconAnchor:[12,12],html:'<div class="mm" style="--lc:'+M[2]+'">'+M[0]+'</div>'})}).bindPopup(popLeg(l)).addTo(dayLayer)}});
- for(var k=0;k<v.pts.length-1;k++)if(!has[k+'>'+(k+1)])L.polyline([v.pts[k].ll,v.pts[k+1].ll],{color:'#6b7280',weight:2,dashArray:'2 6',opacity:.8}).addTo(dayLayer);
- v.pts.forEach(function(p,k){var m=L.marker(p.ll,{icon:mkIcon(p,k+1),zIndexOffset:500}).bindPopup(popPt(v,p,k)).addTo(dayLayer);m._k=k;if(OP.lab)m.bindTooltip(p.nm,{permanent:map.getZoom()>=10,direction:'right',offset:[14,0],className:'lbl'});p._m=m});
+ var v=V(i),ll=[],skipEarly=(i===0&&!S.j1route);
+ v.pts.forEach(function(p,k){if(skipEarly&&k<3)return;if(!p.nofit){ll.push(p.ll);curPts.push(p.ll)}});
+ var has={};v.legs.forEach(function(l){if(skipEarly&&(l.a<3||l.b<3))return;if(typeof l.a==='number'&&typeof l.b==='number')has[l.a+'>'+l.b]=1;var p=legPath(v,l);if(OP.trace||true)lineOf(p,l,4.5,.9).addTo(dayLayer);var midI=Math.floor(p.length/2),mp=p[midI],M=MODE[l.m]||MODE.bus;if(pathKm(p)>.5&&l.m!=='walk'){L.marker(mp,{icon:L.divIcon({className:'',iconSize:[24,24],iconAnchor:[12,12],html:'<div class="mm" style="--lc:'+M[2]+'">'+M[0]+'</div>'})}).bindPopup(popLeg(l)).addTo(dayLayer)}});
+ for(var k=0;k<v.pts.length-1;k++)if(!has[k+'>'+(k+1)]&&!(skipEarly&&k<3))L.polyline([v.pts[k].ll,v.pts[k+1].ll],{color:'#6b7280',weight:2,dashArray:'2 6',opacity:.8}).addTo(dayLayer);
+ var seenLL={};
+ v.pts.forEach(function(p,k){if(skipEarly&&k<3)return;var key=p.ll[0].toFixed(4)+','+p.ll[1].toFixed(4),idx=seenLL[key]=(seenLL[key]||0);seenLL[key]++;var dx=0,dy=0;if(idx){var n=Math.ceil(idx/2);dx=(idx%2?1:-1)*n*20;dy=(n%2?1:-1)*n*15}
+  var m=L.marker(p.ll,{icon:mkIcon(p,k+1,dx,dy),zIndexOffset:500}).bindPopup(popPt(v,p,k)).addTo(dayLayer);m._k=k;if(OP.lab)m.bindTooltip(p.nm,{permanent:map.getZoom()>=10,direction:'right',offset:[14+dx,dy],className:'lbl'});p._m=m});
  fit(ll);refreshLib()}
-function selDay(i,noFit){S.day=i;LS.set('day',i);$$('.chip').forEach(function(c){c.classList.toggle('on',+c.dataset.i===i)});var c=$('.chip.on');if(c&&c.scrollIntoView)c.parentNode.scrollLeft=c.offsetLeft-60;renderMap();renderPanel();if(S.tab!=='day'&&i>=-1){}try{history.replaceState(null,'',i>=0?'#j'+(i+1):'#')}catch(e){}}
+function selDay(i,noFit){S.day=i;LS.set('day',i);applyLayers();$$('.chip').forEach(function(c){c.classList.toggle('on',+c.dataset.i===i)});var c=$('.chip.on');if(c&&c.scrollIntoView)c.parentNode.scrollLeft=c.offsetLeft-60;renderMap();renderPanel();if(S.tab!=='day'&&i>=-1){}try{history.replaceState(null,'',i>=0?'#j'+(i+1):'#')}catch(e){}}
 /* ---------- panneau ---------- */
 var pc=$('#pc');
 function setTab(t){S.tab=t;LS.set('tab',t);$$('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});renderPanel();pc.scrollTop=0;if(innerWidth<900&&$('#panel').classList.contains('peek'))setPanel('half')}
 function renderPanel(){SCL=[];var f={day:tabDay,trip:tabTrip,bud:tabBud,bor:tabBor,res:tabRes,pra:tabPra,loc:tabLoc}[S.tab]||tabDay;pc.innerHTML=f();bindPanel();hydrate(pc);updGuide()}
-function lgHtml(l){var M=MODE[l.m]||MODE.bus;return '<div class="lg" style="--lc:'+M[2]+'"><b>'+M[0]+' '+esc(l.nm)+'</b>'+(l.rv?' <span class="tag g">Réservé</span>':'')+' · '+esc(l.dur||'')+(l.c&&l.c[0]?' · <span class="cs">'+mon(l.c)+'</span> <span class="m">pour 2</span>':'')+(l.w?'<div class="m">🎫 '+esc(l.w)+'</div>':'')+(l.n?'<div class="m">ℹ️ '+esc(l.n)+'</div>':'')+(l.opt?'<div><button class="lk" data-opt="'+l.opt+'">⚖ comparer les options</button></div>':'')+'</div>'}
+function lgHtml(l){var M=MODE[l.m]||MODE.bus;return '<div class="lg" style="--lc:'+M[2]+'"><b>'+M[0]+' '+esc(l.nm)+'</b>'+(l.rv?' <span class="tag g">Réservé</span>':'')+' · '+esc(l.dur||'')+(l.c&&l.c[0]?' · <span class="cs">'+mon(l.c)+'</span> <span class="m">pour 2</span>':'')+(l.w?'<div class="m">🎫 '+esc(l.w)+(l.cp?copyBtn(l.cp):'')+'</div>':'')+(l.n?'<div class="m">ℹ️ '+esc(l.n)+'</div>':'')+(l.opt?'<div><button class="lk" data-opt="'+l.opt+'">⚖ comparer les options</button></div>':'')+'</div>'}
 function tabDay(){var i=S.day;
  if(i<0){var tot=0,h='<h3>🌏 Tout le voyage · '+N+' jours</h3><div class="m">Touchez un jour pour l’ouvrir sur la carte.</div>';var t=todayIdx();if(t<0)h+='<div class="bn low">Départ dans <b>'+(-t)+' jour'+(-t>1?'s':'')+'</b> (3 janvier 2027).</div>';
   for(var d=0;d<N;d++){var v=V(d),c=dayCost(d);tot+=c.tot;h+='<div class="card" data-day="'+d+'" style="cursor:pointer"><b>J'+(d+1)+' · '+dl(d)+'</b> <span class="tag" style="color:'+(ccOf(v)==='MY'?'#2f9e6b':ccOf(v)==='TH'?'#e08a1e':'#6b5bd6')+'">'+ccOf(v)+'</span><br>'+esc(v.t)+(v.risk==='mod'?' <span class="tag o">frontière</span>':'')+'<div class="m">🛏️ '+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+' · ≈ '+fmtU(c.tot)+' pour 2</div></div>'}
   return h+'<div class="card"><b>Total estimé pour 2 : '+fmtU(tot)+'</b><div class="m">Hors vols Perth ↔ Asie. Détail : onglet Budget.</div></div>'}
  var v=V(i),c=dayCost(i),td=todayIdx();
  var h='<div class="hd"><div><div class="m">J'+(i+1)+' / '+N+' · '+dl(i)+(td===i?' · <b class="g">AUJOURD’HUI</b>':'')+'</div><h2>'+esc(v.t)+'</h2></div><div class="nv"><button data-nav="-1" aria-label="Jour précédent">◀</button><button data-nav="1" aria-label="Jour suivant">▶</button></div></div>';
- h+='<div class="sum"><div>🛏️ Nuit<b>'+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+'</b></div><div>💰 Jour pour 2<b>≈ '+fmtU(c.tot)+'</b></div><div>🚆 Transports<b>'+fmtU(c.t)+'</b></div><div>🌅 Soleil '+esc(v.sun||'')+'<b>🎟️ '+fmtU(c.a)+' activités</b></div></div><div style="margin:6px 0"><button class="bt s" data-share="'+i+'">📤 Partager ce jour</button> <button class="bt s" data-printday="1">🖨 Imprimer</button></div>';
+ var paidSleep=(v.sleep&&v.sleep.paid)?c.s:0,due=Math.max(0,c.tot-paidSleep);
+ h+='<div class="sum"><div>🛏️ Nuit<b>'+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+'</b><span class="sub">'+(paidSleep?'payé':'à régler')+'</span></div><div>💰 À régler aujourd’hui<b>≈ '+fmtU(due)+'</b>'+(paidSleep?'<span class="sub">jour pour 2 : ≈ '+fmtU(c.tot)+' (hôtel déjà payé)</span>':'')+'</div><div>🚆 Transports<b>'+fmtU(c.t)+'</b></div><div>🌅 Soleil '+esc(v.sun||'')+'<b>🎟️ Activités</b><span class="sub">'+(c.a>0?'≈ '+fmtU(c.a)+' pour 2':'gratuites')+'</span></div></div>';
+ h+='<div class="daytools"><button class="lk" data-share="'+i+'">📤 Partager</button><button class="lk" data-printday="1">🖨 Imprimer</button>'+(i===0?'<button class="lk" data-j1view>🗺 '+(S.j1route?'Vue KL':'Vue trajet Perth → KL')+'</button>':'')+'</div>';
  h+=sleepHtml(v);
  if(DAYS[i].alts){h+='<h4>Variante de la journée</h4>';vlist(i).forEach(function(o){var sel=(LS.get('var'+i,DAYS[i].var)===o.id);h+='<label class="card" style="display:block;border-color:'+(sel?'var(--ac)':'var(--bd)')+'"><input type="radio" name="var" value="'+o.id+'" '+(sel?'checked':'')+'> <b>'+esc(o.vlab)+'</b> '+(o.risk==='low'?'<span class="tag g">risque faible</span>':'<span class="tag o">risque modéré</span>')+(o.summary?'<div class="m">'+esc(o.summary)+'</div>':'')+'</label>'});}
  if(v.risk==='mod')h+='<div class="bn mod">⚠ <b>Passage de frontière — risque modéré.</b> Couloir Sadao–Hat Yai. <button class="lk" data-tab="bor">Voir l’analyse</button></div>';
@@ -225,7 +231,7 @@ function tabDay(){var i=S.day;
  h+=guideCard(v);
  h+='<h3>Programme</h3><div class="tl">';
  v.pts.forEach(function(p,k){var K=KIND[p.k]||KIND.v,kb=kmBorder(p.ll[0],p.ll[1]);
-  h+='<div class="st"><div class="nb" style="background:'+K[1]+'">'+(k+1)+'</div><div class="bd">'+photoHtml(p)+'<div class="tt"><span class="tm">'+esc(p.t||'')+'</span><span class="nm">'+K[0]+' '+esc(p.nm)+'</span>'+(p.rv?' <span class="tag g">Réservé</span>':'')+'</div>'+(p.d?'<div class="ds">'+esc(p.d)+'</div>':'')+(p.c&&p.c[0]&&p.k!=='f'?'<div class="nt">💰 <span class="cs">'+mon(p.c)+'</span> pour 2</div>':p.c&&p.c[0]?'<div class="nt">🍽️ ≈ '+mon(p.c)+' pour 2</div>':'')+(p.n?'<div class="nt">ℹ️ '+esc(p.n)+'</div>':'')+(p.ap?'<div class="nt">📍 position approximative</div>':'')+(kb<50&&p.ll[0]>0?'<div class="nt"><b class="'+(kb<20?'r':'o')+'">⚠ '+Math.round(kb)+' km de la frontière TH–KH</b></div>':'')+''+hrLine(p)+locLine(p)+'<div class="ac"><button class="lk" data-pt="'+k+'">🗺 voir</button><button class="lk" data-guide="'+k+'">🧭 Guider</button><a class="lk" href="'+geoLink(p)+'">📱 appli carte</a><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?route=%3B'+p.ll[0]+'%2C'+p.ll[1]+'">Itinéraire ↗</a></div></div></div>';
+  h+='<div class="st"><div class="nb" style="background:'+K[1]+'">'+(k+1)+'</div><div class="bd">'+photoHtml(p)+'<div class="tt"><span class="tm">'+esc(p.t||'')+'</span><span class="nm">'+K[0]+' '+esc(p.nm)+'</span>'+(p.rv?' <span class="tag g">Réservé</span>':'')+'</div>'+(p.d?'<div class="ds">'+esc(p.d)+'</div>':'')+(p.c&&p.c[0]&&p.k!=='f'?'<div class="nt">💰 <span class="cs">'+mon(p.c)+'</span> pour 2</div>':p.c&&p.c[0]?'<div class="nt">🍽️ ≈ '+mon(p.c)+' pour 2</div>':'')+(p.n?'<div class="nt">ℹ️ '+esc(p.n)+(p.cp?copyBtn(p.cp):'')+'</div>':'')+(p.ap?'<div class="nt">📍 position approximative</div>':'')+(kb<50&&p.ll[0]>0?'<div class="nt"><b class="'+(kb<20?'r':'o')+'">⚠ '+Math.round(kb)+' km de la frontière TH–KH</b></div>':'')+''+hrLine(p)+locLine(p)+'<div class="ac"><button class="lk" data-pt="'+k+'">🗺 Voir sur la carte</button><details class="more"><summary>Plus d’actions</summary><div class="more-in"><button class="lk" data-guide="'+k+'">🧭 Guider</button><a class="lk" href="'+geoLink(p)+'">📱 appli carte</a><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?route=%3B'+p.ll[0]+'%2C'+p.ll[1]+'">Itinéraire ↗</a></div></details></div></div></div>';
   v.legs.forEach(function(l){if(l.a===k)h+=lgHtml(l)})});
  h+='</div>';if(v.pts.some(wkOf))h+='<div class="m">📷 Photos : Wikipédia / Wikimedia Commons (licences libres ; touchez une photo pour sa source). Téléchargées en ligne, puis gardées sur l’appareil.</div>';
  if(v.tips&&v.tips.length)h+=det('tips','💡 Astuces','<ul class="p">'+v.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>',1);
@@ -269,8 +275,8 @@ function tabBor(){var C=['#1f7a3d','#e08a1e','#b3261e'],h='<h3>🛂 Passages de 
  h+=rows.map(function(r){return '<div class="m">J'+(r[1]+1)+' · '+esc(r[2])+' : <b class="'+(r[0]<20?'r':r[0]<50?'o':'')+'">'+Math.round(r[0])+' km</b></div>'}).join('')||'<div class="m">Aucune.</div>';
  h+='<h3>Sources</h3><ul class="p">'+SOURCES.map(function(s){return '<li><a target="_blank" rel="noopener" href="'+s[1]+'">'+esc(s[0])+'</a></li>'}).join('')+'</ul>';return h}
 function ficheHtml(r){var b='<div class="m">'+esc(r.dates)+' · <b>'+esc(r.amount)+'</b> · <b>'+esc(r.pay)+'</b></div>';
- if(r.refs)b+='<div class="m">🎫 '+esc(r.refs)+'</div>';
- if(r.contact)b+='<div class="m">☎ '+esc(r.contact)+'</div>';
+ if(r.refs)b+='<div class="m">🎫 '+esc(r.refs)+copyBtn(r.refs)+'</div>';
+ if(r.contact)b+='<div class="m">☎ '+esc(r.contact)+(r.contact.length<70?copyBtn(r.contact):'')+'</div>';
  if(r.hours)b+='<div class="m">⏱ '+esc(r.hours)+'</div>';
  if(r.gps)b+='<div class="m">📍 '+esc(r.gps)+'</div>';
  if(r.notes)b+='<div class="m">'+esc(r.notes)+'</div>';
@@ -298,6 +304,8 @@ function bindPanel(){
  $$('[data-day]',pc).forEach(function(e){e.onclick=function(ev){ev.preventDefault();var d=+e.dataset.day;S.tab='day';LS.set('tab','day');$$('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t==='day')});selDay(d);pc.scrollTop=0}});
  $$('[data-nav]',pc).forEach(function(e){e.onclick=function(){var d=S.day+ +e.dataset.nav;if(d>=0&&d<N){selDay(d);pc.scrollTop=0}}});
  $$('[data-tab]',pc).forEach(function(e){e.onclick=function(){setTab(e.dataset.tab)}});
+ $$('[data-copy]',pc).forEach(function(e){e.onclick=function(){doCopy(e.dataset.copy)}});
+ var jb=$('[data-j1view]',pc);if(jb)jb.onclick=function(){S.j1route=!S.j1route;renderMap();renderPanel()};
  $$('[data-pt]',pc).forEach(function(e){e.onclick=function(){var v=V(S.day),p=v.pts[+e.dataset.pt];if(innerWidth<900)setPanel('peek');map.setView(p.ll,15);if(p._m)p._m.openPopup()}});
  $$('[data-fly]',pc).forEach(function(e){e.onclick=function(ev){ev.preventDefault();var a=e.dataset.fly.split(',').map(Number);if(innerWidth<900)setPanel('peek');map.setView([a[0],a[1]],a[2]||15)}});
  $$('[data-opt]',pc).forEach(function(e){e.onclick=function(){var k=e.dataset.opt.replace(/b$/,'');setTab('trip');var t=$('#opt-'+k);if(t)t.scrollIntoView()}});
