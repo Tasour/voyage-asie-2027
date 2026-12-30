@@ -4,6 +4,7 @@
 var d=DAYS[0];
 d.t='Perth → Kuala Lumpur · installation, Jalan Alor, Petronas de nuit';
 d.food=[130,'MYR'];
+d.focus=[3,4,5,6,7,8,9];
 d.pts=[
  {nm:'Parking de l’aéroport de Perth · Long Term L',ll:[-31.9445,115.9670],k:'x',t:'01:00',n:'Réf. CWZCQ · plaque 2CF3WN. Navette Long Term L → T1 (30–40 min avec l’attente).',cp:'CWZCQ'},
  {nm:'Aéroport de Perth (PER) · T1',ll:[-31.9403,115.9669],k:'a',t:'01:40',n:'Café/encas à emporter avant l’embarquement ; gourde remplie après la sécurité. Vol AirAsia AK605 de 04:40 (PNR NJPWKH), 3 h avant, bagage 20 kg, enregistrement fermé 60 min avant.'},
