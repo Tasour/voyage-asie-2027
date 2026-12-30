@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.fr https://upload.wikimedia.org; connect-src 'self' https://*.tile.openstreetmap.fr https://en.wikipedia.org https://upload.wikimedia.org; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0d6b5b"><title>Carte du voyage · Malaisie, Thaïlande, Cambodge 2027</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.fr https://upload.wikimedia.org https://*.wikimedia.org https://*.wikipedia.org; connect-src 'self' https://*.tile.openstreetmap.fr https://en.wikipedia.org https://fr.wikipedia.org https://*.wikipedia.org https://commons.wikimedia.org https://*.wikimedia.org https://upload.wikimedia.org; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0d6b5b"><title>Carte du voyage · Malaisie, Thaïlande, Cambodge 2027</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -812,6 +812,43 @@ button.bt,.ib{min-height:40px}
 details.dt>summary{font-weight:800;font-size:1.02rem;padding:9px 0;cursor:pointer;min-height:40px}
 table.mt{width:100%;border-collapse:collapse;margin:6px 0;font-size:.86rem}table.mt td{padding:3px 4px;vertical-align:top;border-bottom:1px solid var(--bd)}
 .mr{margin-top:4px}
+
+/* ===== Fiche waypoint ===== */
+html.wp-open,html.wp-open body{overflow:hidden!important}
+.wpsh{position:fixed;inset:0;z-index:3000;display:none}
+.wpsh.on{display:block}
+.wpsh-bg{position:absolute;inset:0;background:rgba(8,15,25,.55);backdrop-filter:blur(2px)}
+.wpsh-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);max-height:88vh;overflow:auto;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.35);padding:0 0 16px}
+.wpsh-x{position:sticky;top:8px;float:right;margin:8px 10px 0 0;z-index:5;width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--fg);font-size:1rem;cursor:pointer}
+.wpsh-x:focus-visible,.wpsh button:focus-visible,.wpsh a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wp-ph{padding:10px 16px 0}
+.wp-ph-wait{min-height:150px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--card);color:var(--mut);font-size:.85rem;text-align:center;padding:18px}
+.wp-gallery{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.wp-gallery figure{margin:0;flex:0 0 min(92%,520px);scroll-snap-align:center}
+.wp-gallery img{display:block;width:100%;height:240px;object-fit:cover;border-radius:12px;background:var(--card)}
+.wp-gallery figcaption{font-size:.68rem;color:var(--mut);padding:4px 2px 0;line-height:1.3}
+.wp-hd{padding:6px 18px 0}
+.wp-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.wp-hd h2{margin:0 0 6px;font-size:1.25rem;line-height:1.2;padding-right:40px}
+.wp-sec{padding:10px 18px 0}
+.wp-sec h3{margin:8px 0 6px;font-size:.88rem;text-transform:uppercase;letter-spacing:.02em;color:var(--mut)}
+.wp-desc{font-size:.9rem;line-height:1.5}
+.wpt{width:100%;border-collapse:collapse;font-size:.82rem}
+.wpt th{text-align:left;vertical-align:top;width:34%;padding:4px 8px 4px 0;color:var(--mut);font-weight:600}
+.wpt td{padding:4px 0;vertical-align:top}
+.wpul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.5}
+.wpul li{margin:3px 0}
+.wp-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px 0}
+.wp-actions .bt{padding:7px 11px;border-radius:10px;border:1px solid var(--bd);background:var(--ac);color:#fff;cursor:pointer;font-size:.82rem}
+.wp-actions .lk{font-size:.82rem}
+.wp-src{padding:8px 18px 0;font-size:.82rem}
+body.dark .wpsh-c{background:#1d232b;color:#eef2f6}
+@media (prefers-color-scheme:dark){.wpsh-c{background:#1d232b;color:#eef2f6}}
+@media (max-width:899px){
+ .wpsh-c{left:0;right:0;bottom:0;top:auto;transform:none;width:100%;max-height:92vh;border-radius:16px 16px 0 0;border-bottom:0}
+ .wp-gallery img{height:190px}
+ .wp-hd h2{font-size:1.1rem}
+}
 </style></head><body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0d6b5b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px">
 <div style="width:min(360px,100%);background:rgba(0,0,0,.25);border-radius:16px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.3)">
@@ -3272,7 +3309,7 @@ function prepTrip(){if(!navigator.onLine){toast('Hors-ligne : impossible de tél
 /* bibliothèque */
 var libR=L.canvas({pane:'lib',padding:.3}),libG=L.layerGroup().addTo(map),LIBM={A:[],B:[],C:[]};
 var TC={A:['#e5342b',7],B:['#f08c00',5],C:['#7a8aa0',3.2]};
-LIB.forEach(function(r){var m=L.circleMarker([r[0],r[1]],{renderer:libR,radius:TC[r[3]][1],color:'#fff',weight:1,fillColor:TC[r[3]][0],fillOpacity:.92});m._r=r;m.bindPopup(function(){var kb=kmBorder(r[0],r[1]);var info=(window.LIBINFO||{})[r[0].toFixed(4)+','+r[1].toFixed(4)];var lv={A:'A · incontournable',B:'B · à voir',C:'C · option'}[r[3]]||r[3];var h='<b>'+esc(r[2])+'</b><br><span class="m">Bibliothèque · niveau '+lv+(r[4]?' · '+esc((info&&info.k)||r[4]):'')+'</span>';if(info&&info.d)h+='<br>'+esc(info.d);if(info&&info.h)h+='<br>🕘 '+esc(info.h);if(info&&(info.u||info.p))h+='<br>'+(info.u?'<a class="lk" target="_blank" rel="noopener" href="'+esc(info.u)+'">site ↗</a> ':'')+(info.p?'<a class="lk" target="_blank" rel="noopener" href="'+esc(info.p)+'">Wikivoyage ↗</a>':'');if(kb<50&&r[1]>0)h+='<br><b class="'+(kb<20?'r':'o')+'">⚠ '+Math.round(kb)+' km de la frontière TH–KH</b>';return h+'<br><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+r[0]+'&mlon='+r[1]+'#map=16/'+r[0]+'/'+r[1]+'">OSM ↗</a>'});LIBM[r[3]].push(m)});
+LIB.forEach(function(r){var m=L.circleMarker([r[0],r[1]],{renderer:libR,radius:TC[r[3]][1],color:'#fff',weight:1,fillColor:TC[r[3]][0],fillOpacity:.92});m._r=r;m.on('click',(function(rr){return function(){openWaypoint(wpFromLib(rr))}})(r));LIBM[r[3]].push(m)});
 var OP=Object.assign({roads:true,rail:true,riv:true,prov:true,plc:true,snap:true},LS.get('layers',{osm:true,A:true,B:true,C:false,near:true,ov:true,ds:true,lab:true,trace:true}));
 function saveOP(){LS.set('layers',OP)}
 var curPts=[];
@@ -3311,6 +3348,50 @@ function applyLayers(){
  ['roads','rail','riv','prov'].forEach(function(k){if(OP[k]){if(!map.hasLayer(neG[k]))neG[k].addTo(map)}else map.removeLayer(neG[k])});
  if(!map.hasLayer(plcG))plcG.addTo(map);updPlaces();
  refreshLib();dayLayer.eachLayer(function(l){});}
+
+/* ===== Fiche waypoint unifiée ===== */
+var WPCAT={patrimoine:'Patrimoine',musee:'Musée',temple:'Temple',nature:'Nature',memoire:'Mémoire',site_archeo:'Site archéologique',plage:'Plage',eau:'Eau',ville:'Ville',marche:'Marché'};
+var WPM={},WPURLS=[],WPCUR=null,WPTK=0;
+function wpNorm(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9]+/g,' ').trim()}
+function wpLibInfo(lat,lon){var k=(+lat).toFixed(4)+','+(+lon).toFixed(4);return (window.LIBINFO&&window.LIBINFO[k])||{}}
+function wpFindLib(name){var n=wpNorm(name);if(!n||typeof LIB==='undefined')return null;var best=null,bs=0;for(var i=0;i<LIB.length;i++){var r=LIB[i],rn=wpNorm(r[2]);if(!rn)continue;if(rn===n)return r;var sc=0;if(rn.indexOf(n)>=0||n.indexOf(rn)>=0)sc=1;if(sc&&(sc>bs||(sc===bs&&rn.length<wpNorm(best[2]).length))){best=r;bs=sc}}return best}
+function wpFindEnvie(name){var n=wpNorm(name);if(!n)return null;var out=null,bl=1e9;ENV.forEach(function(e){var en=wpNorm(e.n);if(en===n){out=e;bl=0}else if(en.indexOf(n)>=0||n.indexOf(en)>=0){var l=Math.abs(en.length-n.length);if(l<bl){out=e;bl=l}}});return out}
+function wpUniq(a){var o=[];a.forEach(function(x){if(x&&o.indexOf(x)<0)o.push(x)});return o}
+function wpFromStep(v,p,k,i){var e=wpFindEnvie(p.n),tips=[];if(p.n)tips.push(p.n);if(p.cw)tips.push(p.cw);if(e&&e.x)tips.push(e.x);var toks=wpNorm(p.nm).split(' ').filter(function(t){return t.length>3});(v.tips||[]).forEach(function(t){var nt=wpNorm(t);if(toks.some(function(x){return nt.indexOf(x)>=0})&&tips.indexOf(t)<0)tips.push(t)});return {kind:'step',kindLabel:'Étape '+(k+1),name:p.nm,cat:'',lat:p.ll[0],lon:p.ll[1],day:i+1,time:p.t||'',desc:p.d||'',hours:p.hr||'',dress:p.cw||'',price:p.c&&p.c[0]?nf(p.c[0])+' '+SYM[p.c[1]]+' pour 2':'',source:p.src||'Programme','tips':wpUniq(tips).slice(0,4),site:p.src||'',wiki:'',reserved:p.rv?true:false,extra:p.n||''}}
+function wpFromLib(r,extra){var info=wpLibInfo(r[0],r[1]),e=wpFindEnvie(r[2]),tips=[];if(e&&e.x)tips.push(e.x);if(r[3]==='A')tips.push('Classé A dans la bibliothèque : à voir en priorité.');else if(r[3]==='B')tips.push('Classé B dans la bibliothèque : à voir si le temps le permet.');else if(r[3]==='C')tips.push('Classé C : option si le temps le permet.');if(info.h)tips.push('Horaires indicatifs : '+info.h);var o={kind:'lib',tier:r[3],name:r[2],cat:info.k||WPCAT[r[4]]||r[4]||'Lieu',lat:r[0],lon:r[1],desc:info.d||'',hours:info.h||'',site:info.u||'',wiki:info.p||'',license:info.l||'',source:info.s||'Bibliothèque','tips':tips};if(extra)for(var k in extra)if(extra[k]!==undefined)o[k]=extra[k];return o}
+function wpFromDetour(x,i,sk){var b=wpFromLib([x.lat,x.lon,x.n,x.t,x.c||'']);b.kind='detour';b.kindLabel='Détour '+(x.ord?('n° '+x.ord):'bibliothèque');b.tier=x.t;b.day=i+1;b.desc=x.d||b.desc;b.hours=x.h||b.hours;b.site=x.u||b.site;b.wiki=x.p||b.wiki;b.ord=x.ord||0;b.leg_dur=x.leg_dur||0;b.leg_dist=x.leg_dist||0;b.step=sk;b.tips=wpUniq(b.tips);if(x.ord)b.tips.unshift('Détour n° '+x.ord+' depuis l’étape '+(sk+1)+' : meilleur ordre calculé par OSRM.');return b}
+function wpFromEnvie(e){var r=wpFindLib(e.n),b=r?wpFromLib(r):{};var lab={ok:'déjà au programme',add:'à ajouter',choice:'choix / alternative',out:'hors créneau'}[e.s]||e.s;return {kind:'envie',kindLabel:'Envie · '+lab,name:e.n,cat:b.cat||((window.ENVIES_CITIES&&window.ENVIES_CITIES[e.c])||'Envie'),lat:b.lat,lon:b.lon,day:e.d,desc:b.desc||'',hours:b.hours||'',site:b.site||'',wiki:b.wiki||'',source:b.source||'Carnet d’envies','tips':wpUniq([e.x,b.tips?b.tips.join(' '):'']),statut:e.s,note:e.x||'',extra:e.x||''}}
+function wpPrice(wp){return wp.price||''}
+function wpSheetHtml(wp){var c=wp.lat&&wp.lon;var h='<div class="wp-head"><div id="wp-ph" class="wp-ph">'+(c?'<div class="wp-ph-wait">Chargement des photos…</div>':'<div class="wp-ph-wait">Photos recherchées…</div>')+'</div></div>';
+ h+='<div class="wp-hd"><div class="wp-badges"><span class="tag">'+esc(wp.kindLabel||'')+'</span>'+(wp.tier?'<span class="tag" style="color:'+libColor(wp.tier)+'">'+esc(wp.tier+' · '+(wp.tier==='A'?'incontournable':wp.tier==='B'?'à voir':'option'))+'</span>':'')+(wp.cat?'<span class="tag">'+esc(wp.cat)+'</span>':'')+(wp.reserved?'<span class="tag g">Réservé</span>':'')+'</div><h2 id="wpsh-t">'+esc(wp.name)+'</h2></div>';
+ h+='<div class="wp-sec"><h3>À propos</h3><div id="wp-desc" class="wp-desc">'+(wp.desc?esc(wp.desc):'<span class="m">Description en cours de chargement…</span>')+'</div></div>';
+ var inf=[];
+ if(wp.day)inf.push(['Jour','J'+wp.day+(wp.time?' · '+wp.time:'')+(wp.step!==undefined?' · étape '+(wp.step+1):'')]);
+ if(wp.hours)inf.push(['Horaires',wp.hours]);
+ if(wp.price)inf.push(['Prix',wp.price]);
+ if(wp.dress)inf.push(['Tenue / conseil',wp.dress]);
+ if(wp.ord)inf.push(['Ordre du détour','n° '+wp.ord+(wp.leg_dur?' · '+fmtDur(wp.leg_dur)+' / '+fmtDistM(wp.leg_dist)+' depuis le point précédent':'')]);
+ if(wp.statut&&wp.kind==='envie')inf.push(['Statut du carnet',({ok:'déjà au programme',add:'à ajouter',choice:'choix / alternative',out:'hors créneau'}[wp.statut]||wp.statut)]);
+ if(c)inf.push(['Coordonnées',wp.lat.toFixed(5)+', '+wp.lon.toFixed(5)]);
+ if(wp.source)inf.push(['Source',wp.source+(wp.license?' · '+wp.license:'')]);
+ if(inf.length)h+='<div class="wp-sec"><h3>Infos pratiques</h3><table class="wpt">'+inf.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div>';
+ var tips=(wp.tips||[]).filter(Boolean);if(!tips.length)tips=['Vérifiez horaires et conditions d’accès avant de partir.'];
+ h+='<div class="wp-sec"><h3>Conseils pour visiter</h3><ul class="wpul">'+tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
+ if(c){h+='<div class="wp-actions"><button class="bt" data-wpfly="1">🗺 Voir sur la carte</button><a class="lk" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat='+wp.lat+'&mlon='+wp.lon+'#map=16/'+wp.lat+'/'+wp.lon+'">OSM ↗</a><a class="lk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+wp.lat+','+wp.lon+'">Google Maps ↗</a><a class="lk" href="om://map?ll='+wp.lat+','+wp.lon+'&z=16">Organic Maps ↗</a><button class="lk" data-wpcopy="1">📋 Copier les coordonnées</button></div>'}
+ if(wp.site||wp.wiki)h+='<div class="wp-src">'+ (wp.site?'<a class="lk" target="_blank" rel="noopener" href="'+esc(wp.site)+'">Site officiel ↗</a> ':'')+(wp.wiki?'<a class="lk" target="_blank" rel="noopener" href="'+esc(wp.wiki)+'">Wikivoyage ↗</a>':'')+'</div>';
+ return h}
+function wpEnsure(){var sh=$('#wpsh');if(sh)return sh;sh=document.createElement('div');sh.id='wpsh';sh.className='wpsh';sh.innerHTML='<div class="wpsh-bg" data-wpclose="1"></div><div class="wpsh-c" role="dialog" aria-modal="true" aria-labelledby="wpsh-t"><button class="wpsh-x" data-wpclose="1" aria-label="Fermer la fiche">✕</button><div id="wpsh-b"></div></div>';document.body.appendChild(sh);sh.addEventListener('click',function(e){if(e.target.closest('[data-wpclose]'))closeWaypoint()});document.addEventListener('keydown',function(e){if(!WPCUR)return;if(e.key==='Escape'){closeWaypoint();return}if(e.key==='Tab'){var f=$$('button,a,input',sh);if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});return sh}
+function closeWaypoint(){var sh=$('#wpsh');if(sh)sh.classList.remove('on');document.documentElement.classList.remove('wp-open');WPURLS.forEach(function(u){try{URL.revokeObjectURL(u)}catch(e){}});WPURLS=[];WPCUR=null}
+function wpRenderMedia(rec){var el=$('#wp-ph');if(!el)return;var imgs=(rec&&rec.imgs)||[];if(!imgs.length){el.innerHTML='<div class="wp-ph-wait">📷 Aucune photo trouvée pour ce lieu</div>';return}el.innerHTML='<div class="wp-gallery">'+imgs.map(function(x){var src=x.b?URL.createObjectURL(x.b):x.u;if(x.b)WPURLS.push(src);return '<figure><img src="'+esc(src)+'" alt="'+esc((WPCUR&&WPCUR.name)||'')+'" loading="lazy"><figcaption>'+esc(x.credit||'')+(x.license?' · '+esc(x.license):'')+'</figcaption></figure>'}).join('')+'</div>'}
+function wpBlob(url){return fetch(url,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).catch(function(){return null})}
+function wpJson(url){return fetch(url,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function wpStrip(s){return String(s||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()}
+function wpWiki(lang,q){return wpJson('https://'+lang+'.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=1&prop=pageimages|extracts|info&inprop=url&exintro=1&explaintext=1&exchars=1200&piprop=thumbnail&pithumbsize=900&redirects=1&format=json&origin=*').then(function(j){var p=j&&j.query&&j.query.pages;if(!p)return null;var k=Object.keys(p)[0],x=p[k];if(!x)return null;return {title:x.title||q,extract:x.extract||'',thumb:x.thumbnail&&x.thumbnail.source||'',page:x.fullurl||''}}).catch(function(){return null})}
+function wpCommons(q){return wpJson('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&format=json&origin=*').then(function(j){var p=j&&j.query&&j.query.pages;if(!p)return [];return Object.keys(p).map(function(k){var x=p[k],ii=x.imageinfo&&x.imageinfo[0]||{},em=ii.extmetadata||{};return {title:x.title||'',u:ii.thumburl||ii.url||'',credit:wpStrip(em.Artist&&em.Artist.value)||'Wikimedia Commons',license:wpStrip(em.LicenseShortName&&em.LicenseShortName.value)||'voir Commons',page:ii.descriptionurl||''}}).filter(function(x){return x.u}).slice(0,2)}).catch(function(){return []})}
+function wpCacheKey(wp){return wpNorm(wp.name).slice(0,70)+'|'+(wp.lat?(+wp.lat).toFixed(3)+','+(+wp.lon).toFixed(3):'nogeo')}
+function wpLoadMedia(wp){var key=wpCacheKey(wp);if(WPM[key])return Promise.resolve(WPM[key]);return tget('wpm:'+key).then(function(rec){if(rec&&rec.ready){WPM[key]=rec;return rec}if(!navigator.onLine)return null;return Promise.all([wpWiki('fr',wp.name),wpWiki('en',wp.name),wpCommons(wp.name)]).then(function(a){var wf=a[0],we=a[1],cm=a[2],desc=(wf&&wf.extract)||(we&&we.extract)||'',imgs=[];if(wf&&wf.thumb)imgs.push({u:wf.thumb,credit:'Wikipédia — '+wf.title,license:'voir Wikipédia',page:wf.page});else if(we&&we.thumb)imgs.push({u:we.thumb,credit:'Wikipedia — '+we.title,license:'see Wikipedia',page:we.page});cm.forEach(function(c){if(imgs.length<2&&c.u)imgs.push(c)});return Promise.all(imgs.map(function(x){return wpBlob(x.u).then(function(b){x.b=b;return x})})).then(function(imgs2){var rec={ready:true,desc:desc,imgs:imgs2};WPM[key]=rec;tput('wpm:'+key,rec);return rec})}).catch(function(){return null})}).catch(function(){return null})}
+function openWaypoint(wp){if(!wp||!wp.name)return;wpEnsure();WPCUR=wp;var tok=++WPTK;var sh=$('#wpsh'),box=$('#wpsh-b');box.innerHTML=wpSheetHtml(wp)+(wp.note?'<div class="wp-sec"><h3>Dans le carnet</h3><div class="m">'+esc(wp.note)+'</div></div>':'');sh.classList.add('on');document.documentElement.classList.add('wp-open');var x=$('.wpsh-x',sh);if(x)x.focus();box.querySelectorAll('[data-wpfly]').forEach(function(b){b.onclick=function(){closeWaypoint();if(innerWidth<900)setPanel('peek');map.setView([wp.lat,wp.lon],16)}});box.querySelectorAll('[data-wpcopy]').forEach(function(b){b.onclick=function(){doCopy(wp.lat+', '+wp.lon)}});wpLoadMedia(wp).then(function(rec){if(WPCUR!==wp||tok!==WPTK)return;var d=$('#wp-desc');if(rec){wpRenderMedia(rec);if(rec.desc&&d&!wp.desc){d.textContent=rec.desc}else if(d&&!wp.desc){d.textContent='Description non disponible pour ce lieu. Vérifiez les liens et les informations pratiques ci-dessous.'}}else{wpRenderMedia(null);if(d&&!wp.desc){d.textContent=navigator.onLine?'Description non disponible pour ce lieu. Vérifiez les liens ci-dessous.':'Description détaillée indisponible hors-ligne. Les informations pratiques restent consultables.'}}})}
+/* ===== fin fiche waypoint ===== */
 /* couches jour */
 var dayLayer=L.layerGroup().addTo(map),gps=null,gpsC=null,gpsW=null;
 function padOpts(){var mob=innerWidth<900,p=$('#panel');return mob?{paddingTopLeft:[24,118],paddingBottomRight:[24,p.offsetHeight+12],maxZoom:15}:{paddingTopLeft:[24,118],paddingBottomRight:[p.offsetWidth+24,24],maxZoom:15}}
@@ -3333,7 +3414,7 @@ function renderMap(){dayLayer.clearLayers();curPts=[];var i=S.day;
  var seenLL={};
  var seenLbl={};
  v.pts.forEach(function(p,k){if(!show(k))return;var key=p.ll[0].toFixed(4)+','+p.ll[1].toFixed(4),idx=seenLL[key]=(seenLL[key]||0);seenLL[key]++;var dx=0,dy=0;if(idx){var n=Math.ceil(idx/2);dx=(idx%2?1:-1)*n*20;dy=(n%2?1:-1)*n*15}
-  var m=L.marker(p.ll,{icon:mkIcon(p,k+1,dx,dy),zIndexOffset:500}).bindPopup(popPt(v,p,k)).addTo(dayLayer);m._k=k;var lk=String(p.nm||'').replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim().toLowerCase();if(OP.lab&&!seenLbl[lk]){seenLbl[lk]=1;m.bindTooltip(shortLbl(p.nm),{permanent:map.getZoom()>=10,direction:'auto',offset:[14+dx,dy],className:'lbl steplbl'});m.on('mouseover',function(){var t=m.getTooltip&&m.getTooltip();if(t&&t._container){t._container.style.display='';t._container.style.zIndex=900}});m.on('mouseout',function(){setTimeout(declutterLbl,20)})}p._m=m});
+  var m=L.marker(p.ll,{icon:mkIcon(p,k+1,dx,dy),zIndexOffset:500}).addTo(dayLayer);m.on('click',(function(pp,kk){return function(){openWaypoint(wpFromStep(v,pp,kk,i))}})(p,k));m._k=k;var lk=String(p.nm||'').replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim().toLowerCase();if(OP.lab&&!seenLbl[lk]){seenLbl[lk]=1;m.bindTooltip(shortLbl(p.nm),{permanent:map.getZoom()>=10,direction:'auto',offset:[14+dx,dy],className:'lbl steplbl'});m.on('mouseover',function(){var t=m.getTooltip&&m.getTooltip();if(t&&t._container){t._container.style.display='';t._container.style.zIndex=900}});m.on('mouseout',function(){setTimeout(declutterLbl,20)})}p._m=m});
  var dlb=window.DAYLIB&&window.DAYLIB[i];
  if(dlb&&dlb.steps&&!S.dayRoute)Object.keys(dlb.steps).forEach(function(sk){
   var anchor=v.pts[+sk];if(!anchor||!anchor.ll)return;
@@ -3346,7 +3427,7 @@ function renderMap(){dayLayer.clearLayers();curPts=[];var i=S.day;
    if(x.t==='C'&&!OP.C)return;
    var col=libColor(x.t);
    if(x.t==='C'||!rt)L.polyline([anchor.ll,[x.lat,x.lon]],{color:col,weight:2.5,dashArray:'6 6',opacity:.8,interactive:false}).addTo(dayLayer);
-   var lm=L.circleMarker([x.lat,x.lon],{radius:x.t==='A'?7:x.t==='B'?5:3.2,color:'#fff',weight:1,fillColor:col,fillOpacity:.92}).bindPopup(libPopup(x)).addTo(dayLayer);
+   var lm=L.circleMarker([x.lat,x.lon],{radius:x.t==='A'?7:x.t==='B'?5:3.2,color:'#fff',weight:1,fillColor:col,fillOpacity:.92}).on('click',(function(xx,skk){return function(){openWaypoint(wpFromDetour(xx,i,+skk))}})(x,sk)).addTo(dayLayer);
    if(OP.lab&&x.t!=='C')lm.bindTooltip((x.ord?x.ord+'. ':'')+x.t+' · '+x.n,{direction:'top',offset:[0,-6],className:'lbl dlbl'});
    if(x.t!=='C'){var kk=x.lat.toFixed(5)+','+x.lon.toFixed(5);if(!ll.some(function(q){return q[0].toFixed(5)+','+q[1].toFixed(5)===kk}))ll.push([x.lat,x.lon])}
   });
@@ -3385,7 +3466,7 @@ function libPopup(x){var h='<b>'+esc(x.n)+'</b><br><span class="m">Détour bibli
 function libColor(t){return t==='A'?'#e5342b':t==='B'?'#f08c00':'#7a8aa0'}
 function libItemHtml(x){
  var d=x.dist<1?Math.round(x.dist*1000)+' m':x.dist.toFixed(1).replace('.',',')+' km';
- var h='<div class="libi"><span class="dot" style="background:'+libColor(x.t)+'"></span> '+(x.ord?'<b>'+x.ord+'.</b> ':'')+'<a href="#" data-fly="'+x.lat+','+x.lon+',16"><b>'+esc(x.n)+'</b></a> <span class="tag" style="color:'+libColor(x.t)+'">'+esc(x.t)+' · '+esc(x.c||'')+'</span> <span class="m">à ≈ '+d+'</span>';
+ var enc=encodeURIComponent(JSON.stringify(x));var h='<div class="libi"><span class="dot" style="background:'+libColor(x.t)+'"></span> '+(x.ord?'<b>'+x.ord+'.</b> ':'')+'<a href="#" data-wpx="'+enc+'"><b>'+esc(x.n)+'</b></a> <button class="lk" data-fly="'+x.lat+','+x.lon+',16" aria-label="Voir sur la carte">🗺</button> <span class="tag" style="color:'+libColor(x.t)+'">'+esc(x.t)+' · '+esc(x.c||'')+'</span> <span class="m">à ≈ '+d+'</span>';
  if(x.leg_dur)h+='<div class="m">⏱ '+fmtDur(x.leg_dur)+' · '+fmtDistM(x.leg_dist)+' depuis le point précédent</div>';
  if(x.d)h+='<div class="m">'+esc(x.d)+'</div>';
  if(x.h)h+='<div class="m">🕘 '+esc(x.h)+'</div>';
@@ -3403,7 +3484,7 @@ function libStepHtml(i,k){
  return h}
 var ENV=(window.ENVIES||[]);ENV.forEach(function(e,i){e.i=i});
 var ENV_ST={ok:['✅','g','déjà au programme'],add:['➕','o','à ajouter'],choice:['🔀','o','choix'],out:['⛔','','hors créneau']};
-function envUl(list){return '<ul class="p">'+list.map(function(e){var st=ENV_ST[e.s]||['','',''];var ck='ev'+e.i;return '<li><label><input type="checkbox" data-ck="'+ck+'" '+(LS.get(ck,false)?'checked':'')+'> <b>'+esc(e.n)+'</b> <span class="tag '+st[1]+'">'+st[0]+' '+esc(st[2])+'</span>'+(e.x?'<br><span class="m">'+esc(e.x)+'</span>':'')+'</label></li>'}).join('')+'</ul>'}
+function envUl(list){return '<ul class="p">'+list.map(function(e){var st=ENV_ST[e.s]||['','',''];var ck='ev'+e.i;return '<li><label><input type="checkbox" data-ck="'+ck+'" '+(LS.get(ck,false)?'checked':'')+'> <b>'+esc(e.n)+'</b> <span class="tag '+st[1]+'">'+st[0]+' '+esc(st[2])+'</span>'+(e.x?'<br><span class="m">'+esc(e.x)+'</span>':'')+'</label> <button class="lk" data-wpe="'+e.i+'">ℹ️ Fiche</button></li>'}).join('')+'</ul>'}
 function enviesHtml(i){var list=ENV.filter(function(e){return e.d===i+1});if(!list.length)return '';var by={ok:[],add:[],choice:[],out:[]};list.forEach(function(e){if(by[e.s])by[e.s].push(e)});
  var h='';if(by.add.length)h+='<h4>➕ À ajouter au créneau</h4>'+envUl(by.add);
  if(by.choice.length)h+='<h4>🔀 Choix et alternatives</h4>'+envUl(by.choice);
@@ -3515,6 +3596,8 @@ function bindPanel(){
  var jb=$('[data-routeview]',pc);if(jb)jb.onclick=function(){S.dayRoute=!S.dayRoute;applyLayers();renderMap();renderPanel()};
  $$('[data-pt]',pc).forEach(function(e){e.onclick=function(){var v=V(S.day),p=v.pts[+e.dataset.pt];if(innerWidth<900)setPanel('peek');map.setView(p.ll,15);if(p._m)p._m.openPopup()}});
  $$('[data-fly]',pc).forEach(function(e){e.onclick=function(ev){ev.preventDefault();var a=e.dataset.fly.split(',').map(Number);if(innerWidth<900)setPanel('peek');map.setView([a[0],a[1]],a[2]||15)}});
+ $$('[data-wpx]',pc).forEach(function(e){e.onclick=function(ev){ev.preventDefault();try{openWaypoint(wpFromDetour(JSON.parse(decodeURIComponent(e.dataset.wpx)),S.day,0))}catch(err){}}});
+ $$('[data-wpe]',pc).forEach(function(e){e.onclick=function(ev){ev.preventDefault();var ee=ENV[+e.dataset.wpe];if(ee)openWaypoint(wpFromEnvie(ee))}});
  $$('[data-opt]',pc).forEach(function(e){e.onclick=function(){var k=e.dataset.opt.replace(/b$/,'');setTab('trip');var t=$('#opt-'+k);if(t)t.scrollIntoView()}});
  $$('[data-ck]',pc).forEach(function(e){e.onchange=function(){LS.set(e.dataset.ck,e.checked)}});
  $$('[data-note]',pc).forEach(function(e){e.oninput=function(){LS.set('note'+e.dataset.note,e.value)}});
