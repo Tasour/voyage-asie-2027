@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CITIES, hav, normName } from './lib.mjs';
+import { CITIES, hav, normName, optimizeItinerary } from './lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE = path.resolve(HERE, '..', 'source');
@@ -127,7 +127,49 @@ for (let i = 0; i < DAYS.length; i++) {
     totalSuggestions++;
   };
   ab.forEach(add); cs.forEach(add);
-  DAYLIB.push({ city: cityKey, steps, total: ab.length + cs.length });
+
+  /* 2bis) Ordre optimal + tracé exact OSRM pour les suggestions A/B de chaque étape */
+  const libroutes = {};
+  for (const sk of Object.keys(steps)) {
+    const arr = steps[sk];
+    const abArr = arr.filter((x) => x.t !== 'C');
+    const cArr = arr.filter((x) => x.t === 'C');
+    if (!abArr.length) continue;
+    const anchor = pts[+sk];
+    if (!anchor) continue;
+    let end = anchor, endKind = 'anchor';
+    if (pts[+sk + 1] && hav(anchor[0], anchor[1], pts[+sk + 1][0], pts[+sk + 1][1]) <= 15) { end = pts[+sk + 1]; endKind = 'next'; }
+    const maxD = Math.max(
+      ...abArr.map((x) => hav(anchor[0], anchor[1], x.lat, x.lon)),
+      hav(anchor[0], anchor[1], end[0], end[1])
+    );
+    const profile = maxD <= 2.5 ? 'foot' : 'car';
+    try {
+      const opt = await optimizeItinerary(profile, anchor, end, abArr);
+      const orderedAB = opt.order.map((i) => abArr[i]);
+      let prev = 0;
+      orderedAB.forEach((x, pos) => {
+        const cur = opt.order[pos] + 1;
+        x.ord = pos + 1;
+        x.leg_dur = Math.round(opt.matrix.durations[prev][cur] || 0);
+        x.leg_dist = Math.round(opt.matrix.distances[prev][cur] || 0);
+        prev = cur;
+      });
+      steps[sk] = [...orderedAB, ...cArr];
+      libroutes[sk] = {
+        profile,
+        dur: Math.round(opt.route.duration),
+        dist: Math.round(opt.route.distance),
+        end: endKind,
+        geom: opt.route.geometry,
+        order: orderedAB.map((x) => x.n)
+      };
+      console.log(`  J${i + 1} étape ${+sk + 1} : ${orderedAB.length} POI, ${profile}, ${Math.round(opt.route.duration / 60)} min / ${(opt.route.distance / 1000).toFixed(1)} km`);
+    } catch (e) {
+      console.log(`  WARN J${i + 1} étape ${+sk + 1} : routage impossible (${e.message})`);
+    }
+  }
+  DAYLIB.push({ city: cityKey, steps, libroutes, total: ab.length + cs.length });
 }
 
 /* 3) Écriture des données embarquées */

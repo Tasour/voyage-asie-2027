@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 export const ROOT = process.env.VOYAGE_POIS_DIR || '/home/tasour/Projects/voyage-asie-2027/projet/pois';
 export const CACHE = path.join(ROOT, 'cache');
@@ -482,4 +483,86 @@ export async function writeExports(all) {
 
 export async function loadSnapshot() {
   try { return JSON.parse(await fs.readFile(path.join(ROOT, 'pois.json'), 'utf8')); } catch { return null; }
+}
+
+/* ---------- Routage OSRM (FOSSGIS, profils piéton/voiture/vélo) ---------- */
+export const ROUTE_PROFILES = {
+  foot: { base: 'https://routing.openstreetmap.de/routed-foot', path: 'foot' },
+  car:  { base: 'https://routing.openstreetmap.de/routed-car',  path: 'driving' },
+  bike: { base: 'https://routing.openstreetmap.de/routed-bike', path: 'bike' }
+};
+const ROUTE_CACHE = path.join(CACHE, 'routes');
+function profileOf(p) {
+  const k = /^(foot|walk|pedestrian|pi[eé]ton)$/i.test(p || '') ? 'foot' : /^(bike|bicycle|v[eé]lo)$/i.test(p || '') ? 'bike' : 'car';
+  return k;
+}
+function coordStr(points) { return points.map((p) => `${Number(p[1]).toFixed(6)},${Number(p[0]).toFixed(6)}`).join(';'); }
+async function routeCached(key, fn) {
+  await fs.mkdir(ROUTE_CACHE, { recursive: true });
+  const file = path.join(ROUTE_CACHE, key + '.json');
+  try { return JSON.parse(await fs.readFile(file, 'utf8')); } catch {}
+  const data = await fn();
+  await fs.writeFile(file, JSON.stringify(data));
+  return data;
+}
+export async function matrixOSRM(profile, points) {
+  const p = profileOf(profile);
+  if (!Array.isArray(points) || points.length < 2) throw new Error('matrixOSRM: au moins 2 points');
+  const coords = coordStr(points);
+  const key = 'table_' + p + '_' + crypto.createHash('sha1').update(coords).digest('hex');
+  return routeCached(key, async () => {
+    const cfg = ROUTE_PROFILES[p];
+    const url = `${cfg.base}/table/v1/${cfg.path}/${coords}?annotations=duration,distance`;
+    const j = await getJSON(url);
+    if (j.code !== 'Ok' || !j.durations) throw new Error('OSRM table: ' + (j.code || 'réponse invalide') + ' ' + (j.message || ''));
+    return { profile: p, durations: j.durations, distances: j.distances };
+  });
+}
+export async function routeOSRM(profile, points, opts = {}) {
+  const p = profileOf(profile);
+  if (!Array.isArray(points) || points.length < 2) throw new Error('routeOSRM: au moins 2 points');
+  const coords = coordStr(points);
+  const steps = !!opts.steps;
+  const key = 'route_' + p + (steps ? '_steps' : '') + '_' + crypto.createHash('sha1').update(coords).digest('hex');
+  return routeCached(key, async () => {
+    const cfg = ROUTE_PROFILES[p];
+    const url = `${cfg.base}/route/v1/${cfg.path}/${coords}?overview=full&geometries=geojson&steps=${steps ? 'true' : 'false'}&alternatives=false`;
+    const j = await getJSON(url);
+    if (j.code !== 'Ok' || !j.routes || !j.routes[0]) throw new Error('OSRM route: ' + (j.code || 'réponse invalide') + ' ' + (j.message || ''));
+    const r = j.routes[0];
+    return {
+      profile: p,
+      distance: r.distance,
+      duration: r.duration,
+      geometry: (r.geometry && r.geometry.coordinates ? r.geometry.coordinates : []).map(([lon, lat]) => [+lat.toFixed(6), +lon.toFixed(6)]),
+      legs: (r.legs || []).map((l) => ({ distance: l.distance, duration: l.duration, steps: (l.steps || []).map((s) => ({ distance: s.distance, duration: s.duration, name: s.name, ref: s.ref, maneuver: s.maneuver && s.maneuver.type })) }))
+    };
+  });
+}
+export async function optimizeItinerary(profile, start, end, items) {
+  const p = profileOf(profile);
+  const pts = [start, ...items.map((x) => [x.lat, x.lon]), end];
+  const mat = await matrixOSRM(p, pts);
+  const n = items.length;
+  if (n <= 1) {
+    const order = n === 1 ? [0] : [];
+    const res = n === 1 ? await routeOSRM(p, [start, [items[0].lat, items[0].lon], end]) : null;
+    return { order, duration: res ? res.duration : 0, distance: res ? res.distance : 0, matrix: mat, route: res };
+  }
+  const idx = Array.from({ length: n }, (_, i) => i);
+  let best = null;
+  function permute(arr, cur) {
+    if (!arr.length) {
+      let dur = 0, dist = 0, prev = 0;
+      for (const i of cur) { const pi = i + 1; dur += mat.durations[prev][pi] || 0; dist += mat.distances[prev][pi] || 0; prev = pi; }
+      dur += mat.durations[prev][n + 1] || 0; dist += mat.distances[prev][n + 1] || 0;
+      if (!best || dur < best.duration || (Math.abs(dur - best.duration) < 1e-6 && dist < best.distance)) best = { order: cur.slice(), duration: dur, distance: dist };
+      return;
+    }
+    for (let i = 0; i < arr.length; i++) permute(arr.slice(0, i).concat(arr.slice(i + 1)), cur.concat(arr[i]));
+  }
+  permute(idx, []);
+  const ordered = best.order.map((i) => [items[i].lat, items[i].lon]);
+  const res = await routeOSRM(p, [start, ...ordered, end]);
+  return { order: best.order, duration: best.duration, distance: best.distance, matrix: mat, route: res };
 }

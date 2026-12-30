@@ -26,7 +26,10 @@ Leaflet (BSD-2), Natural Earth (domaine public), OpenStreetMap (ODbL), Wikipédi
 - Les fiches sont enrichies par correspondance nom + proximité avec OpenStreetMap (ODbL) et Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors).
 - Chaque étape du programme affiche, dans la timeline, les suggestions de la bibliothèque autour d’elle (A/B visibles, C dans un dépliant gris).
 - Les suggestions A/B (et C si le calque gris est activé) sont tracées sur la carte en pointillés depuis l’étape d’ancrage, avec marqueurs et popups ; le partage/impression du jour inclut ces détours.
-- Régénérer les suggestions : `cd projet/pois && node build-libprog.mjs` → `projet/source/d_libprog.js`.
+- Chaque groupe A/B est ordonné par **optimisation exacte** (durée puis distance) et son trajet exact est calculé via OSRM FOSSGIS (`foot` en centre-ville, `car` au-delà), avec cache local.
+- Le planning affiche l’ordre (`1.`, `2.`, …), les temps/distance par tronçon et la carte trace la géométrie exacte.
+- Régénérer les suggestions et itinéraires : `cd projet/pois && node build-libprog.mjs` → `projet/source/d_libprog.js`.
+- Outils MCP ajoutés : `route_osm`, `route_matrix`, `optimize_itinerary` (redémarrer OpenCode pour les charger).
 - MCP local `organic-maps` : OSM/Wikivoyage + exports KMZ/GeoJSON/GPX (outil `export_organicmaps`, fichiers dans `projet/pois/exports/`).
 
 ## POI touristiques (OpenStreetMap + Wikivoyage)

@@ -208,12 +208,17 @@ function renderMap(){dayLayer.clearLayers();curPts=[];var i=S.day;
  var dlb=window.DAYLIB&&window.DAYLIB[i];
  if(dlb&&dlb.steps&&!S.dayRoute)Object.keys(dlb.steps).forEach(function(sk){
   var anchor=v.pts[+sk];if(!anchor||!anchor.ll)return;
+  var rt=dlb.libroutes&&dlb.libroutes[sk],ab=dlb.steps[sk].filter(function(x){return x.t!=='C'});
+  if(rt&&rt.geom&&rt.geom.length>1){
+   var hasA=ab.some(function(x){return x.t==='A'}),rcol=hasA?'#e5342b':'#f08c00';
+   L.polyline(rt.geom,{color:rcol,weight:3,dashArray:'6 6',opacity:.85,interactive:false}).addTo(dayLayer);
+  }
   dlb.steps[sk].forEach(function(x){
    if(x.t==='C'&&!OP.C)return;
    var col=libColor(x.t);
-   L.polyline([anchor.ll,[x.lat,x.lon]],{color:col,weight:2.5,dashArray:'6 6',opacity:.8,interactive:false}).addTo(dayLayer);
+   if(x.t==='C'||!rt)L.polyline([anchor.ll,[x.lat,x.lon]],{color:col,weight:2.5,dashArray:'6 6',opacity:.8,interactive:false}).addTo(dayLayer);
    var lm=L.circleMarker([x.lat,x.lon],{radius:x.t==='A'?7:x.t==='B'?5:3.2,color:'#fff',weight:1,fillColor:col,fillOpacity:.92}).bindPopup(libPopup(x)).addTo(dayLayer);
-   if(OP.lab&&x.t!=='C')lm.bindTooltip(x.t+' · '+x.n,{direction:'top',offset:[0,-6],className:'lbl'});
+   if(OP.lab&&x.t!=='C')lm.bindTooltip((x.ord?x.ord+'. ':'')+x.t+' · '+x.n,{direction:'top',offset:[0,-6],className:'lbl'});
    if(x.t!=='C'){var kk=x.lat.toFixed(5)+','+x.lon.toFixed(5);if(!ll.some(function(q){return q[0].toFixed(5)+','+q[1].toFixed(5)===kk}))ll.push([x.lat,x.lon])}
   });
  });
@@ -245,11 +250,14 @@ function poisHtml(i,v){
  }).join('')+'</ul><div class="m">OpenStreetMap contributors (ODbL) · Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors). Distance à vol d’oiseau depuis les étapes du jour ; top 12 le plus proche.</div>';
  return det('pois'+i,'🧭 À voir autour · '+list.length+' lieux (OSM + Wikivoyage)',b,0);
 }
-function libPopup(x){var h='<b>'+esc(x.n)+'</b><br><span class="m">Détour bibliothèque · '+esc(x.t)+' · '+esc(x.c||'')+'</span>';if(x.d)h+='<br>'+esc(x.d);if(x.h)h+='<br>🕘 '+esc(x.h);if(x.u||x.p)h+='<br>'+(x.u?'<a class="lk" target="_blank" rel="noopener" href="'+esc(x.u)+'">site ↗</a> ':'')+(x.p?'<a class="lk" target="_blank" rel="noopener" href="'+esc(x.p)+'">Wikivoyage ↗</a>':'');return h}
+function fmtDur(sec){if(!sec)return '';if(sec<60)return '<1 min';var m=Math.round(sec/60);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60?String(m%60).padStart(2,'0'):'00')}
+function fmtDistM(m){if(!m)return '';return m<1000?Math.round(m)+' m':(m/1000).toFixed(1).replace('.',',')+' km'}
+function libPopup(x){var h='<b>'+esc(x.n)+'</b><br><span class="m">Détour bibliothèque · '+esc(x.t)+' · '+esc(x.c||'')+'</span>';if(x.ord)h+='<br><b>'+x.ord+'.</b> '+fmtDur(x.leg_dur)+' · '+fmtDistM(x.leg_dist)+' depuis le point précédent';if(x.d)h+='<br>'+esc(x.d);if(x.h)h+='<br>🕘 '+esc(x.h);if(x.u||x.p)h+='<br>'+(x.u?'<a class="lk" target="_blank" rel="noopener" href="'+esc(x.u)+'">site ↗</a> ':'')+(x.p?'<a class="lk" target="_blank" rel="noopener" href="'+esc(x.p)+'">Wikivoyage ↗</a>':'');return h}
 function libColor(t){return t==='A'?'#e5342b':t==='B'?'#f08c00':'#7a8aa0'}
 function libItemHtml(x){
  var d=x.dist<1?Math.round(x.dist*1000)+' m':x.dist.toFixed(1).replace('.',',')+' km';
- var h='<div class="libi"><span class="dot" style="background:'+libColor(x.t)+'"></span> <a href="#" data-fly="'+x.lat+','+x.lon+',16"><b>'+esc(x.n)+'</b></a> <span class="tag" style="color:'+libColor(x.t)+'">'+esc(x.t)+' · '+esc(x.c||'')+'</span> <span class="m">à ≈ '+d+'</span>';
+ var h='<div class="libi"><span class="dot" style="background:'+libColor(x.t)+'"></span> '+(x.ord?'<b>'+x.ord+'.</b> ':'')+'<a href="#" data-fly="'+x.lat+','+x.lon+',16"><b>'+esc(x.n)+'</b></a> <span class="tag" style="color:'+libColor(x.t)+'">'+esc(x.t)+' · '+esc(x.c||'')+'</span> <span class="m">à ≈ '+d+'</span>';
+ if(x.leg_dur)h+='<div class="m">⏱ '+fmtDur(x.leg_dur)+' · '+fmtDistM(x.leg_dist)+' depuis le point précédent</div>';
  if(x.d)h+='<div class="m">'+esc(x.d)+'</div>';
  if(x.h)h+='<div class="m">🕘 '+esc(x.h)+'</div>';
  if(x.u||x.p)h+='<div class="m">'+(x.u?'<a class="lk" target="_blank" rel="noopener" href="'+esc(x.u)+'">site ↗</a> ':'')+(x.p?'<a class="lk" target="_blank" rel="noopener" href="'+esc(x.p)+'">Wikivoyage ↗</a>':'')+'</div>';
@@ -258,7 +266,8 @@ function libStepHtml(i,k){
  var dl=window.DAYLIB&&window.DAYLIB[i];if(!dl||!dl.steps)return '';
  var arr=dl.steps[k];if(!arr||!arr.length)return '';
  var ab=arr.filter(function(x){return x.t!=='C'}),cs=arr.filter(function(x){return x.t==='C'}),h='';
- if(ab.length)h+='<div class="libbox"><div class="libh">↳ Détours bibliothèque depuis cette étape</div>'+ab.map(libItemHtml).join('')+'</div>';
+ var rt=dl.libroutes&&dl.libroutes[k];
+ if(ab.length)h+='<div class="libbox"><div class="libh">↳ Détours bibliothèque optimisés'+(rt?' · '+fmtDur(rt.dur)+' · '+fmtDistM(rt.dist)+' ('+(rt.profile==='foot'?'à pied':'voiture')+')':'')+'</div>'+ab.map(libItemHtml).join('')+'</div>';
  if(cs.length)h+='<details class="libc"><summary>⚪ Options C · '+cs.length+' lieu'+(cs.length>1?'x':'')+'</summary>'+cs.map(libItemHtml).join('')+'</details>';
  return h}
 function tabDay(){var i=S.day;
@@ -307,7 +316,7 @@ function nowCard(i){var n=new Date(),cur=n.getHours()*60+n.getMinutes(),v=V(i),n
  if(nx){var lg=v.legs.filter(function(l){return l.b===nx[1]})[0];h+='<div><b>Prochaine : '+esc(nx[0].nm)+'</b> à '+esc(nx[0].t)+' (dans '+Math.floor((nx[2]-cur)/60)+' h '+('0'+((nx[2]-cur)%60)).slice(-2)+')</div>'+(lg?'<div class="m">'+(MODE[lg.m]||MODE.bus)[0]+' '+esc(lg.nm)+(lg.dur?' · '+esc(lg.dur):'')+(lg.w?' · '+esc(lg.w):'')+'</div>':'')+(nx[0].d?'<div class="m">'+esc(nx[0].d)+'</div>':'')}
  else h+='<div class="m">Plus d’étape horodatée aujourd’hui. Nuit : '+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+'.</div>';
  return h+'</div>'}
-function dayText(i){var v=V(i),c=dayCost(i),t='J'+(i+1)+' · '+dl(i)+' · '+v.t+'\n';v.pts.forEach(function(p){t+=(p.t?p.t+'  ':'')+p.nm+(p.rv?' [Réservé]':'')+(p.d?' — '+p.d:'')+'\n'});v.legs.forEach(function(l){t+='→ '+l.nm+(l.rv?' [Réservé]':'')+(l.dur?' ('+l.dur+')':'')+(l.c&&l.c[0]?' ≈ '+fmtU(usd(l.c)):'')+(l.w?' · '+l.w:'')+'\n'});(v.alerts||[]).forEach(function(x){t+='⚠ '+x+'\n'});var dlb=window.DAYLIB&&window.DAYLIB[i];if(dlb&&dlb.steps){Object.keys(dlb.steps).forEach(function(sk){dlb.steps[sk].forEach(function(x){if(x.t!=='C')t+='↳ détour bibliothèque · '+x.t+' · '+x.n+' ('+x.dist.toFixed(1)+' km)\n'})})}if(v.sleep&&v.sleep.nm!=='—')t+='Nuit : '+v.sleep.nm+'\n';return t+'Budget du jour pour 2 ≈ '+fmtU(c.tot)}
+function dayText(i){var v=V(i),c=dayCost(i),t='J'+(i+1)+' · '+dl(i)+' · '+v.t+'\n';v.pts.forEach(function(p){t+=(p.t?p.t+'  ':'')+p.nm+(p.rv?' [Réservé]':'')+(p.d?' — '+p.d:'')+'\n'});v.legs.forEach(function(l){t+='→ '+l.nm+(l.rv?' [Réservé]':'')+(l.dur?' ('+l.dur+')':'')+(l.c&&l.c[0]?' ≈ '+fmtU(usd(l.c)):'')+(l.w?' · '+l.w:'')+'\n'});(v.alerts||[]).forEach(function(x){t+='⚠ '+x+'\n'});var dlb=window.DAYLIB&&window.DAYLIB[i];if(dlb&&dlb.steps){Object.keys(dlb.steps).forEach(function(sk){dlb.steps[sk].forEach(function(x){if(x.t!=='C')t+='↳ détour bibliothèque · '+(x.ord?x.ord+'. ':'')+x.t+' · '+x.n+(x.leg_dur?' ('+fmtDur(x.leg_dur)+' / '+fmtDistM(x.leg_dist)+')':'')+'\n'})})}if(v.sleep&&v.sleep.nm!=='—')t+='Nuit : '+v.sleep.nm+'\n';return t+'Budget du jour pour 2 ≈ '+fmtU(c.tot)}
 function tabBud(){var cat={t:0,a:0,s:0,f:0},cn={MY:0,TH:0,KH:0},rows='';for(var d=0;d<N;d++){var c=dayCost(d),v=V(d);cat.t+=c.t;cat.a+=c.a;cat.s+=c.s;cat.f+=c.f;cn[ccOf(v)]+=c.tot;rows+='<tr data-day="'+d+'" style="cursor:pointer"><td>J'+(d+1)+'</td><td>'+esc(v.t)+'</td><td style="text-align:right"><b>'+nf(inCur(c.tot))+'</b></td></tr>'}
  var tot=cat.t+cat.a+cat.s+cat.f,sp=0;for(var d2=0;d2<N;d2++)LS.get('exp'+d2,[]).forEach(function(e){sp+=usd([e.a,e.c])});
  var seg=[['Transports',cat.t,'#2563eb'],['Activités',cat.a,'#ea580c'],['Hébergement',cat.s,'#475569'],['Repas & divers',cat.f,'#16a34a']];
