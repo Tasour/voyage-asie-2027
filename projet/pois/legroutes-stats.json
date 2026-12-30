@@ -1,0 +1,12 @@
+{
+ "total": 153,
+ "routed": 127,
+ "skipped": 26,
+ "failed": 0,
+ "points": 43124,
+ "byProfile": {
+  "car": 89,
+  "foot": 33,
+  "bike": 5
+ }
+}

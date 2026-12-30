@@ -28,6 +28,8 @@ Leaflet (BSD-2), Natural Earth (domaine public), OpenStreetMap (ODbL), Wikipédi
 - Les suggestions A/B (et C si le calque gris est activé) sont tracées sur la carte en pointillés depuis l’étape d’ancrage, avec marqueurs et popups ; le partage/impression du jour inclut ces détours.
 - Chaque groupe A/B est ordonné par **optimisation exacte** (durée puis distance) et son trajet exact est calculé via OSRM FOSSGIS (`foot` en centre-ville, `car` au-delà), avec cache local.
 - Le planning affiche l’ordre (`1.`, `2.`, …), les temps/distance par tronçon et la carte trace la géométrie exacte.
+- Les **legs continus du programme** (marche, Grab, tuk-tuk, van, bus, vélo, jeep) utilisent aussi les tracés routiers exacts OSRM (`projet/source/d_legroutes.js`, 127 legs routés) ; vols, ferries, bateaux et trains conservent leur tracé propre.
+- Régénérer les tracés continus : `cd projet/pois && node build-legroutes.mjs` (cache dans `cache/routes/`).
 - Régénérer les suggestions et itinéraires : `cd projet/pois && node build-libprog.mjs` → `projet/source/d_libprog.js`.
 - Outils MCP ajoutés : `route_osm`, `route_matrix`, `optimize_itinerary` (redémarrer OpenCode pour les charger).
 - MCP local `organic-maps` : OSM/Wikivoyage + exports KMZ/GeoJSON/GPX (outil `export_organicmaps`, fichiers dans `projet/pois/exports/`).
