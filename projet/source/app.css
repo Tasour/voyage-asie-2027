@@ -193,3 +193,8 @@ body.dark .wpsh-c{background:#1d232b;color:#eef2f6}
 .wpq{margin:10px 18px 0;font-size:.8rem;color:var(--mut)}
 .wpq summary{cursor:pointer;font-weight:700}
 .wpq .wpt{margin-top:6px}
+.tag.tS{background:#f5c542;color:#1a1a1a;border-color:#c99b00}
+.tag.tA{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+.tag.tB{background:#e0f2fe;color:#075985;border-color:#7dd3fc}
+.tag.tC{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.tag.tD{background:#fee2e2;color:#991b1b;border-color:#fca5a5}

@@ -1,0 +1,793 @@
+{
+ "summary": {
+  "total": 80,
+  "tiers": {
+   "S": 7,
+   "A": 33,
+   "B": 30,
+   "C": 3,
+   "D": 7
+  },
+  "statuts": {
+   "option": 52,
+   "à réserver": 21,
+   "D": 2,
+   "doublon": 5
+  },
+  "villes": {
+   "Cameron Highlands": 5,
+   "Penang": 6,
+   "Kuala Lumpur": 8,
+   "Krabi": 21,
+   "Phuket": 8,
+   "Khao Sok": 6,
+   "Bangkok": 6,
+   "Siem Reap": 10,
+   "Phnom Penh": 3,
+   "Kampot": 7
+  }
+ },
+ "par_tier": {
+  "S": [
+   {
+    "titre": "Siem Reap : Angkor Wat : visite en petit groupe au lever ou au coucher du soleil",
+    "ville": "Siem Reap",
+    "score": 93,
+    "prix_pour_2_aud": 46,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Siem Reap : visite guidée d’Angkor Wat au lever ou au coucher du soleil",
+    "ville": "Siem Reap",
+    "score": 92,
+    "prix_pour_2_aud": 42,
+    "statut": "option"
+   },
+   {
+    "titre": "Siem Reap : village flottant de Kampong Phluk avec bateau et guide",
+    "ville": "Siem Reap",
+    "score": 93,
+    "prix_pour_2_aud": 56,
+    "statut": "option"
+   },
+   {
+    "titre": "Phnom Penh : les champs de la mort et le musée du génocide de Tuol Sleng",
+    "ville": "Phnom Penh",
+    "score": 94,
+    "prix_pour_2_aud": 60,
+    "statut": "option"
+   },
+   {
+    "titre": "Phnom Penh : croisière au coucher du soleil avec bières, sodas à volonté et buffet barbecue",
+    "ville": "Phnom Penh",
+    "score": 93,
+    "prix_pour_2_aud": 26,
+    "statut": "option"
+   },
+   {
+    "titre": "Kampot et Kep : visite d’une journée de plus de 10 attractions incontournables",
+    "ville": "Kampot",
+    "score": 92,
+    "prix_pour_2_aud": 72,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Ferme de poivre de Kampot, La Plantation, marais salants, lac et plus encore",
+    "ville": "Kampot",
+    "score": 94,
+    "prix_pour_2_aud": 50,
+    "statut": "à réserver"
+   }
+  ],
+  "A": [
+   {
+    "titre": "Cameron Highlands : demi-journée en Land Rover dans la forêt de Mossy Forest",
+    "ville": "Cameron Highlands",
+    "score": 91,
+    "prix_pour_2_aud": 46,
+    "statut": "option"
+   },
+   {
+    "titre": "Hauts plateaux de Cameron : forêt de mousse, plantation de thé et excursion en 4x4",
+    "ville": "Cameron Highlands",
+    "score": 91,
+    "prix_pour_2_aud": 46,
+    "statut": "option"
+   },
+   {
+    "titre": "Visite d’une journée des hauts plateaux de Cameron",
+    "ville": "Cameron Highlands",
+    "score": 85,
+    "prix_pour_2_aud": 80,
+    "statut": "option"
+   },
+   {
+    "titre": "Hauts plateaux de Cameron : journée d’exploration en Land Rover",
+    "ville": "Cameron Highlands",
+    "score": 84,
+    "prix_pour_2_aud": 78,
+    "statut": "option"
+   },
+   {
+    "titre": "Kuala Lumpur : billet d’entrée pour la Sky Xperience des tours jumelles Petronas",
+    "ville": "Kuala Lumpur",
+    "score": 89,
+    "prix_pour_2_aud": 44,
+    "statut": "option"
+   },
+   {
+    "titre": "Kuala Lumpur : grottes de Batu, grottes de Ramayana et chutes de Kanching",
+    "ville": "Kuala Lumpur",
+    "score": 87,
+    "prix_pour_2_aud": 74,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : séance de bain pour les éléphants à l’abri des éléphants de Krabi",
+    "ville": "Krabi",
+    "score": 86,
+    "prix_pour_2_aud": 136,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Depuis Krabi : excursion premium sur 4 îles en bateau à longue queue avec repas",
+    "ville": "Krabi",
+    "score": 88,
+    "prix_pour_2_aud": 112,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Krabi : excursion en hors-bord dans les îles Hong avec déjeuner",
+    "ville": "Krabi",
+    "score": 87,
+    "prix_pour_2_aud": 126,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Ao Nang : sortie en bateau à longue queue dans les îles de Koh Hong et snorkeling",
+    "ville": "Krabi",
+    "score": 87,
+    "prix_pour_2_aud": 98,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Krabi : aventure d’une demi-journée en kayak à Ao Thalane",
+    "ville": "Krabi",
+    "score": 87,
+    "prix_pour_2_aud": 108,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Krabi : sanctuaire des éléphants (près d’Ao Nang) visite",
+    "ville": "Krabi",
+    "score": 89,
+    "prix_pour_2_aud": 66,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : cours de cuisine thaïlandaise traditionnelle avec un chef local",
+    "ville": "Krabi",
+    "score": 87,
+    "prix_pour_2_aud": 132,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Krabi : visite de l’île Hong en bateau à longue queue avec repas",
+    "ville": "Krabi",
+    "score": 84,
+    "prix_pour_2_aud": 116,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : Aventure en kayak dans la forêt de mangroves d’Ao Thalane",
+    "ville": "Krabi",
+    "score": 87,
+    "prix_pour_2_aud": 108,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Krabi : demi-journée d’initiation à l’escalade à Railay Beach",
+    "ville": "Krabi",
+    "score": 86,
+    "prix_pour_2_aud": 142,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Krabi : baignade nocturne avec du plancton bioluminescent",
+    "ville": "Krabi",
+    "score": 85,
+    "prix_pour_2_aud": 72,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : cours de cuisine à l’école Thai Charm avec repas",
+    "ville": "Krabi",
+    "score": 85,
+    "prix_pour_2_aud": 144,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : Le Sanctuaire de la jungle des éléphants : expérience de nourrissage éthique",
+    "ville": "Phuket",
+    "score": 85,
+    "prix_pour_2_aud": 82,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Bangkok : billets pour la boxe muay-thaï au stade Rajadamnern",
+    "ville": "Bangkok",
+    "score": 87,
+    "prix_pour_2_aud": 90,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Bangkok : expérience du marché flottant et du marché du train",
+    "ville": "Bangkok",
+    "score": 86,
+    "prix_pour_2_aud": 90,
+    "statut": "option"
+   },
+   {
+    "titre": "Depuis Bangkok : visite guidée des temples d’Ayutthaya avec déjeuner",
+    "ville": "Bangkok",
+    "score": 86,
+    "prix_pour_2_aud": 136,
+    "statut": "option"
+   },
+   {
+    "titre": "Maison-musée Jim Thompson : billet et visite",
+    "ville": "Bangkok",
+    "score": 88,
+    "prix_pour_2_aud": 22,
+    "statut": "option"
+   },
+   {
+    "titre": "Siem Reap : billets pour le spectacle du cirque cambodgien du Phare",
+    "ville": "Siem Reap",
+    "score": 89,
+    "prix_pour_2_aud": 56,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Siem Reap : sortie en bateau dans une ferme de soie de lotus et artisanat en option",
+    "ville": "Siem Reap",
+    "score": 87,
+    "prix_pour_2_aud": 56,
+    "statut": "option"
+   },
+   {
+    "titre": "Siem Reap : cours de cuisine khmère chez un habitant",
+    "ville": "Siem Reap",
+    "score": 90,
+    "prix_pour_2_aud": 90,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Siem Reap : spectacle de danse Apsara et dîner avec prise en charge à l’hôtel",
+    "ville": "Siem Reap",
+    "score": 90,
+    "prix_pour_2_aud": 68,
+    "statut": "option"
+   },
+   {
+    "titre": "Phnom Penh : Palais Royal, S21, Killing Fields & More Tour",
+    "ville": "Phnom Penh",
+    "score": 88,
+    "prix_pour_2_aud": 108,
+    "statut": "option"
+   },
+   {
+    "titre": "Parc national de Bokor : visite en tuk-tuk avec chauffeur local (5 h)",
+    "ville": "Kampot",
+    "score": 85,
+    "prix_pour_2_aud": 72,
+    "statut": "option"
+   },
+   {
+    "titre": "Mont Bokor : visite classique ou au coucher du soleil, histoire et nature",
+    "ville": "Kampot",
+    "score": 87,
+    "prix_pour_2_aud": 86,
+    "statut": "option"
+   },
+   {
+    "titre": "Les trésors cachés de Kampot avec Paul : grotte, marais salants et plantation de poivre",
+    "ville": "Kampot",
+    "score": 90,
+    "prix_pour_2_aud": 44,
+    "statut": "option"
+   },
+   {
+    "titre": "Kampot et Kep : visite premium d’une journée de 9 sites incontournables",
+    "ville": "Kampot",
+    "score": 90,
+    "prix_pour_2_aud": 70,
+    "statut": "option"
+   },
+   {
+    "titre": "Visites de découverte de Kep (tuk-tuk privé, demi-journée)",
+    "ville": "Kampot",
+    "score": 86,
+    "prix_pour_2_aud": 77,
+    "statut": "option"
+   }
+  ],
+  "B": [
+   {
+    "titre": "Visite culinaire Penang Plates avec plus de 15 dégustations",
+    "ville": "Penang",
+    "score": 80,
+    "prix_pour_2_aud": 172,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Visite culinaire de Good Morning Penang avec plus de 15 dégustations",
+    "ville": "Penang",
+    "score": 80,
+    "prix_pour_2_aud": 172,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "George Town, Penang : cyclisme dans la campagne malaise",
+    "ville": "Penang",
+    "score": 83,
+    "prix_pour_2_aud": 102,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Penang : vues depuis les hauteurs, Kek Lok Si et dégustation de laksa local",
+    "ville": "Penang",
+    "score": 76,
+    "prix_pour_2_aud": 244,
+    "statut": "option"
+   },
+   {
+    "titre": "Excursion privée de 4 heures avec billet pour le funiculaire de Penang Hill",
+    "ville": "Penang",
+    "score": 78,
+    "prix_pour_2_aud": 154,
+    "statut": "option"
+   },
+   {
+    "titre": "Depuis Penang : visite de l’île Orang Utan avec sortie en bateau",
+    "ville": "Penang",
+    "score": 76,
+    "prix_pour_2_aud": 216,
+    "statut": "option"
+   },
+   {
+    "titre": "Kuala Lumpur : visite culinaire street food au sambal avec plus de 15 dégustations",
+    "ville": "Kuala Lumpur",
+    "score": 83,
+    "prix_pour_2_aud": 156,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Kuala Lumpur : grande visite guidée d’une journée avec 25 attractions",
+    "ville": "Kuala Lumpur",
+    "score": 81,
+    "prix_pour_2_aud": 74,
+    "statut": "option"
+   },
+   {
+    "titre": "Kuala Lumpur : lucioles, larmes bleues, aigles et fruits de mer",
+    "ville": "Kuala Lumpur",
+    "score": 78,
+    "prix_pour_2_aud": 124,
+    "statut": "option"
+   },
+   {
+    "titre": "Genting Highlands : billet de téléphérique aller-retour",
+    "ville": "Kuala Lumpur",
+    "score": 83,
+    "prix_pour_2_aud": 36,
+    "statut": "option"
+   },
+   {
+    "titre": "Depuis Kuala Lumpur : visite historique de Malacca avec option déjeuner",
+    "ville": "Kuala Lumpur",
+    "score": 79,
+    "prix_pour_2_aud": 114,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : visite guidée d’un sanctuaire d’éléphants en liberté",
+    "ville": "Krabi",
+    "score": 81,
+    "prix_pour_2_aud": 200,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : visite d’une demi-journée au sanctuaire des éléphants d’Ao Nang",
+    "ville": "Krabi",
+    "score": 77,
+    "prix_pour_2_aud": 228,
+    "statut": "option"
+   },
+   {
+    "titre": "Au départ de Krabi : Phi Phi Early Bird & 4 îles en hors-bord",
+    "ville": "Krabi",
+    "score": 78,
+    "prix_pour_2_aud": 242,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Krabi/Ao Nang : aller d’île en île en bateau à longue queue privé",
+    "ville": "Krabi",
+    "score": 79,
+    "prix_pour_2_aud": 177,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : aventure en quad au point de vue Nature",
+    "ville": "Krabi",
+    "score": 82,
+    "prix_pour_2_aud": 118,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : visite du temple de la grotte du tigre, de la piscine d’émeraude et des sources d’eau chaude",
+    "ville": "Krabi",
+    "score": 83,
+    "prix_pour_2_aud": 158,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : sources chaudes, Emerald Pool et Blue Pool",
+    "ville": "Krabi",
+    "score": 82,
+    "prix_pour_2_aud": 106,
+    "statut": "option"
+   },
+   {
+    "titre": "Excursion dans la jungle de Krabi : source chaude, Emerald Pool et Tiger Cave Temple",
+    "ville": "Krabi",
+    "score": 83,
+    "prix_pour_2_aud": 136,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : Maya, Phi Phi et Bamboo Island avec déjeuner buffet",
+    "ville": "Phuket",
+    "score": 83,
+    "prix_pour_2_aud": 172,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Phuket : visite d’une demi-journée du sanctuaire de la jungle des éléphants avec repas",
+    "ville": "Phuket",
+    "score": 79,
+    "prix_pour_2_aud": 254,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : Excursion d’une journée à la plage de Banana Beach Koh Hey en hors-bord",
+    "ville": "Phuket",
+    "score": 75,
+    "prix_pour_2_aud": 200,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : Circuit des îles Similan en catamaran à grande vitesse",
+    "ville": "Phuket",
+    "score": 76,
+    "prix_pour_2_aud": 284,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : excursion en hors-bord à Racha et aux îles de corail avec déjeuner",
+    "ville": "Phuket",
+    "score": 77,
+    "prix_pour_2_aud": 186,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : billet d’entrée au Patong Boxing Stadium Muay Thai",
+    "ville": "Phuket",
+    "score": 79,
+    "prix_pour_2_aud": 136,
+    "statut": "option"
+   },
+   {
+    "titre": "Khao Sok : randonnée privée d’une demi-journée pour découvrir les cascades et la faune",
+    "ville": "Khao Sok",
+    "score": 83,
+    "prix_pour_2_aud": 136,
+    "statut": "option"
+   },
+   {
+    "titre": "Bangkok : croisière 5 étoiles de luxe sur le Chao Phraya",
+    "ville": "Bangkok",
+    "score": 80,
+    "prix_pour_2_aud": 140,
+    "statut": "option"
+   },
+   {
+    "titre": "Bangkok : billet d’entrée officiel pour le musée Dib Bangkok",
+    "ville": "Bangkok",
+    "score": 83,
+    "prix_pour_2_aud": 50,
+    "statut": "option"
+   },
+   {
+    "titre": "Siem Reap : excursion à la montagne Kulen, à Beng Mealea et au Tonlé Sap",
+    "ville": "Siem Reap",
+    "score": 79,
+    "prix_pour_2_aud": 166,
+    "statut": "option"
+   },
+   {
+    "titre": "Banteay Srei, Beng Mealea et massif Phnom Kulen avec pique-nique",
+    "ville": "Siem Reap",
+    "score": 83,
+    "prix_pour_2_aud": 148,
+    "statut": "option"
+   }
+  ],
+  "C": [
+   {
+    "titre": "De Ipoh aux Cameron Highlands : visite privée d’une journée dans la région des plantations de thé",
+    "ville": "Cameron Highlands",
+    "score": 70,
+    "prix_pour_2_aud": 320,
+    "statut": "option"
+   },
+   {
+    "titre": "Depuis Krabi : Khao Sok, lac Cheow Lan, grotte et kayak (tout compris)",
+    "ville": "Krabi",
+    "score": 72,
+    "prix_pour_2_aud": 336,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : croisière en yacht à Phi Phi et aux îles Maiton avec soirée DJ",
+    "ville": "Phuket",
+    "score": 70,
+    "prix_pour_2_aud": 472,
+    "statut": "option"
+   }
+  ],
+  "D": [
+   {
+    "titre": "Depuis Kuala Lumpur : visite d’une journée au parc national de Taman Negara",
+    "ville": "Kuala Lumpur",
+    "score": 48,
+    "prix_pour_2_aud": 578,
+    "statut": "D"
+   },
+   {
+    "titre": "Khao Sok : lac Cheow Lan Lake, radeau en bambou, randonnée, Coral Cave, kayak",
+    "ville": "Khao Sok",
+    "score": 61,
+    "prix_pour_2_aud": 198,
+    "statut": "doublon"
+   },
+   {
+    "titre": "Khao Sok : visite privée en bateau à longue queue au lac Cheow Lan",
+    "ville": "Khao Sok",
+    "score": 61,
+    "prix_pour_2_aud": 254,
+    "statut": "doublon"
+   },
+   {
+    "titre": "Khao Sok : excursion d’une journée au barrage de Ratchaprapha, excursion en bateau et déjeuner",
+    "ville": "Khao Sok",
+    "score": 61,
+    "prix_pour_2_aud": 190,
+    "statut": "doublon"
+   },
+   {
+    "titre": "Khao Sok : safari nocturne guidé de 2 h dans la jungle avec prise en charge",
+    "ville": "Khao Sok",
+    "score": 61,
+    "prix_pour_2_aud": 104,
+    "statut": "doublon"
+   },
+   {
+    "titre": "Khao Sok : aventure safari nocturne privée avec transfert à l’hôtel",
+    "ville": "Khao Sok",
+    "score": 61,
+    "prix_pour_2_aud": 136,
+    "statut": "doublon"
+   },
+   {
+    "titre": "Angkor, une montgolfière étonnante",
+    "ville": "Siem Reap",
+    "score": 48,
+    "prix_pour_2_aud": 540,
+    "statut": "D"
+   }
+  ]
+ },
+ "D": [
+  {
+   "id": "ggy-019",
+   "titre": "Depuis Kuala Lumpur : visite d’une journée au parc national de Taman Negara",
+   "ville": "Kuala Lumpur",
+   "pays": "",
+   "duree_h": 12,
+   "prix_aud": 289,
+   "prix_pour_2_aud": 578,
+   "par_groupe": false,
+   "note": 4.2,
+   "avis": 364,
+   "prise_en_charge": true,
+   "badge": "Groupe privé",
+   "statut": "D",
+   "tier": "D",
+   "score": 48,
+   "detail": {
+    "itineraire": 25,
+    "valeur": 3,
+    "qualite": 13,
+    "wow": 4,
+    "logistique": 9,
+    "ethique": 9,
+    "rythme": 2.5
+   },
+   "pourquoi": "Rapport valeur/temps faible : à éviter."
+  },
+  {
+   "id": "ggy-049",
+   "titre": "Khao Sok : lac Cheow Lan Lake, radeau en bambou, randonnée, Coral Cave, kayak",
+   "ville": "Khao Sok",
+   "pays": "",
+   "duree_h": 9,
+   "prix_aud": 99,
+   "prix_pour_2_aud": 198,
+   "par_groupe": false,
+   "note": 4.8,
+   "avis": 65,
+   "prise_en_charge": true,
+   "badge": "",
+   "statut": "doublon",
+   "tier": "D",
+   "score": 61,
+   "detail": {
+    "itineraire": 17,
+    "valeur": 6,
+    "qualite": 14,
+    "wow": 14,
+    "logistique": 9,
+    "ethique": 9,
+    "rythme": 2.5
+   },
+   "pourquoi": "Déjà prévu dans l’itinéraire ou recoupe une réservation existante."
+  },
+  {
+   "id": "ggy-050",
+   "titre": "Khao Sok : visite privée en bateau à longue queue au lac Cheow Lan",
+   "ville": "Khao Sok",
+   "pays": "",
+   "duree_h": 5,
+   "prix_aud": 254,
+   "prix_pour_2_aud": 254,
+   "par_groupe": true,
+   "note": 4.6,
+   "avis": 1047,
+   "prise_en_charge": true,
+   "badge": "Groupe privé",
+   "statut": "doublon",
+   "tier": "D",
+   "score": 61,
+   "detail": {
+    "itineraire": 17,
+    "valeur": 3,
+    "qualite": 14,
+    "wow": 10,
+    "logistique": 10,
+    "ethique": 9,
+    "rythme": 4
+   },
+   "pourquoi": "Déjà prévu dans l’itinéraire ou recoupe une réservation existante."
+  },
+  {
+   "id": "ggy-051",
+   "titre": "Khao Sok : excursion d’une journée au barrage de Ratchaprapha, excursion en bateau et déjeuner",
+   "ville": "Khao Sok",
+   "pays": "",
+   "duree_h": 8,
+   "prix_aud": 95,
+   "prix_pour_2_aud": 190,
+   "par_groupe": false,
+   "note": 4.4,
+   "avis": 457,
+   "prise_en_charge": true,
+   "badge": "",
+   "statut": "doublon",
+   "tier": "D",
+   "score": 61,
+   "detail": {
+    "itineraire": 17,
+    "valeur": 6,
+    "qualite": 13,
+    "wow": 11,
+    "logistique": 10,
+    "ethique": 9,
+    "rythme": 4
+   },
+   "pourquoi": "Déjà prévu dans l’itinéraire ou recoupe une réservation existante."
+  },
+  {
+   "id": "ggy-052",
+   "titre": "Khao Sok : safari nocturne guidé de 2 h dans la jungle avec prise en charge",
+   "ville": "Khao Sok",
+   "pays": "",
+   "duree_h": 2,
+   "prix_aud": 52,
+   "prix_pour_2_aud": 104,
+   "par_groupe": false,
+   "note": 4.2,
+   "avis": 23,
+   "prise_en_charge": true,
+   "badge": "Petit groupe",
+   "statut": "doublon",
+   "tier": "D",
+   "score": 61,
+   "detail": {
+    "itineraire": 17,
+    "valeur": 13,
+    "qualite": 13,
+    "wow": 6,
+    "logistique": 10,
+    "ethique": 9,
+    "rythme": 5
+   },
+   "pourquoi": "Déjà prévu dans l’itinéraire ou recoupe une réservation existante."
+  },
+  {
+   "id": "ggy-053",
+   "titre": "Khao Sok : aventure safari nocturne privée avec transfert à l’hôtel",
+   "ville": "Khao Sok",
+   "pays": "",
+   "duree_h": 2.5,
+   "prix_aud": 68,
+   "prix_pour_2_aud": 136,
+   "par_groupe": false,
+   "note": 4.6,
+   "avis": 385,
+   "prise_en_charge": true,
+   "badge": "Option privée",
+   "statut": "doublon",
+   "tier": "D",
+   "score": 61,
+   "detail": {
+    "itineraire": 17,
+    "valeur": 10,
+    "qualite": 14,
+    "wow": 9,
+    "logistique": 10,
+    "ethique": 9,
+    "rythme": 5
+   },
+   "pourquoi": "Déjà prévu dans l’itinéraire ou recoupe une réservation existante."
+  },
+  {
+   "id": "ggy-070",
+   "titre": "Angkor, une montgolfière étonnante",
+   "ville": "Siem Reap",
+   "pays": "",
+   "duree_h": 0.6,
+   "prix_aud": 270,
+   "prix_pour_2_aud": 540,
+   "par_groupe": false,
+   "note": 4.7,
+   "avis": 149,
+   "prise_en_charge": true,
+   "badge": "Coupe-file",
+   "statut": "D",
+   "tier": "D",
+   "score": 48,
+   "detail": {
+    "itineraire": 25,
+    "valeur": 3,
+    "qualite": 14,
+    "wow": 4,
+    "logistique": 10,
+    "ethique": 9,
+    "rythme": 5
+   },
+   "pourquoi": "Rapport valeur/temps faible : à éviter."
+  }
+ ]
+}

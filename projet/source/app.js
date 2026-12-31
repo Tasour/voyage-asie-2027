@@ -300,7 +300,7 @@ function selDay(i,noFit){var _prev=S.day;S.day=i;S.dayRoute=false;LS.set('day',i
 /* ---------- panneau ---------- */
 var pc=$('#pc');
 function setTab(t){S.tab=t;LS.set('tab',t);$$('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});renderPanel();pc.scrollTop=0;if(innerWidth<900&&$('#panel').classList.contains('peek'))setPanel('half')}
-function renderPanel(){SCL=[];var f={day:tabDay,trip:tabTrip,bud:tabBud,bor:tabBor,res:tabRes,pra:tabPra,loc:tabLoc,env:tabEnv}[S.tab]||tabDay;pc.innerHTML=f();bindPanel();hydrate(pc);updGuide()}
+function renderPanel(){SCL=[];var f={day:tabDay,trip:tabTrip,bud:tabBud,bor:tabBor,res:tabRes,pra:tabPra,loc:tabLoc,env:tabEnv,act:tabAct}[S.tab]||tabDay;pc.innerHTML=f();bindPanel();hydrate(pc);updGuide()}
 function lgHtml(l){var M=MODE[l.m]||MODE.bus;var ex=S.day>=0?legRoute(V(S.day),l):null;var rt=ex?'<div class="m">🗺️ Tracé exact OSRM : '+(ex.dist<1000?ex.dist+' m':(ex.dist/1000).toFixed(1).replace('.',',')+' km')+' · '+fmtDur(ex.dur)+' ('+(ex.p==='foot'?'à pied':ex.p==='bike'?'vélo':'voiture')+')</div>':'';return '<div class="lg" style="--lc:'+M[2]+'"><b>'+M[0]+' '+esc(l.nm)+'</b>'+(l.rv?' <span class="tag g">Réservé</span>':'')+' · '+esc(l.dur||'')+(l.c&&l.c[0]?' · <span class="cs">'+mon(l.c)+'</span> <span class="m">pour 2</span>':'')+rt+(l.w?'<div class="m">🎫 '+esc(l.w)+(l.cp?copyBtn(l.cp):'')+'</div>':'')+(l.n?'<div class="m">ℹ️ '+esc(l.n)+'</div>':'')+(l.opt?'<div><button class="lk" data-opt="'+l.opt+'">⚖ comparer les options</button></div>':'')+'</div>'}
 function poisHtml(i,v){
  if(!window.POIS||!window.POIS_DAY)return '';
@@ -356,6 +356,19 @@ function enviesHtml(i){var list=ENV.filter(function(e){return e.d===i+1});if(!li
  if(by.out.length)h+='<details class="more"><summary>⛔ Hors créneau ('+by.out.length+')</summary>'+envUl(by.out)+'</details>';
  var open=(by.add.length||by.choice.length)?1:0;
  return det('env'+i,'🎯 Envies & choix du jour ('+list.length+')',h,open)}
+function tabAct(){
+ var A=window.ACTIVITES||[],S=window.ACTIVITES_SUMMARY||{tiers:{},villes:{}};
+ var h='<h3>🎟 Activités GetYourGuide · benchmark</h3><div class="m">Base extraite de la liste fournie le 31 déc. 2026 : '+A.length+' activités compatibles avec le voyage (2 adultes, 3–28 janv. 2027). Les activités hors Malaisie / Thaïlande / Cambodge, hors itinéraire ou incompatibles avec les dates sont exclues.</div>';
+ h+='<div class="sum"><div>⭐ <b>S</b><span class="sub">'+(S.tiers.S||0)+' signatures</span></div><div>✅ <b>A</b><span class="sub">'+(S.tiers.A||0)+' excellentes</span></div><div>👍 <b>B</b><span class="sub">'+(S.tiers.B||0)+' bonnes options</span></div><div>⚠️ <b>C</b><span class="sub">'+(S.tiers.C||0)+' faibles</span></div><div>⛔ <b>D</b><span class="sub">'+(S.tiers.D||0)+' à éviter</span></div></div>';
+ var order=['S','A','B','C','D'];
+ order.forEach(function(t){var arr=A.filter(function(x){return x.tier===t}).sort(function(a,b){return b.score-a.score});if(!arr.length)return;
+  var sub={S:'Signatures — à réserver en priorité',A:'Excellentes — si le créneau est libre',B:'Bonnes options — selon envie',C:'Faibles — peu d’intérêt',D:'Argent par les fenêtres — à éviter'}[t];
+  var body=arr.map(function(x){var d=x.detail||{};return '<div class="card"><b>'+esc(x.titre)+'</b> <span class="tag t'+x.tier+'">'+x.tier+' · '+x.score+'/100</span> <span class="tag">'+esc(x.ville)+'</span>'+(x.statut==='doublon'?' <span class="tag o">doublon / déjà prévu</span>':'')+(x.statut==='D'?' <span class="tag r">déconseillé</span>':'')+'<div class="m">'+esc(x.pourquoi)+'</div><div class="m">⏱ '+x.duree_h+' h · 💰 '+x.prix_aud+' A$/pers · '+x.prix_pour_2_aud+' A$ pour 2'+(x.par_groupe?' <i>par groupe</i>':'')+(x.note?' · ★ '+x.note+' ('+x.avis+' avis)':' · nouvelle activité')+(x.prise_en_charge?' · 🚐 prise en charge':'')+'</div><details class="more"><summary>Détail du score</summary><div class="m">Itinéraire '+d.itineraire+'/25 · Valeur '+d.valeur+'/20 · Qualité '+d.qualite+'/15 · Wow '+d.wow+'/15 · Logistique '+d.logistique+'/10 · Éthique '+d.ethique+'/10 · Rythme '+d.rythme+'/5</div></details></div>'}).join('');
+  if(t==='D')h+='<details class="more"><summary>⛔ D · argent par les fenêtres ('+arr.length+')</summary>'+body+'</details>';
+  else h+='<h4>'+t+' · '+sub+' ('+arr.length+')</h4>'+body;
+ });
+ return h;
+}
 function tabEnv(){var E=ENV,checked=0;E.forEach(function(e){if(LS.get('ev'+e.i,false))checked++});var h='<h3>🎯 Envies & choix du voyage</h3><div class="m">'+E.length+' envies de la liste, confrontées aux 27 jours. '+checked+' cochée'+ (checked>1?'s':'')+'. Les ➕ sont à ajouter dans un créneau ; les 🔀 sont des alternatives (à choisir à la place du programme, sans modifier les réservations) ; les ⛔ sont hors créneau.</div>';
  var Q=window.WPQUALITY;if(Q&&Q.summary){var S=Q.summary;if(window.BCOVER){var BC=window.BCOVER;h+='<div class="card"><b>🟠 Couverture des B dans les analyses</b><div class="m">'+BC.used+' / '+BC.total+' B utilisés · '+BC.linked+' reliés à une étape · '+BC.far+' éloignés · '+BC.orphans+' orphelins</div></div>'}
  h+='<div class="card"><b>📊 Qualité des fiches</b><div class="m">'+S.total+' waypoints · moyenne '+S.avg+'/100 · A '+S.grades.A+' · B '+S.grades.B+' · C '+S.grades.C+' · D '+S.grades.D+' · publiables (≥70) '+S.publishable+'</div>'+Object.keys(Q.files||{}).map(function(f){var x=Q.files[f];return '<div class="m">'+esc(f)+' : '+x.count+' fiches · moyenne '+x.avg+' · A/B/C/D '+x.grades.A+'/'+x.grades.B+'/'+x.grades.C+'/'+x.grades.D+'</div>'}).join('')+'</div>'}
