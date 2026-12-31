@@ -400,3 +400,22 @@ html,body{height:100%;height:100dvh}
 .ovhdr b{font-size:.9rem}
 .ovx{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-size:1rem;line-height:1;display:grid;place-items:center}
 @media(max-width:899px){.ovx{width:44px;height:44px}}
+/* ===== Navigation humaine : menu, agenda, poignée, recentrage ===== */
+#grab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.gchev{font-size:.58rem;line-height:1;color:var(--mut)}
+.daypick-l{display:block;margin:4px 0 0;font-size:.72rem;font-weight:700}
+.menugrp{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}
+.menubtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:10px 12px;min-height:56px;color:var(--fg)}
+.menubtn:active{background:var(--hi)}
+.menui{font-size:1.25rem;width:28px;text-align:center;flex:0 0 28px}
+.menut{flex:1;min-width:0}
+.menut b{display:block;font-size:.92rem}
+.menut small{display:block;color:var(--mut);font-size:.74rem;line-height:1.25;margin-top:1px}
+.menuarr{color:var(--mut);font-size:1.25rem}
+#bRec{position:fixed;z-index:550;right:486px;bottom:24px;display:grid;width:44px;height:44px;border-radius:50%;box-shadow:var(--sh)}
+@media(min-width:900px) and (max-width:1080px){#bRec{right:456px}}
+@media(max-width:899px){
+ #bRec{right:max(10px,env(safe-area-inset-right));bottom:calc(var(--tabbar) + env(safe-area-inset-bottom) + 90px);border-radius:50%}
+ #panel:not(.peek) ~ #bRec{display:none}
+ #net{top:calc(max(8px,env(safe-area-inset-top)) + 112px);bottom:auto;left:max(8px,env(safe-area-inset-left));z-index:650}
+}
