@@ -187,3 +187,9 @@ body.dark .wpsh-c{background:#1d232b;color:#eef2f6}
  .wp-gallery img{height:190px}
  .wp-hd h2{font-size:1.1rem}
 }
+.tag.qA{border-color:#15803d;color:#15803d}
+.tag.qB{border-color:#0e7490;color:#0e7490}
+.tag.qC,.tag.qD{border-color:#b45309;color:#b45309}
+.wpq{margin:10px 18px 0;font-size:.8rem;color:var(--mut)}
+.wpq summary{cursor:pointer;font-weight:700}
+.wpq .wpt{margin-top:6px}
