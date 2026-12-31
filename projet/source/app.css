@@ -277,3 +277,10 @@ body.hc .lst.act{background:#111}
 .lst.act.opt{border-left-color:#60a5fa;background:#f5f9ff}
 body.hc .lst.act.opt{background:#111}
 details.actopt>summary{color:#1d4ed8}
+@media (prefers-color-scheme:dark){
+ .lst.act{background:#2a2718;border-left-color:#d4a72c}
+ .lst.act.opt{background:#1a2332;border-left-color:#60a5fa}
+ .lst.act .lst-nm{color:var(--fg)}
+ details.actopt>summary{color:#93c5fd}
+}
+body.hc .lst.act, body.hc .lst.act.opt{background:var(--card)}
