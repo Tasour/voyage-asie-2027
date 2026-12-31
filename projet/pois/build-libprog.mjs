@@ -222,6 +222,7 @@ const BCOVER = { total: KEPT_B.length, used: usedB.size, linked: linkedB.size, f
 /* 3) Écriture des données embarquées */
 const out = `/* Généré par projet/pois/build-libprog.mjs — enrichissements OSM (ODbL) + Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors) */\nwindow.LIBINFO=${JSON.stringify(LIBINFO)};\nwindow.DAYLIB=${JSON.stringify(DAYLIB)};\nwindow.DAY_CITY=${JSON.stringify(DAY_CITY)};\nwindow.BCOVER=${JSON.stringify(BCOVER)};\n`;
 fs.writeFileSync(path.join(SOURCE, 'd_libprog.js'), out);
+fs.writeFileSync(path.join(SOURCE, 'd_libinfo.js'), 'window.LIBINFO='+JSON.stringify(LIBINFO)+';');
 fs.writeFileSync(path.join(HERE, 'libprog-stats.json'), JSON.stringify({ lib: KEPT.length, libRaw: LIB.length, matched, totalSuggestions, bcover: BCOVER, byDay: DAYLIB.map((d, i) => ({ day: i + 1, city: d.city, total: d.total, steps: Object.keys(d.steps).length })) }, null, 1));
 console.log('LIB', KEPT.length, 'B', BCOVER.total, 'used', BCOVER.used, 'linked', BCOVER.linked, 'far', BCOVER.far, 'orphans', BCOVER.orphans, 'matched', matched, 'DAYLIB suggestions', totalSuggestions, 'size', (out.length / 1024).toFixed(1) + ' KB');
 for (let i = 0; i < DAYLIB.length; i++) {
