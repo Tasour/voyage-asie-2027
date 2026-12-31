@@ -5,9 +5,9 @@
 <button class="ib" id="bSr" aria-label="Rechercher un lieu" title="Rechercher un lieu">🔍</button><button class="ib" id="bGps" aria-label="Ma position" title="Ma position">📍</button><button class="ib" id="bLay" aria-label="Couches et téléchargement hors-ligne" title="Couches">🗂</button><button class="ib" id="bToday" aria-label="Aller à aujourd’hui" title="Aller à aujourd’hui">📆</button></div>
 <div id="chips"></div></div>
 <div style="position:fixed;z-index:450;left:8px;top:122px;display:flex;flex-direction:column;gap:4px"><button class="ib" id="zi" aria-label="Zoom avant" style="width:36px;height:36px">+</button><button class="ib" id="zo" aria-label="Zoom arrière" style="width:36px;height:36px">−</button></div>
-<div id="lay"><b>Couches</b><div id="layl"></div><div style="margin-top:8px"><button class="bt s" id="bCache">Mettre en cache la zone visible</button><div class="m">Tuiles en cache : <span id="cn">…</span></div></div>
+<div id="lay"><div class="ovhdr"><b>Couches & hors-ligne</b><button class="ovx" id="layX" aria-label="Fermer les couches">✕</button></div><div id="layl"></div><div style="margin-top:8px"><button class="bt s" id="bCache">Mettre en cache la zone visible</button><div class="m">Tuiles en cache : <span id="cn">…</span></div></div>
 <div class="leg-k"><span><i style="border-color:#e5342b"></i>A incontournable</span><span><i style="border-color:#f08c00"></i>B à voir</span><span><i style="border-color:#7a8aa0"></i>C option (gris)</span></div></div>
-<div id="sr"><input type="text" id="q" placeholder="Chercher un lieu (étapes + bibliothèque)"><ul id="res"></ul></div>
+<div id="sr"><div class="ovhdr"><b>Rechercher un lieu</b><button class="ovx" id="srX" aria-label="Fermer la recherche">✕</button></div><input type="text" id="q" placeholder="Étape, hôtel, temple, musée…"><ul id="res"></ul></div>
 <div class="badge" id="net">📴 Hors-ligne</div><div id="toast"></div>
 <aside id="panel"><div id="grab"><i></i></div><nav id="tabs"><button class="tab" data-t="day">📅 Aujourd’hui</button><button class="tab" data-mapview="1">🗺 Carte</button><button class="tab" data-t="res">🎫 Résa</button><button class="tab" data-t="plus">⋯ Plus</button></nav><div id="nx" role="status" hidden></div><div id="pc"></div></aside>
 <script>@@LJS@@</script>

@@ -396,3 +396,7 @@ html,body{height:100%;height:100dvh}
 .lst{cursor:pointer}
 .lst .tdrow summary{cursor:pointer}
 @media(max-width:899px){.daypick{font-size:16px!important;min-height:44px}.todaybtn{width:44px;height:44px}}
+.ovhdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ovhdr b{font-size:.9rem}
+.ovx{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-size:1rem;line-height:1;display:grid;place-items:center}
+@media(max-width:899px){.ovx{width:44px;height:44px}}
