@@ -28,3 +28,15 @@ Les fiches waypoint (photos, histoire, accès, anecdotes, conseils, sources) s'o
 ## Crédits
 
 Leaflet (BSD-2), Natural Earth (domaine public), OpenStreetMap (ODbL), Wikipédia / Wikivoyage (CC BY-SA), photos Wikimedia Commons avec crédits dans les fiches.
+
+
+## Tests
+
+Suite complète reproductible (Playwright Chromium, locale ou en ligne) :
+
+```bash
+node tests/run-all.mjs            # build local (serveur 8791)
+node tests/run-all.mjs --online   # https://tasour.github.io/voyage-asie-2027/
+```
+
+Couvre les données, la navigation, l’agenda, les formulaires, la matrice mobile 320→430 px, le mode sombre, le hors-ligne, la sécurité du portillon, le service worker, l’accessibilité et les captures. Rapport JSON : `tests/rapport.json`.
