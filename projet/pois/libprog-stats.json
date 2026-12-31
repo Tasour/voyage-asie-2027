@@ -1,150 +1,159 @@
 {
- "lib": 1147,
+ "lib": 994,
+ "libRaw": 1147,
  "matched": 382,
- "totalSuggestions": 354,
+ "totalSuggestions": 553,
+ "bcover": {
+  "total": 264,
+  "used": 264,
+  "linked": 22,
+  "far": 151,
+  "orphans": 0,
+  "orphanNames": []
+ },
  "byDay": [
   {
    "day": 1,
    "city": "kl",
-   "total": 18,
-   "steps": 3
+   "total": 20,
+   "steps": 4
   },
   {
    "day": 2,
    "city": "kl",
-   "total": 18,
-   "steps": 3
+   "total": 45,
+   "steps": 5
   },
   {
    "day": 3,
    "city": "cameron",
-   "total": 11,
-   "steps": 2
+   "total": 10,
+   "steps": 3
   },
   {
    "day": 4,
    "city": "cameron",
-   "total": 14,
+   "total": 11,
    "steps": 5
   },
   {
    "day": 5,
    "city": "ipoh",
-   "total": 13,
-   "steps": 3
+   "total": 24,
+   "steps": 6
   },
   {
    "day": 6,
    "city": "penang",
-   "total": 18,
-   "steps": 3
+   "total": 15,
+   "steps": 4
   },
   {
    "day": 7,
    "city": "penang",
-   "total": 18,
-   "steps": 4
+   "total": 29,
+   "steps": 5
   },
   {
    "day": 8,
    "city": "phuket",
-   "total": 1,
-   "steps": 1
+   "total": 3,
+   "steps": 3
   },
   {
    "day": 9,
    "city": "krabi",
-   "total": 3,
-   "steps": 2
+   "total": 9,
+   "steps": 4
   },
   {
    "day": 10,
    "city": "krabi",
-   "total": 6,
-   "steps": 3
+   "total": 7,
+   "steps": 4
   },
   {
    "day": 11,
    "city": "khaosok",
-   "total": 1,
-   "steps": 1
+   "total": 2,
+   "steps": 2
   },
   {
    "day": 12,
    "city": "khaosok",
-   "total": 1,
-   "steps": 1
+   "total": 2,
+   "steps": 2
   },
   {
    "day": 13,
    "city": "bangkok",
-   "total": 18,
-   "steps": 1
+   "total": 40,
+   "steps": 3
   },
   {
    "day": 14,
    "city": "bangkok",
-   "total": 18,
-   "steps": 5
+   "total": 57,
+   "steps": 6
   },
   {
    "day": 15,
    "city": "bangkok",
-   "total": 18,
-   "steps": 3
+   "total": 54,
+   "steps": 6
   },
   {
    "day": 16,
    "city": "bangkok",
-   "total": 18,
-   "steps": 2
+   "total": 33,
+   "steps": 4
   },
   {
    "day": 17,
    "city": "siemreap",
-   "total": 17,
+   "total": 21,
    "steps": 2
   },
   {
    "day": 18,
    "city": "siemreap",
-   "total": 18,
+   "total": 40,
    "steps": 6
   },
   {
    "day": 19,
    "city": "siemreap",
-   "total": 18,
-   "steps": 4
+   "total": 26,
+   "steps": 6
   },
   {
    "day": 20,
    "city": "siemreap",
-   "total": 16,
-   "steps": 1
+   "total": 15,
+   "steps": 3
   },
   {
    "day": 21,
    "city": "phnompenh",
-   "total": 18,
-   "steps": 3
+   "total": 22,
+   "steps": 5
   },
   {
    "day": 22,
    "city": "phnompenh",
-   "total": 18,
-   "steps": 4
+   "total": 15,
+   "steps": 5
   },
   {
    "day": 23,
    "city": "phnompenh",
-   "total": 18,
+   "total": 17,
    "steps": 5
   },
   {
    "day": 24,
    "city": "kampot",
-   "total": 4,
+   "total": 6,
    "steps": 2
   },
   {
@@ -156,14 +165,14 @@
   {
    "day": 26,
    "city": "phnompenh",
-   "total": 18,
-   "steps": 2
+   "total": 15,
+   "steps": 3
   },
   {
    "day": 27,
    "city": "phnompenh",
    "total": 2,
-   "steps": 1
+   "steps": 2
   }
  ]
 }

@@ -12,10 +12,26 @@ const POIS = JSON.parse(fs.readFileSync(path.join(HERE, 'pois.json'), 'utf8'));
 const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ['d_common.js','d_my.js','d_th.js','d_kh.js','d_extra.js','d_final.js','d_post.js','d_audit.js','d_j1.js','d_j2.js','d_j3_j27.js']) {
+for (const f of ['d_common.js','d_my.js','d_th.js','d_kh.js','d_extra.js','d_final.js','d_post.js','d_audit.js','d_j1.js','d_j2.js','d_j3_j27.js','d_wpcontent_parts.js']) {
   vm.runInContext(fs.readFileSync(path.join(SOURCE, f), 'utf8'), ctx, { filename: f });
 }
 const DAYS = ctx.DAYS;
+const PARTS = ctx.WPCONTENT_PARTS || {};
+const wnorm = (v) => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+const wkey = (n, lat, lon) => wnorm(n).slice(0, 70) + '|' + (+lat).toFixed(3) + ',' + (+lon).toFixed(3);
+const KEPT = LIB.filter((r) => !!PARTS[wkey(r[2], r[0], r[1])]);
+const KEPT_B = KEPT.filter((r) => r[3] === 'B');
+const B_ASSIGN = {};
+KEPT_B.forEach((r) => {
+  let best = null;
+  for (let di = 0; di < DAYS.length; di++) {
+    DAYS[di].pts.forEach((p, k) => {
+      const d = hav(r[0], r[1], p.ll[0], p.ll[1]);
+      if (!best || d < best.d) best = { day: di, step: k, d };
+    });
+  }
+  if (best) B_ASSIGN[wkey(r[2], r[0], r[1])] = { ...best, r };
+});
 
 /* Ville principale de chaque journée (celle du soir / des visites), index 0 = J1 */
 const DAY_CITY = [
@@ -93,7 +109,13 @@ for (let i = 0; i < DAYS.length; i++) {
   const steps = {}; // stepIndex -> [{tier,n,k,...}]
   const candidates = [];
   const inCity = (r) => hav(city.lat, city.lon, r[0], r[1]) <= (city.radius / 1000) * 1.15;
-  LIB.forEach((r) => {
+  KEPT.forEach((r) => {
+    if (r[3] === 'B') {
+      const a = B_ASSIGN[wkey(r[2], r[0], r[1])];
+      if (!a || a.day !== i) return;
+      candidates.push({ r, step: a.step, d: a.d, far: a.d > 1.5, linked: a.d < 0.12 });
+      return;
+    }
     if (!inCity(r)) return;
     let minD = 1e9, step = -1;
     pts.forEach((ll, k) => { const d = hav(ll[0], ll[1], r[0], r[1]); if (d < minD) { minD = d; step = k; } });
@@ -105,7 +127,7 @@ for (let i = 0; i < DAYS.length; i++) {
   const rank = { A: 0, B: 1, C: 2 };
   const accepted = [];
   candidates.slice().sort((a, b) => rank[a.r[3]] - rank[b.r[3]] || a.d - b.d).forEach((c) => {
-    if (accepted.some((a) => hav(a.r[0], a.r[1], c.r[0], c.r[1]) <= 0.35 && nameSim(a.r[2], c.r[2]) >= 0.6)) return;
+    if (c.r[3] !== 'B' && accepted.some((a) => hav(a.r[0], a.r[1], c.r[0], c.r[1]) <= 0.35 && nameSim(a.r[2], c.r[2]) >= 0.6)) return;
     accepted.push(c);
   });
   const byTier = { A: [], B: [], C: [] };
@@ -119,10 +141,7 @@ for (let i = 0; i < DAYS.length; i++) {
     }).sort((a, b) => a.d - b.d);
   }
   // max 6 suggestions A/B par jour, réparties par étape, puis 12 C max
-  const ab = [...byTier.A, ...byTier.B].sort((a, b) => {
-    const ta = a.r[3] === 'A' ? 0 : 1, tb = b.r[3] === 'A' ? 0 : 1;
-    return ta - tb || a.d - b.d;
-  }).slice(0, 6);
+  const ab = [...byTier.A.slice(0, 6), ...byTier.B];
   const cs = byTier.C.slice(0, 12);
   const add = (c) => {
     const r = c.r;
@@ -130,6 +149,7 @@ for (let i = 0; i < DAYS.length; i++) {
     const info = LIBINFO[key];
     const item = {
       n: r[2], t: r[3], c: CAT[r[4]] || r[4] || '', lat: r[0], lon: r[1], dist: +c.d.toFixed(2),
+      ...(c.far ? { far: true } : {}), ...(c.linked ? { linked: true } : {}),
       ...(info || {})
     };
     (steps[c.step] = steps[c.step] || []).push(item);
@@ -141,8 +161,8 @@ for (let i = 0; i < DAYS.length; i++) {
   const libroutes = {};
   for (const sk of Object.keys(steps)) {
     const arr = steps[sk];
-    const abArr = arr.filter((x) => x.t !== 'C');
-    const cArr = arr.filter((x) => x.t === 'C');
+    const abArr = arr.filter((x) => x.t === 'A' && !x.far && !x.linked);
+    const restArr = arr.filter((x) => !abArr.includes(x));
     if (!abArr.length) continue;
     const anchor = pts[+sk];
     if (!anchor) continue;
@@ -172,7 +192,7 @@ for (let i = 0; i < DAYS.length; i++) {
         x.leg_dist = Math.round(opt.matrix.distances[prev][cur] || 0);
         prev = cur;
       });
-      steps[sk] = [...orderedAB, ...cArr];
+      steps[sk] = [...orderedAB, ...restArr];
       libroutes[sk] = {
         profile,
         dur: Math.round(opt.route.duration),
@@ -191,11 +211,19 @@ for (let i = 0; i < DAYS.length; i++) {
   DAYLIB.push({ city: cityKey, steps, libroutes, total: ab.length + cs.length });
 }
 
+const usedB = new Set(), linkedB = new Set(), farB = new Set();
+DAYLIB.forEach((d) => Object.values(d.steps || {}).forEach((arr) => arr.forEach((x) => {
+  if (x.t !== 'B') return;
+  const k = wnorm(x.n) + '|' + x.lat.toFixed(3) + ',' + x.lon.toFixed(3);
+  usedB.add(k); if (x.linked) linkedB.add(k); if (x.far) farB.add(k);
+})));
+const orphanB = KEPT_B.filter((r) => !usedB.has(wnorm(r[2]) + '|' + r[0].toFixed(3) + ',' + r[1].toFixed(3))).map((r) => r[2]);
+const BCOVER = { total: KEPT_B.length, used: usedB.size, linked: linkedB.size, far: farB.size, orphans: orphanB.length, orphanNames: orphanB };
 /* 3) Écriture des données embarquées */
-const out = `/* Généré par projet/pois/build-libprog.mjs — enrichissements OSM (ODbL) + Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors) */\nwindow.LIBINFO=${JSON.stringify(LIBINFO)};\nwindow.DAYLIB=${JSON.stringify(DAYLIB)};\nwindow.DAY_CITY=${JSON.stringify(DAY_CITY)};\n`;
+const out = `/* Généré par projet/pois/build-libprog.mjs — enrichissements OSM (ODbL) + Wikivoyage (CC BY-SA 4.0, Wikivoyage contributors) */\nwindow.LIBINFO=${JSON.stringify(LIBINFO)};\nwindow.DAYLIB=${JSON.stringify(DAYLIB)};\nwindow.DAY_CITY=${JSON.stringify(DAY_CITY)};\nwindow.BCOVER=${JSON.stringify(BCOVER)};\n`;
 fs.writeFileSync(path.join(SOURCE, 'd_libprog.js'), out);
-fs.writeFileSync(path.join(HERE, 'libprog-stats.json'), JSON.stringify({ lib: LIB.length, matched, totalSuggestions, byDay: DAYLIB.map((d, i) => ({ day: i + 1, city: d.city, total: d.total, steps: Object.keys(d.steps).length })) }, null, 1));
-console.log('LIB', LIB.length, 'matched', matched, 'DAYLIB suggestions', totalSuggestions, 'size', (out.length / 1024).toFixed(1) + ' KB');
+fs.writeFileSync(path.join(HERE, 'libprog-stats.json'), JSON.stringify({ lib: KEPT.length, libRaw: LIB.length, matched, totalSuggestions, bcover: BCOVER, byDay: DAYLIB.map((d, i) => ({ day: i + 1, city: d.city, total: d.total, steps: Object.keys(d.steps).length })) }, null, 1));
+console.log('LIB', KEPT.length, 'B', BCOVER.total, 'used', BCOVER.used, 'linked', BCOVER.linked, 'far', BCOVER.far, 'orphans', BCOVER.orphans, 'matched', matched, 'DAYLIB suggestions', totalSuggestions, 'size', (out.length / 1024).toFixed(1) + ' KB');
 for (let i = 0; i < DAYLIB.length; i++) {
   const d = DAYLIB[i];
   const tiers = { A: 0, B: 0, C: 0 };
