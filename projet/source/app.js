@@ -13,7 +13,7 @@ var CC={MY:'Malaisie',TH:'Thaïlande',KH:'Cambodge'};
 function ccOf(d){var c=d.cc.split('>');return c[c.length-1]}
 function ccFirst(d){return d.cc.split('>')[0]}
 /* ---------- état ---------- */
-var S={day:LS.get('day',-2),tab:LS.get('tab','day'),cur:LS.get('cur','AUD'),w:LS.get('w',1)};
+var S={day:LS.get('day',-2),tab:LS.get('tab','day'),cur:LS.get('cur','AUD'),w:LS.get('w',1),detail:false};
 var RT=LS.get('rates',null);if(RT){for(var k in RT)RATES[k]=RT[k]}
 /* ---------- argent ---------- */
 var SYM={USD:'US$',AUD:'A$',MYR:'RM',THB:'฿'};
@@ -299,8 +299,8 @@ function renderMap(){dayLayer.clearLayers();curPts=[];var i=S.day;
 function selDay(i,noFit){var _prev=S.day;S.day=i;S.dayRoute=false;LS.set('day',i);if(_prev!==i&&typeof pc!=='undefined'&&pc)pc.scrollTop=0;applyLayers();$$('.chip').forEach(function(c){c.classList.toggle('on',+c.dataset.i===i)});var c=$('.chip.on');if(c&&c.scrollIntoView)c.parentNode.scrollLeft=c.offsetLeft-60;renderMap();renderPanel();if(S.tab!=='day'&&i>=-1){}try{history.replaceState(null,'',i>=0?'#j'+(i+1):'#')}catch(e){}}
 /* ---------- panneau ---------- */
 var pc=$('#pc');
-function setTab(t){S.tab=t;LS.set('tab',t);$$('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});renderPanel();pc.scrollTop=0;if(innerWidth<900&&$('#panel').classList.contains('peek'))setPanel('half')}
-function renderPanel(){SCL=[];var f={day:tabDay,trip:tabTrip,bud:tabBud,bor:tabBor,res:tabRes,pra:tabPra,loc:tabLoc,env:tabEnv,act:tabAct}[S.tab]||tabDay;pc.innerHTML=f();bindPanel();hydrate(pc);updGuide()}
+function setTab(t){S.tab=t;LS.set('tab',t);var sec=['trip','bud','bor','pra','loc','env','act'];$$('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t||(b.dataset.t==='plus'&&sec.indexOf(t)>=0))});renderPanel();pc.scrollTop=0;if(innerWidth<900&&$('#panel').classList.contains('peek'))setPanel('half')}
+function renderPanel(){SCL=[];var f={day:tabDay,trip:tabTrip,bud:tabBud,bor:tabBor,res:tabRes,pra:tabPra,loc:tabLoc,env:tabEnv,act:tabAct,plus:tabPlus}[S.tab]||tabDay;pc.innerHTML=f();bindPanel();hydrate(pc);updGuide()}
 function lgHtml(l){var M=MODE[l.m]||MODE.bus;var ex=S.day>=0?legRoute(V(S.day),l):null;var rt=ex?'<div class="m">🗺️ Tracé exact OSRM : '+(ex.dist<1000?ex.dist+' m':(ex.dist/1000).toFixed(1).replace('.',',')+' km')+' · '+fmtDur(ex.dur)+' ('+(ex.p==='foot'?'à pied':ex.p==='bike'?'vélo':'voiture')+')</div>':'';return '<div class="lg" style="--lc:'+M[2]+'"><b>'+M[0]+' '+esc(l.nm)+'</b>'+(l.rv?' <span class="tag g">Réservé</span>':'')+' · '+esc(l.dur||'')+(l.c&&l.c[0]?' · <span class="cs">'+mon(l.c)+'</span> <span class="m">pour 2</span>':'')+rt+(l.w?'<div class="m">🎫 '+esc(l.w)+(l.cp?copyBtn(l.cp):'')+'</div>':'')+(l.n?'<div class="m">ℹ️ '+esc(l.n)+'</div>':'')+(l.opt?'<div><button class="lk" data-opt="'+l.opt+'">⚖ comparer les options</button></div>':'')+'</div>'}
 function poisHtml(i,v){
  if(!window.POIS||!window.POIS_DAY)return '';
@@ -379,7 +379,26 @@ function tabEnv(){var E=ENV,checked=0;E.forEach(function(e){if(LS.get('ev'+e.i,f
   if(by.ok.length)h+='<h4>✅ Déjà au programme ('+by.ok.length+')</h4>'+envUl(by.ok);
   if(by.out.length)h+='<h4>⛔ Hors créneau ('+by.out.length+')</h4>'+envUl(by.out)});
  return h}
-function tabDay(){var i=S.day;
+function fmtCountdown(mins){if(mins<=0)return 'maintenant';if(mins<60)return 'dans '+Math.round(mins)+' min';var h=Math.floor(mins/60),m=Math.round(mins%60);return 'dans '+h+' h'+(m?' '+String(m).padStart(2,'0'):'')}
+function livePercent(i,done){var v=V(i);return Math.round(done/v.pts.length*100)}
+function tabToday(){var i=S.day;if(i<0)return tabDayFull();var v=V(i),c=dayCost(i),done=LS.get('done'+i,[]);done=Array.isArray(done)?done:[];var curMin=new Date().getHours()*60+new Date().getMinutes(),isToday=i===todayIdx();var curK=-1,nextK=-1,doneN=0;v.pts.forEach(function(p,k){if(done[k]){doneN++;return}var t=tmin(p.t);if(isToday&&t!==null){if(t<=curMin)curK=k;else if(nextK<0)nextK=k}else if(nextK<0)nextK=k});var focusK=curK>=0?curK:(nextK>=0?nextK:0),fp=v.pts[focusK];var ft=tmin(fp.t),diff=ft!=null?ft-curMin:null;
+ var h='<div class="live"><div class="live-head"><div><div class="m">J'+(i+1)+' / '+N+' · '+dl(i)+(isToday?' · <b class="g">AUJOURD’HUI</b>':'')+' · '+esc(ccOf(v))+'</div><h2>'+esc(v.t)+'</h2></div><div class="livedaynav"><button data-nav="-1" aria-label="Jour précédent">◀</button><button data-nav="1" aria-label="Jour suivant">▶</button></div></div>';
+ h+='<div class="prog"><div class="prog-b"><i style="width:'+livePercent(i,doneN)+'%"></i></div><div class="m">'+doneN+' / '+v.pts.length+' étapes faites · '+livePercent(i,doneN)+' %</div></div>';
+ h+='<div class="live-focus"><div class="lf-top"><span class="tag g">'+(curK>=0&&isToday?'EN CE MOMENT':'PROCHAINE ÉTAPE')+'</span>'+(diff!=null?'<span class="tag">'+esc(isToday?fmtCountdown(diff):'à '+esc(fp.t||''))+'</span>':'')+'</div><div class="lf-title"><span class="nb">'+(focusK+1)+'</span><h3>'+esc(fp.nm)+'</h3></div>'+(fp.t?'<div class="m">⏱ '+esc(fp.t)+'</div>':'')+(fp.d?'<div class="lf-desc">'+esc(fp.d)+'</div>':'')+'<div class="lf-actions"><button class="bt" data-wptoday="'+focusK+'">📖 Fiche</button><button class="bt s" data-fly="'+fp.ll[0]+','+fp.ll[1]+',16">🗺 Carte</button><a class="lk" href="'+geoLink(fp)+'">📱 Appli carte</a><button class="lk" data-done="'+focusK+'">'+(done[focusK]?'↺ Rouvrir':'✓ Marquer fait')+'</button></div></div>';
+ if(v.alerts&&v.alerts.length)h+='<div class="bn mod">⚠ '+esc(v.alerts[0])+'</div>';
+h+='<div class="live-stats"><div>🛏 <b>'+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+'</b></div><div>💸 ≈ '+fmtU(c.tot)+' pour 2</div><div>🎟 <span class="m">'+doneN+'/'+v.pts.length+'</span></div></div>';
+ h+='<h3 class="lt-title">Programme du jour</h3><div class="live-tl">';
+ v.pts.forEach(function(p,k){var st=done[k]?'done':(isToday&&k===curK?'now':(isToday&&k<curK?'late':'next'));var K=KIND[p.k]||KIND.v;
+  var legsHtml='';v.legs.forEach(function(l){if(l.a===k&&l.b===k+1)legsHtml='<div class="lgle">↳ '+(MODE[l.m]||MODE.bus)[0]+' '+esc(l.dur||'')+'</div>'});
+  h+='<div class="lst '+st+'"><div class="lst-t"><span class="lst-tm">'+esc(p.t||'')+'</span><span class="nb sm" style="background:'+K[1]+'">'+(k+1)+'</span><span class="lst-nm">'+K[0]+' '+esc(p.nm)+'</span>'+(st==='now'?'<span class="tag g">maintenant</span>':st==='done'?'<span class="tag">✓</span>':'')+'</div>'+legsHtml+'<details class="tdrow"><summary>Détails · '+esc(p.nm)+'</summary><div class="tdbody">'+(p.d?'<div>'+esc(p.d)+'</div>':'')+(p.hr?'<div class="m">🕘 '+esc(p.hr)+'</div>':'')+(p.c&&p.c[0]?'<div class="m">💰 '+mon(p.c)+' pour 2</div>':'')+(p.n?'<div class="m">ℹ️ '+esc(p.n)+'</div>':'')+'<div class="lf-actions"><button class="lk" data-wptoday="'+k+'">📖 Fiche complète</button><button class="lk" data-fly="'+p.ll[0]+','+p.ll[1]+',16">🗺 Carte</button>'+(fp.ll?'':'')+'</div></div></details><label class="tdchk"><input type="checkbox" data-doneck="'+k+'" '+(done[k]?'checked':'')+'> fait</label></div>';
+ });
+ h+='</div>';
+ if(v.sleep&&v.sleep.nm!=='—'){var sl=v.sleep;h+='<div class="evening"><div class="ev-h">🛏 Ce soir · '+esc(sl.nm)+'</div>'+(sl.addr?'<div class="m">'+esc(sl.addr)+'</div>':'')+(sl.ci?'<div class="m">Enregistrement : '+esc(sl.ci)+' · départ : '+esc(sl.co||'')+'</div>':'')+(sl.book?'<div class="m">🎫 Booking '+esc(sl.book)+(sl.pin?' · PIN '+esc(sl.pin):'')+copyBtn(sl.book+(sl.pin?' PIN '+sl.pin:''))+'</div>':'')+(sl.phone?'<div class="m">☎ <a href="tel:'+esc(sl.phone.replace(/\s/g,''))+'">'+esc(sl.phone)+'</a></div>':'')+'<div class="lf-actions"><button class="lk" data-fly="'+sl.ll[0]+','+sl.ll[1]+',16">🗺 Carte</button>'+(sl.addr?copyBtn(sl.addr):'')+'</div></div>'}
+ h+='<div class="live-foot"><button class="lk" data-detailed="1">🧾 Programme détaillé, suggestions & envies</button><button class="lk" data-tab="res">🎫 Réservations du jour</button></div></div>';
+ return h}
+function tabPlus(){var items=[['trip','🚆 Trajets'],['bud','💰 Budget'],['bor','🛂 Frontières'],['pra','🧰 Pratique'],['loc','🏥 Local'],['env','🎯 Envies'],['act','🎟 Activités GetYourGuide'],['res','🎫 Réservations']];var h='<h3>⋯ Plus</h3><div class="m">Outils et contenus de voyage. La vue <b>Aujourd’hui</b> reste l’écran de route.</div><div class="plusgrid">'+items.map(function(x){return '<button class="bt plusb" data-tab="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';return h}
+function tabDay(){return S.detail||S.day<0?tabDayFull():tabToday()}
+function tabDayFull(){var i=S.day;
  if(i<0){var tot=0,h='<h3>🌏 Tout le voyage · '+N+' jours</h3><div class="m">Touchez un jour pour l’ouvrir sur la carte.</div>';var t=todayIdx();if(t<0)h+='<div class="bn low">Départ dans <b>'+(-t)+' jour'+(-t>1?'s':'')+'</b> (3 janvier 2027).</div>';
   for(var d=0;d<N;d++){var v=V(d),c=dayCost(d);tot+=c.tot;h+='<div class="card" data-day="'+d+'" style="cursor:pointer"><b>J'+(d+1)+' · '+dl(d)+'</b> <span class="tag" style="color:'+(ccOf(v)==='MY'?'#2f9e6b':ccOf(v)==='TH'?'#e08a1e':'#6b5bd6')+'">'+ccOf(v)+'</span><br>'+esc(v.t)+(v.risk==='mod'?' <span class="tag o">frontière</span>':'')+'<div class="m">🛏️ '+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+' · ≈ '+fmtU(c.tot)+' pour 2</div></div>'}
   return h+'<div class="card"><b>Total estimé pour 2 : '+fmtU(tot)+'</b><div class="m">Hors vols Perth ↔ Asie. Détail : onglet Budget.</div></div>'}
@@ -387,7 +406,7 @@ function tabDay(){var i=S.day;
  var h='<div class="hd"><div><div class="m">J'+(i+1)+' / '+N+' · '+dl(i)+(td===i?' · <b class="g">AUJOURD’HUI</b>':'')+'</div><h2>'+esc(v.t)+'</h2></div><div class="nv"><button data-nav="-1" aria-label="Jour précédent">◀</button><button data-nav="1" aria-label="Jour suivant">▶</button></div></div>';
  var paidSleep=(v.sleep&&v.sleep.paid)?c.s:0,due=Math.max(0,c.tot-paidSleep);
  h+='<div class="sum"><div>🛏️ Nuit<b>'+(v.sleep&&v.sleep.nm!=='—'?esc(v.sleep.nm):'—')+'</b><span class="sub">'+(paidSleep?'payé':'à régler')+'</span></div><div>💰 À régler aujourd’hui<b>≈ '+fmtU(due)+'</b>'+(paidSleep?'<span class="sub">jour pour 2 : ≈ '+fmtU(c.tot)+' (hôtel déjà payé)</span>':'')+'</div><div>🚆 Transports<b>'+fmtU(c.t)+'</b></div><div>🌅 Soleil '+esc(v.sun||'')+'<b>🎟️ Activités</b><span class="sub">'+(c.a>0?'≈ '+fmtU(c.a)+' pour 2':'gratuites')+'</span></div></div>';
- h+='<div class="daytools"><button class="lk" data-share="'+i+'">📤 Partager</button><button class="lk" data-printday="1">🖨 Imprimer</button>'+(v.focus?'<button class="lk" data-routeview>🗺 '+(S.dayRoute?'Vue locale':'Vue trajet')+'</button>':'')+'</div>';
+ h+='<div class="daytools"><button class="lk" data-detailed="0">← Vue en direct</button><button class="lk" data-share="'+i+'">📤 Partager</button><button class="lk" data-printday="1">🖨 Imprimer</button>'+(v.focus?'<button class="lk" data-routeview>🗺 '+(S.dayRoute?'Vue locale':'Vue trajet')+'</button>':'')+'</div>';
  h+=sleepHtml(v);
  if(DAYS[i].alts){h+='<h4>Variante de la journée</h4>';vlist(i).forEach(function(o){var sel=(LS.get('var'+i,DAYS[i].var)===o.id);h+='<label class="card" style="display:block;border-color:'+(sel?'var(--ac)':'var(--bd)')+'"><input type="radio" name="var" value="'+o.id+'" '+(sel?'checked':'')+'> <b>'+esc(o.vlab)+'</b> '+(o.risk==='low'?'<span class="tag g">risque faible</span>':'<span class="tag o">risque modéré</span>')+(o.summary?'<div class="m">'+esc(o.summary)+'</div>':'')+'</label>'});}
  if(v.risk==='mod')h+='<div class="bn mod">⚠ <b>Passage de frontière — risque modéré.</b> Couloir Sadao–Hat Yai. <button class="lk" data-tab="bor">Voir l’analyse</button></div>';
@@ -468,8 +487,13 @@ function bindPanel(){
  $$('[data-guide]',pc).forEach(function(e){e.onclick=function(){var k=+e.dataset.guide;if(GD.on)guideStop();guideStart(k);renderPanel();var g=$('#gd');if(g)g.scrollIntoView({block:'center'})}});
  if($('#gdb'))$('#gdb').onclick=function(){if(GD.on){guideStop();renderPanel()}else{guideStart(+$('#gdt').value);renderPanel()}};
  if($('#gdt'))$('#gdt').onchange=function(){if(GD.on){GD.idx=+this.value;if(GD.ln&&GD.pos)GD.ln.setLatLngs([GD.pos,V(S.day).pts[GD.idx].ll]);updGuide()}};
+ $$('[data-mapview]').forEach(function(e){e.onclick=function(){if(innerWidth<900)setPanel('peek');else if(map)map.invalidateSize()}});
  $$('[data-day]',pc).forEach(function(e){e.onclick=function(ev){ev.preventDefault();var d=+e.dataset.day;S.tab='day';LS.set('tab','day');$$('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.t==='day')});selDay(d);pc.scrollTop=0}});
  $$('[data-nav]',pc).forEach(function(e){e.onclick=function(){var d=S.day+ +e.dataset.nav;if(d>=0&&d<N){selDay(d);pc.scrollTop=0}}});
+ $$('[data-detailed]',pc).forEach(function(e){e.onclick=function(ev){ev.preventDefault();S.detail=e.dataset.detailed==='1';renderPanel();pc.scrollTop=0}});
+ $$('[data-wptoday]',pc).forEach(function(e){e.onclick=function(ev){ev.preventDefault();var v=V(S.day),k=+e.dataset.wptoday;if(v.pts[k])openWaypoint(wpFromStep(v,v.pts[k],k,S.day))}});
+ $$('[data-doneck]',pc).forEach(function(e){e.onchange=function(){var v=V(S.day),d=LS.get('done'+S.day,[]);if(!Array.isArray(d))d=[];var k=+e.dataset.doneck;if(e.checked){if(d.indexOf(k)<0)d.push(k)}else d=d.filter(function(x){return x!==k});LS.set('done'+S.day,d);var row=e.closest('.lst');if(row)row.classList.toggle('done',e.checked)}});
+ $$('[data-done]',pc).forEach(function(e){e.onclick=function(){var v=V(S.day),d=LS.get('done'+S.day,[]);if(!Array.isArray(d))d=[];var k=+e.dataset.done;var on=d.indexOf(k)>=0;if(on)d=d.filter(function(x){return x!==k});else d.push(k);LS.set('done'+S.day,d);renderPanel()}});
  $$('[data-tab]',pc).forEach(function(e){e.onclick=function(){setTab(e.dataset.tab)}});
  $$('[data-copy]',pc).forEach(function(e){e.onclick=function(){doCopy(e.dataset.copy)}});
  var jb=$('[data-routeview]',pc);if(jb)jb.onclick=function(){S.dayRoute=!S.dayRoute;applyLayers();renderMap();renderPanel()};
