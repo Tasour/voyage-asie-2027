@@ -10,7 +10,7 @@ import { ROOT, startServer, loadPlaywright } from './lib/harness.mjs';
 
 const args = process.argv.slice(2);
 const online = args.includes('--online') || !!process.env.BASE_URL;
-let srv = null, url = process.env.BASE_URL || '';
+let srv = null, url = process.env.BASE_URL || 'https://tasour.github.io/voyage-asie-2027/';
 if (!online) { srv = await startServer(8791); url = srv.url; }
 
 const suites = ['01-data.mjs','02-navigation.mjs','03-agenda-forms.mjs','04-mobile-matrix.mjs','05-pwa-security.mjs','06-a11y-visual.mjs'];
