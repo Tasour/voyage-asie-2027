@@ -288,3 +288,14 @@ body.hc .lst.act, body.hc .lst.act.opt{background:var(--card)}
 .nb{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:50%;color:#fff;font-weight:800;line-height:1;text-align:center;vertical-align:middle}
 .lf-title .nb{width:28px;height:28px;flex:0 0 28px;font-size:.8rem;background:var(--ac)}
 .lst .nb.sm{display:inline-grid;place-items:center;border-radius:50%;color:#fff;line-height:1}
+/* ===== Navigation : retour, onglets mobiles, fiche ===== */
+.navback{display:inline-flex;align-items:center;gap:6px;margin:2px 0 8px;padding:7px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--ac);font-weight:800;font-size:.82rem;cursor:pointer}
+.wpsh-back{position:absolute;left:12px;top:12px;z-index:2;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:99px;padding:6px 12px;font-weight:800;font-size:.8rem;cursor:pointer;box-shadow:var(--sh)}
+@media (max-width:899px){
+ #tabs{position:fixed;left:0;right:0;bottom:0;z-index:650;background:var(--card);border-top:1px solid var(--bd);border-bottom:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom));gap:4px}
+ #tabs .tab{min-height:48px;padding:8px 5px;font-size:.72rem;border-radius:10px}
+ #panel{bottom:calc(56px + env(safe-area-inset-bottom));height:42vh}
+ #panel.peek{height:78px}
+ #panel.full{height:calc(100% - 96px - 56px - env(safe-area-inset-bottom))}
+ #pc{padding-bottom:22px}
+}
