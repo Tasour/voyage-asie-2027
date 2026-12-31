@@ -668,7 +668,7 @@ addEventListener('popstate',function(e){
  }finally{NAV.pop=false}
 });
 var TSX=null,TSY=null;
-pc.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;TSX=e.touches[0].clientX;TSY=e.touches[0].clientY},{passive:true});
+pc.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;var x=e.touches[0].clientX;if(x<26||x>innerWidth-26){TSX=null;TSY=null;return}TSX=x;TSY=e.touches[0].clientY},{passive:true});
 pc.addEventListener('touchend',function(e){if(TSX==null)return;var dx=e.changedTouches[0].clientX-TSX,dy=e.changedTouches[0].clientY-TSY;TSX=null;if(innerWidth<900&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2){if(dx<0&&S.day<N-1)gotoDay(S.day+1,'day');else if(dx>0&&S.day>0)gotoDay(S.day-1,'day')}},{passive:true});
 addEventListener('keydown',function(e){if(e.key==='Escape'){if(WPCUR)closeWaypoint();else{$('#sr').classList.remove('on');$('#lay').classList.remove('on')}}})
 setTimeout(function(){map.invalidateSize();renderMap()},250);
