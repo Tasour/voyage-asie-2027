@@ -284,3 +284,7 @@ details.actopt>summary{color:#1d4ed8}
  details.actopt>summary{color:#93c5fd}
 }
 body.hc .lst.act, body.hc .lst.act.opt{background:var(--card)}
+/* Numéros d'étape : centrage parfait */
+.nb{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:50%;color:#fff;font-weight:800;line-height:1;text-align:center;vertical-align:middle}
+.lf-title .nb{width:28px;height:28px;flex:0 0 28px;font-size:.8rem;background:var(--ac)}
+.lst .nb.sm{display:inline-grid;place-items:center;border-radius:50%;color:#fff;line-height:1}
