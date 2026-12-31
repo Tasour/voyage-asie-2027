@@ -1,30 +1,30 @@
 {
  "summary": {
-  "total": 80,
+  "total": 123,
   "tiers": {
    "S": 7,
-   "A": 33,
-   "B": 30,
-   "C": 3,
+   "A": 47,
+   "B": 54,
+   "C": 8,
    "D": 7
   },
   "statuts": {
-   "option": 52,
-   "à réserver": 21,
+   "option": 93,
+   "à réserver": 23,
    "D": 2,
    "doublon": 5
   },
   "villes": {
    "Cameron Highlands": 5,
    "Penang": 6,
-   "Kuala Lumpur": 8,
-   "Krabi": 21,
-   "Phuket": 8,
+   "Kuala Lumpur": 12,
+   "Krabi": 37,
+   "Phuket": 23,
    "Khao Sok": 6,
-   "Bangkok": 6,
-   "Siem Reap": 10,
+   "Bangkok": 7,
+   "Siem Reap": 16,
    "Phnom Penh": 3,
-   "Kampot": 7
+   "Kampot": 8
   }
  },
  "par_tier": {
@@ -310,6 +310,104 @@
     "score": 86,
     "prix_pour_2_aud": 77,
     "statut": "option"
+   },
+   {
+    "titre": "Krabi : sortie en bateau à longue queue à Hong Island avec point de vue sur le lagon",
+    "ville": "Krabi",
+    "score": 84,
+    "prix_pour_2_aud": 116,
+    "statut": "option"
+   },
+   {
+    "titre": "Depuis Krabi : îles Hong et Paradise en hors-bord avec repas",
+    "ville": "Krabi",
+    "score": 84,
+    "prix_pour_2_aud": 126,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : excursion en bateau rapide dans les îles Phi Phi avec déjeuner buffet",
+    "ville": "Krabi",
+    "score": 84,
+    "prix_pour_2_aud": 144,
+    "statut": "option"
+   },
+   {
+    "titre": "Ao Nang : îles Phi Phi, Maya Bay et Bamboo Island en hors-bord",
+    "ville": "Krabi",
+    "score": 84,
+    "prix_pour_2_aud": 142,
+    "statut": "option"
+   },
+   {
+    "titre": "Ao Nang : lagon des îles Hong et vue à 360° avec repas",
+    "ville": "Krabi",
+    "score": 84,
+    "prix_pour_2_aud": 106,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : L’aventure en VTT et l’extrême",
+    "ville": "Krabi",
+    "score": 84,
+    "prix_pour_2_aud": 100,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : Paradise Trip ATV Jungle Adventure",
+    "ville": "Phuket",
+    "score": 89,
+    "prix_pour_2_aud": 68,
+    "statut": "option"
+   },
+   {
+    "titre": "Billet pour le musée d’Erawan et la ville antique de Bangkok (non-Thaïlandais)",
+    "ville": "Bangkok",
+    "score": 85,
+    "prix_pour_2_aud": 36,
+    "statut": "option"
+   },
+   {
+    "titre": "Siem Reap : visite d’Angkor Wat avec un guide francophone",
+    "ville": "Siem Reap",
+    "score": 86,
+    "prix_pour_2_aud": 138,
+    "statut": "option"
+   },
+   {
+    "titre": "Siem Reap : Visite privée en tuk-tuk d’Angkor Wat",
+    "ville": "Siem Reap",
+    "score": 91,
+    "prix_pour_2_aud": 32,
+    "statut": "option"
+   },
+   {
+    "titre": "Siem Reap : Visite de 2 jours à Angkor Wat avec lever et coucher de soleil",
+    "ville": "Siem Reap",
+    "score": 85,
+    "prix_pour_2_aud": 106,
+    "statut": "option"
+   },
+   {
+    "titre": "Siem Reap : visite d’Angkor Vat journée avec coucher de soleil",
+    "ville": "Siem Reap",
+    "score": 91,
+    "prix_pour_2_aud": 50,
+    "statut": "option"
+   },
+   {
+    "titre": "Siem Reap : visite d’un village khmer de campagne en quad",
+    "ville": "Siem Reap",
+    "score": 85,
+    "prix_pour_2_aud": 100,
+    "statut": "option"
+   },
+   {
+    "titre": "Kampot : La Plantation, ferme de poivre, marais salant, lac et grotte",
+    "ville": "Kampot",
+    "score": 90,
+    "prix_pour_2_aud": 52,
+    "statut": "option"
    }
   ],
   "B": [
@@ -522,6 +620,174 @@
     "score": 83,
     "prix_pour_2_aud": 148,
     "statut": "option"
+   },
+   {
+    "titre": "Kuala Lumpur : Kuala Gandah et Batu Caves (excursion privée)",
+    "ville": "Kuala Lumpur",
+    "score": 77,
+    "prix_pour_2_aud": 188,
+    "statut": "option"
+   },
+   {
+    "titre": "Kuala Selangor : lucioles et larmes bleues",
+    "ville": "Kuala Lumpur",
+    "score": 74,
+    "prix_pour_2_aud": 174,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : visite d’une journée aux îles Hong en bateau à longue queue Premium",
+    "ville": "Krabi",
+    "score": 83,
+    "prix_pour_2_aud": 100,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : sortie matinale à l’île Hong en bateau à longue queue",
+    "ville": "Krabi",
+    "score": 77,
+    "prix_pour_2_aud": 164,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : excursion matinale aux îles Hong",
+    "ville": "Krabi",
+    "score": 76,
+    "prix_pour_2_aud": 226,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : visite de l’île de Hong et de Ko Pak Bia avec dîner au coucher du soleil",
+    "ville": "Krabi",
+    "score": 78,
+    "prix_pour_2_aud": 172,
+    "statut": "option"
+   },
+   {
+    "titre": "Depuis Krabi : visite matinale de la baie de Maya, de Phi Phi et des 4 îles en hors-bord",
+    "ville": "Krabi",
+    "score": 76,
+    "prix_pour_2_aud": 228,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : visite en hors-bord des îles Phi Phi, Maya et Bamboo",
+    "ville": "Krabi",
+    "score": 83,
+    "prix_pour_2_aud": 144,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : excursion privée de luxe sur l’île de Hong",
+    "ville": "Krabi",
+    "score": 74,
+    "prix_pour_2_aud": 291,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : aventure en tyrolienne et expérience de descente en rappel",
+    "ville": "Krabi",
+    "score": 82,
+    "prix_pour_2_aud": 158,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : excursion aux îles Phi Phi en catamaran rapide",
+    "ville": "Phuket",
+    "score": 76,
+    "prix_pour_2_aud": 382,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : Phi Phi Sunrise Boat Tour à Bamboo et Khai Island",
+    "ville": "Phuket",
+    "score": 78,
+    "prix_pour_2_aud": 354,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Phuket : île de James Bond, pirogue et plancton phosphorescent",
+    "ville": "Phuket",
+    "score": 80,
+    "prix_pour_2_aud": 344,
+    "statut": "à réserver"
+   },
+   {
+    "titre": "Phuket : les 7 merveilles de la baie de Phang Nga, excursion à 6 îles",
+    "ville": "Phuket",
+    "score": 78,
+    "prix_pour_2_aud": 224,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : excursion en yacht premium sur l’île de James Bond et dans la baie de Phang Nga",
+    "ville": "Phuket",
+    "score": 76,
+    "prix_pour_2_aud": 304,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : excursion en hors-bord à Coral Island (matinée ou journée de détente)",
+    "ville": "Phuket",
+    "score": 81,
+    "prix_pour_2_aud": 116,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : tyrolienne Erawan Patong avec vue sur la mer, jusqu’à 700 m",
+    "ville": "Phuket",
+    "score": 82,
+    "prix_pour_2_aud": 142,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : Aventure en tyrolienne dans le monde de Hanuman",
+    "ville": "Phuket",
+    "score": 80,
+    "prix_pour_2_aud": 136,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : billet d’entrée pour le spectacle Siam Niramit",
+    "ville": "Phuket",
+    "score": 78,
+    "prix_pour_2_aud": 138,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : cours de cuisine thaï authentique et visite d’un marché (demi-journée)",
+    "ville": "Phuket",
+    "score": 80,
+    "prix_pour_2_aud": 208,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : Découvrez la plongée sous-marine sur l’île de Racha Yai",
+    "ville": "Phuket",
+    "score": 76,
+    "prix_pour_2_aud": 426,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : Phi Phi en bateau à longue queue privé avec transfert à l’hôtel",
+    "ville": "Phuket",
+    "score": 78,
+    "prix_pour_2_aud": 218,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket Elephant Nature Reserve : aventure de 90 minutes avec les éléphants",
+    "ville": "Phuket",
+    "score": 81,
+    "prix_pour_2_aud": 108,
+    "statut": "option"
+   },
+   {
+    "titre": "Depuis Siem Reap : cascade de Kulen avec guide, frais d’entrée et déjeuner",
+    "ville": "Siem Reap",
+    "score": 82,
+    "prix_pour_2_aud": 150,
+    "statut": "option"
    }
   ],
   "C": [
@@ -544,6 +810,41 @@
     "ville": "Phuket",
     "score": 70,
     "prix_pour_2_aud": 472,
+    "statut": "option"
+   },
+   {
+    "titre": "Kuala Lumpur : spectacle gastronomique culturel immersif Xuyan",
+    "ville": "Kuala Lumpur",
+    "score": 68,
+    "prix_pour_2_aud": 260,
+    "statut": "option"
+   },
+   {
+    "titre": "Excursions de croisière : visite citadine de Kuala Lumpur lors d’une escale",
+    "ville": "Kuala Lumpur",
+    "score": 73,
+    "prix_pour_2_aud": 204,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : aventure en enduro tout-terrain pour tous les niveaux",
+    "ville": "Krabi",
+    "score": 73,
+    "prix_pour_2_aud": 346,
+    "statut": "option"
+   },
+   {
+    "titre": "Krabi : expérience d’équitation relaxante au bord de la mer",
+    "ville": "Krabi",
+    "score": 73,
+    "prix_pour_2_aud": 244,
+    "statut": "option"
+   },
+   {
+    "titre": "Phuket : plongée sous-marine pour débutants (plongée depuis le rivage à Kata Beach)",
+    "ville": "Phuket",
+    "score": 72,
+    "prix_pour_2_aud": 228,
     "statut": "option"
    }
   ],
