@@ -1,0 +1,466 @@
+{
+ "id": "phnompenh-2",
+ "label": "Phnom Penh · lot 2/3",
+ "items": [
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prohm Bayon Statue",
+   "lat": 11.5894,
+   "lon": 104.9271,
+   "id": "phnompenh-lib-Prohm Bayon Statue-11.589"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Ganesha Statue",
+   "lat": 11.5713,
+   "lon": 104.918,
+   "id": "phnompenh-lib-Ganesha Statue-11.571"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "រង្វង់មូលផ្សារដើមថ្កូវ",
+   "lat": 11.5324,
+   "lon": 104.9143,
+   "id": "phnompenh-lib-រង្វង់មូលផ្សារដើមថ្កូវ-11.532"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Wat Indochina",
+   "lat": 11.4766,
+   "lon": 104.8434,
+   "id": "phnompenh-lib-Wat Indochina-11.477"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "រង្វង់មូលគោព្រៃ",
+   "lat": 12.4602,
+   "lon": 107.1858,
+   "id": "phnompenh-lib-រង្វង់មូលគោព្រៃ-12.460"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "អតីតរោងភាពយន្តលុច្ស",
+   "lat": 11.5679,
+   "lon": 104.9251,
+   "id": "phnompenh-lib-អតីតរោងភាពយន្តលុច្ស-11.568"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "អតីតរោងភាពយន្តសូរីយា",
+   "lat": 11.5679,
+   "lon": 104.9201,
+   "id": "phnompenh-lib-អតីតរោងភាពយន្តសូរីយា-11.568"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "អតីតរោងភាពយន្តវិមានទិព្",
+   "lat": 11.5589,
+   "lon": 104.9203,
+   "id": "phnompenh-lib-អតីតរោងភាពយន្តវិមានទិព្-11.559"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "អតីតរោងភាពយន្ត បូក គោ",
+   "lat": 11.5444,
+   "lon": 104.9214,
+   "id": "phnompenh-lib-អតីតរោងភាពយន្ត បូក គោ-11.544"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "អតីតរោងភាពយន្តគិរីរម្យ",
+   "lat": 11.5554,
+   "lon": 104.9163,
+   "id": "phnompenh-lib-អតីតរោងភាពយន្តគិរីរម្យ-11.555"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "លែងអោង",
+   "lat": 12.3782,
+   "lon": 107.1276,
+   "id": "phnompenh-lib-លែងអោង-12.378"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "លែងរានាក់",
+   "lat": 12.3851,
+   "lon": 107.1639,
+   "id": "phnompenh-lib-លែងរានាក់-12.385"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "លែងរីត",
+   "lat": 12.3872,
+   "lon": 107.1346,
+   "id": "phnompenh-lib-លែងរីត-12.387"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "រមណីយដ្ឋានស្ទឹងធម្មជាតិដូនកុក",
+   "lat": 11.4639,
+   "lon": 104.7653,
+   "id": "phnompenh-lib-រមណីយដ្ឋានស្ទឹងធម្មជាតិដូនកុក-11.464"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "ប្រាសាទ​ភ្នំថ្មដុះ",
+   "lat": 11.3039,
+   "lon": 104.7988,
+   "id": "phnompenh-lib-ប្រាសាទ​ភ្នំថ្មដុះ-11.304"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "សួន​ចំការ​ព្រីង",
+   "lat": 11.5844,
+   "lon": 104.856,
+   "id": "phnompenh-lib-សួន​ចំការ​ព្រីង-11.584"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Coloso KTV",
+   "lat": 11.5491,
+   "lon": 104.9197,
+   "id": "phnompenh-lib-Coloso KTV-11.549"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "ផ្ទះទេព រមា",
+   "lat": 11.5795,
+   "lon": 104.8599,
+   "id": "phnompenh-lib-ផ្ទះទេព រមា-11.579"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "ផ្ទះតាហួត",
+   "lat": 11.2399,
+   "lon": 104.905,
+   "id": "phnompenh-lib-ផ្ទះតាហួត-11.240"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Romanea Waterfall",
+   "lat": 12.3847,
+   "lon": 107.1803,
+   "id": "phnompenh-lib-Romanea Waterfall-12.385"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "The Giant Clock of Phnom Penh",
+   "lat": 11.5756,
+   "lon": 104.9231,
+   "id": "phnompenh-lib-The Giant Clock of Phnom Penh-11.576"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "លែងត្រោក",
+   "lat": 12.3967,
+   "lon": 107.1483,
+   "id": "phnompenh-lib-លែងត្រោក-12.397"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Memorial Stupa of Diamond Bridge stampede",
+   "lat": 11.5562,
+   "lon": 104.9389,
+   "id": "phnompenh-lib-Memorial Stupa of Diamond Bridge stampede-11.556"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Military Museum",
+   "lat": 11.6777,
+   "lon": 104.8853,
+   "id": "phnompenh-lib-Military Museum-11.678"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Sosoro",
+   "lat": 11.5744,
+   "lon": 104.9254,
+   "id": "phnompenh-lib-Sosoro-11.574"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Two Deers",
+   "lat": 11.5706,
+   "lon": 104.9109,
+   "id": "phnompenh-lib-Two Deers-11.571"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Van Molyvann house",
+   "lat": 11.5442,
+   "lon": 104.9135,
+   "id": "phnompenh-lib-Van Molyvann house-11.544"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Louis Pasteur",
+   "lat": 11.5804,
+   "lon": 104.9165,
+   "id": "phnompenh-lib-Louis Pasteur-11.580"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Khmer Kite Museum",
+   "lat": 11.5532,
+   "lon": 104.9348,
+   "id": "phnompenh-lib-Khmer Kite Museum-11.553"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Touleap Scenic Train",
+   "lat": 11.5724,
+   "lon": 104.9163,
+   "id": "phnompenh-lib-Touleap Scenic Train-11.572"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Touleap Train Return Point",
+   "lat": 11.5634,
+   "lon": 104.7908,
+   "id": "phnompenh-lib-Touleap Train Return Point-11.563"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Railway Street",
+   "lat": 11.5721,
+   "lon": 104.9037,
+   "id": "phnompenh-lib-Railway Street-11.572"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Flying dogs tree",
+   "lat": 11.5766,
+   "lon": 104.9244,
+   "id": "phnompenh-lib-Flying dogs tree-11.577"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Langka Lane",
+   "lat": 11.5543,
+   "lon": 104.9265,
+   "id": "phnompenh-lib-Langka Lane-11.554"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Stèlee commémorative des soldats cambodgiens",
+   "lat": 11.5834,
+   "lon": 104.9153,
+   "id": "phnompenh-lib-Stèlee commémorative des soldats cambodgiens-11.583"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "PPC 60M",
+   "lat": 11.4737,
+   "lon": 104.893,
+   "id": "phnompenh-lib-PPC 60M-11.474"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "យានដ្ឋាន សេង វិសិត",
+   "lat": 11.4739,
+   "lon": 104.8917,
+   "id": "phnompenh-lib-យានដ្ឋាន សេង វិសិត-11.474"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "លាភ ហេង លក់គ្រឿងសំណង់",
+   "lat": 11.4655,
+   "lon": 104.89,
+   "id": "phnompenh-lib-លាភ ហេង លក់គ្រឿងសំណង់-11.466"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Bodia Cambodian Apothecary",
+   "lat": 11.4591,
+   "lon": 104.8921,
+   "id": "phnompenh-lib-Bodia Cambodian Apothecary-11.459"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "ផ្ទះ​បុរាណ",
+   "lat": 11.3625,
+   "lon": 104.9387,
+   "id": "phnompenh-lib-ផ្ទះ​បុរាណ-11.363"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Bird from weapons",
+   "lat": 11.577,
+   "lon": 104.9221,
+   "id": "phnompenh-lib-Bird from weapons-11.577"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "កន្លែង​ទស្សនា​ទេសភាព​ស្ពាន​កោះ​នរា",
+   "lat": 11.5507,
+   "lon": 104.95,
+   "id": "phnompenh-lib-កន្លែង​ទស្សនា​ទេសភាព​ស្ពាន​កោះ​នរា-11.551"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Dina Art Gallery - Paintings & Sculptures - Phnom Penh",
+   "lat": 11.5368,
+   "lon": 104.9161,
+   "id": "phnompenh-lib-Dina Art Gallery - Paintings & Sculptures - Phnom Penh-11.537"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "ផ្សារ​រាត្រី",
+   "lat": 11.5741,
+   "lon": 104.9272,
+   "id": "phnompenh-lib-ផ្សារ​រាត្រី-11.574"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Choeung Ek Skull Stupa",
+   "lat": 11.4844,
+   "lon": 104.902,
+   "id": "phnompenh-lib-Choeung Ek Skull Stupa-11.484"
+  },
+  {
+   "city": "phnompenh",
+   "cityName": "Phnom Penh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Belfry",
+   "lat": 11.5625,
+   "lon": 104.9312,
+   "id": "phnompenh-lib-Belfry-11.563"
+  }
+ ]
+}

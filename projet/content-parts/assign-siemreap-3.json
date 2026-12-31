@@ -1,0 +1,476 @@
+{
+ "id": "siemreap-3",
+ "label": "Siem Reap · lot 3/6",
+ "items": [
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "ប្រាសាទ​ព្រៃមន្ទីរ",
+   "lat": 13.3278,
+   "lon": 103.9696,
+   "id": "siemreap-lib-ប្រាសាទ​ព្រៃមន្ទីរ-13.328"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Garuda",
+   "lat": 13.3612,
+   "lon": 103.8573,
+   "id": "siemreap-lib-Garuda-13.361"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "បារាយណ៍ទឹកថ្លា",
+   "lat": 13.4343,
+   "lon": 103.7969,
+   "id": "siemreap-lib-បារាយណ៍ទឹកថ្លា-13.434"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Les vieilles maisons coloniales",
+   "lat": 13.105,
+   "lon": 103.2002,
+   "id": "siemreap-lib-Les vieilles maisons coloniales-13.105"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Angkor Ceramic Museum at Tani",
+   "lat": 13.4788,
+   "lon": 104.0084,
+   "id": "siemreap-lib-Angkor Ceramic Museum at Tani-13.479"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Trapeang Phong Temple",
+   "lat": 13.3093,
+   "lon": 103.9679,
+   "id": "siemreap-lib-Trapeang Phong Temple-13.309"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Lovea",
+   "lat": 13.484,
+   "lon": 103.713,
+   "id": "siemreap-lib-Lovea-13.484"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Angkor Ballon",
+   "lat": 13.4136,
+   "lon": 103.8501,
+   "id": "siemreap-lib-Angkor Ballon-13.414"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "នាងនាគ",
+   "lat": 13.3617,
+   "lon": 103.8599,
+   "id": "siemreap-lib-នាងនាគ-13.362"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Apsara National Authority",
+   "lat": 13.435,
+   "lon": 103.894,
+   "id": "siemreap-lib-Apsara National Authority-13.435"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Turtles",
+   "lat": 13.3844,
+   "lon": 103.8629,
+   "id": "siemreap-lib-Turtles-13.384"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "ប្រាសាទ​លលៃ",
+   "lat": 13.3526,
+   "lon": 103.9739,
+   "id": "siemreap-lib-ប្រាសាទ​លលៃ-13.353"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Royal Gardens",
+   "lat": 13.3629,
+   "lon": 103.859,
+   "id": "siemreap-lib-Royal Gardens-13.363"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Chong Kneas floating village",
+   "lat": 13.2251,
+   "lon": 103.8254,
+   "id": "siemreap-lib-Chong Kneas floating village-13.225"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Lingam",
+   "lat": 13.4667,
+   "lon": 103.982,
+   "id": "siemreap-lib-Lingam-13.467"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Battambang Museum",
+   "lat": 13.0949,
+   "lon": 103.1981,
+   "id": "siemreap-lib-Battambang Museum-13.095"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Le Psar Nat",
+   "lat": 13.102,
+   "lon": 103.199,
+   "id": "siemreap-lib-Le Psar Nat-13.102"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Le musée de Battambang",
+   "lat": 13.095,
+   "lon": 103.198,
+   "id": "siemreap-lib-Le musée de Battambang-13.095"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Kamping Puoy",
+   "lat": 13.045,
+   "lon": 102.9514,
+   "id": "siemreap-lib-Kamping Puoy-13.045"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Wat Aek Phnom",
+   "lat": 13.1422,
+   "lon": 103.2169,
+   "id": "siemreap-lib-Wat Aek Phnom-13.142"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Le Wat Banon",
+   "lat": 12.9511,
+   "lon": 103.1397,
+   "id": "siemreap-lib-Le Wat Banon-12.951"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Watkor",
+   "lat": 13.072,
+   "lon": 103.2015,
+   "id": "siemreap-lib-Watkor-13.072"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Angkor Eye",
+   "lat": 13.3766,
+   "lon": 103.833,
+   "id": "siemreap-lib-Angkor Eye-13.377"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Wat Damnak",
+   "lat": 13.3513,
+   "lon": 103.8584,
+   "id": "siemreap-lib-Wat Damnak-13.351"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Angkor Pottery Center",
+   "lat": 13.3253,
+   "lon": 103.8454,
+   "id": "siemreap-lib-Angkor Pottery Center-13.325"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Phnom Kulen Waterfall",
+   "lat": 13.5691,
+   "lon": 104.1083,
+   "id": "siemreap-lib-Phnom Kulen Waterfall-13.569"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "ហ្វារពន្លឺសិល្ប",
+   "lat": 13.1119,
+   "lon": 103.1856,
+   "id": "siemreap-lib-ហ្វារពន្លឺសិល្ប-13.112"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prasat Leak Neang",
+   "lat": 13.4362,
+   "lon": 103.9221,
+   "id": "siemreap-lib-Prasat Leak Neang-13.436"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Maison d'adoration bahá'íe pour Battambang, Cambodge",
+   "lat": 13.051,
+   "lon": 103.2149,
+   "id": "siemreap-lib-Maison d'adoration bahá'íe pour Battambang, Cambodge-13.051"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Q1805560",
+   "lat": 13.4632,
+   "lon": 103.8946,
+   "id": "siemreap-lib-Q1805560-13.463"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Banteay Prei Temple",
+   "lat": 13.4693,
+   "lon": 103.8767,
+   "id": "siemreap-lib-Banteay Prei Temple-13.469"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Sam Yot Temple",
+   "lat": 13.4538,
+   "lon": 104.1889,
+   "id": "siemreap-lib-Sam Yot Temple-13.454"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prasat Prom Teous",
+   "lat": 13.5598,
+   "lon": 104.0701,
+   "id": "siemreap-lib-Prasat Prom Teous-13.560"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prasat Tor",
+   "lat": 13.4562,
+   "lon": 103.9554,
+   "id": "siemreap-lib-Prasat Tor-13.456"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Phnom Kulen Waterfall (2nd stage, big)",
+   "lat": 13.5691,
+   "lon": 104.1083,
+   "id": "siemreap-lib-Phnom Kulen Waterfall (2nd stage, big)-13.569"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "រង្វង់មូលវិស្ណុ",
+   "lat": 13.1076,
+   "lon": 103.1934,
+   "id": "siemreap-lib-រង្វង់មូលវិស្ណុ-13.108"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Sras Dam Rey (Elephant Statue)",
+   "lat": 13.5054,
+   "lon": 104.128,
+   "id": "siemreap-lib-Sras Dam Rey (Elephant Statue)-13.505"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prasat Trapeang Phong",
+   "lat": 13.3092,
+   "lon": 103.968,
+   "id": "siemreap-lib-Prasat Trapeang Phong-13.309"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prasat Totoeng Thngai",
+   "lat": 13.3112,
+   "lon": 103.9563,
+   "id": "siemreap-lib-Prasat Totoeng Thngai-13.311"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "The well of shadows",
+   "lat": 13.1287,
+   "lon": 103.2187,
+   "id": "siemreap-lib-The well of shadows-13.129"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Angkor Conservancy",
+   "lat": 13.3734,
+   "lon": 103.8646,
+   "id": "siemreap-lib-Angkor Conservancy-13.373"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prasat Rorng Ramong",
+   "lat": 13.4221,
+   "lon": 103.8599,
+   "id": "siemreap-lib-Prasat Rorng Ramong-13.422"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "ទឹកធ្លាក់ ក្បាលស្ពាន",
+   "lat": 13.6854,
+   "lon": 104.0163,
+   "id": "siemreap-lib-ទឹកធ្លាក់ ក្បាលស្ពាន-13.685"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prasat O Keak",
+   "lat": 13.3394,
+   "lon": 103.9578,
+   "id": "siemreap-lib-Prasat O Keak-13.339"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prasat Olok",
+   "lat": 13.3381,
+   "lon": 103.963,
+   "id": "siemreap-lib-Prasat Olok-13.338"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Angkor Wat Putt Miniature Golf",
+   "lat": 13.3239,
+   "lon": 103.8707,
+   "id": "siemreap-lib-Angkor Wat Putt Miniature Golf-13.324"
+  },
+  {
+   "city": "siemreap",
+   "cityName": "Siem Reap",
+   "tier": "C",
+   "kind": "lib",
+   "n": "House Ta Som Ceremory Prayer",
+   "lat": 13.332,
+   "lon": 103.875,
+   "id": "siemreap-lib-House Ta Som Ceremory Prayer-13.332"
+  }
+ ]
+}

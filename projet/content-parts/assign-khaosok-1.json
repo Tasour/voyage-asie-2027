@@ -1,0 +1,216 @@
+{
+ "id": "khaosok-1",
+ "label": "Khao Sok · lot 1/1",
+ "items": [
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "A",
+   "kind": "lib",
+   "n": "parc national de Khao Sok",
+   "lat": 8.9367,
+   "lon": 98.5303,
+   "id": "khaosok-lib-parc national de Khao Sok-8.937"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "parc national de Khlong Phanom",
+   "lat": 8.8667,
+   "lon": 98.7,
+   "id": "khaosok-lib-parc national de Khlong Phanom-8.867"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "parc national de Kaeng Krung",
+   "lat": 9.3,
+   "lon": 98.8667,
+   "id": "khaosok-lib-parc national de Kaeng Krung-9.300"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "parc national de Si Phang-nga",
+   "lat": 9.148,
+   "lon": 98.472,
+   "id": "khaosok-lib-parc national de Si Phang-nga-9.148"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "St. Raphael Cathedral",
+   "lat": 9.1495,
+   "lon": 99.3343,
+   "id": "khaosok-lib-St. Raphael Cathedral-9.149"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Nam Tok Song Phraek",
+   "lat": 8.8181,
+   "lon": 98.5264,
+   "id": "khaosok-lib-Nam Tok Song Phraek-8.818"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Nam Tok Tam Nak",
+   "lat": 8.9964,
+   "lon": 98.4722,
+   "id": "khaosok-lib-Nam Tok Tam Nak-8.996"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Mae Yai waterfall",
+   "lat": 8.8834,
+   "lon": 98.4992,
+   "id": "khaosok-lib-Mae Yai waterfall-8.883"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Nam Tok Ton Dong",
+   "lat": 8.9928,
+   "lon": 98.4658,
+   "id": "khaosok-lib-Nam Tok Ton Dong-8.993"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Nam Tok Ton-u",
+   "lat": 8.9883,
+   "lon": 98.4697,
+   "id": "khaosok-lib-Nam Tok Ton-u-8.988"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Nam Tok Chong Yung",
+   "lat": 8.8744,
+   "lon": 98.6944,
+   "id": "khaosok-lib-Nam Tok Chong Yung-8.874"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Klong Phanom Park Viewpoint with Coffe House",
+   "lat": 8.8789,
+   "lon": 98.6754,
+   "id": "khaosok-lib-Klong Phanom Park Viewpoint with Coffe House-8.879"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Klong Phanom Park Viewpoint",
+   "lat": 8.8785,
+   "lon": 98.6751,
+   "id": "khaosok-lib-Klong Phanom Park Viewpoint-8.879"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "C",
+   "kind": "lib",
+   "n": "น้ำตกตำหนัง",
+   "lat": 8.997,
+   "lon": 98.472,
+   "id": "khaosok-lib-น้ำตกตำหนัง-8.997"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "step",
+   "kind": "step",
+   "n": "Hôtel · Khao Sok Eco House",
+   "lat": 8.89036633399598,
+   "lon": 98.5230519888414,
+   "id": "khaosok-step-Hôtel · Khao Sok Eco House-8.890"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "step",
+   "kind": "step",
+   "n": "Parc national de Khao Sok · sentier court",
+   "lat": 8.9367,
+   "lon": 98.5303,
+   "id": "khaosok-step-Parc national de Khao Sok · sentier court-8.937"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "step",
+   "kind": "step",
+   "n": "Dîner au village",
+   "lat": 8.89036633399598,
+   "lon": 98.5230519888414,
+   "id": "khaosok-step-Dîner au village-8.890"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "step",
+   "kind": "step",
+   "n": "Safari de nuit en groupe (départ hôtel)",
+   "lat": 8.89036633399598,
+   "lon": 98.5230519888414,
+   "id": "khaosok-step-Safari de nuit en groupe (départ hôtel)-8.890"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "step",
+   "kind": "step",
+   "n": "Quai du barrage (Ratchaprapha)",
+   "lat": 8.9721349,
+   "lon": 98.8057812,
+   "id": "khaosok-step-Quai du barrage (Ratchaprapha)-8.972"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "step",
+   "kind": "step",
+   "n": "Lac Cheow Lan (longtail, kayak, grotte)",
+   "lat": 8.95,
+   "lon": 98.75,
+   "id": "khaosok-step-Lac Cheow Lan (longtail, kayak, grotte)-8.950"
+  },
+  {
+   "city": "khaosok",
+   "cityName": "Khao Sok",
+   "tier": "step",
+   "kind": "step",
+   "n": "Aéroport de Surat Thani (URT)",
+   "lat": 9.1326,
+   "lon": 99.1355,
+   "id": "khaosok-step-Aéroport de Surat Thani (URT)-9.133"
+  }
+ ]
+}

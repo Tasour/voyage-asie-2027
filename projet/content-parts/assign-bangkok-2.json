@@ -1,0 +1,556 @@
+{
+ "id": "bangkok-2",
+ "label": "Bangkok · lot 2/6",
+ "items": [
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Wat Bowon Sathan Suthawat",
+   "lat": 13.7597,
+   "lon": 100.4917,
+   "id": "bangkok-lib-Wat Bowon Sathan Suthawat-13.760"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Chao Phraya Sky Park",
+   "lat": 13.7388,
+   "lon": 100.4984,
+   "id": "bangkok-lib-Chao Phraya Sky Park-13.739"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Leng Buai Ia Shrine",
+   "lat": 13.7419,
+   "lon": 100.5092,
+   "id": "bangkok-lib-Leng Buai Ia Shrine-13.742"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Queen Sirikit Museum of Textiles",
+   "lat": 13.752,
+   "lon": 100.4907,
+   "id": "bangkok-lib-Queen Sirikit Museum of Textiles-13.752"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "วัดบางกุ้ง",
+   "lat": 13.4461,
+   "lon": 99.9411,
+   "id": "bangkok-lib-วัดบางกุ้ง-13.446"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Nativity of Our Lady Cathedral",
+   "lat": 13.4953,
+   "lon": 99.9236,
+   "id": "bangkok-lib-Nativity of Our Lady Cathedral-13.495"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Christ Church Bangkok",
+   "lat": 13.7239,
+   "lon": 100.5356,
+   "id": "bangkok-lib-Christ Church Bangkok-13.724"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Bangkok Thailand Temple",
+   "lat": 13.7502,
+   "lon": 100.5607,
+   "id": "bangkok-lib-Bangkok Thailand Temple-13.750"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Bangkok Kunsthalle",
+   "lat": 13.7403,
+   "lon": 100.5149,
+   "id": "bangkok-lib-Bangkok Kunsthalle-13.740"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Kuan An Keng Shrine",
+   "lat": 13.74,
+   "lon": 100.4925,
+   "id": "bangkok-lib-Kuan An Keng Shrine-13.740"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Nai Lert Park Heritage Home",
+   "lat": 13.7462,
+   "lon": 100.5471,
+   "id": "bangkok-lib-Nai Lert Park Heritage Home-13.746"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Children's Discovery Museum",
+   "lat": 13.8032,
+   "lon": 100.5514,
+   "id": "bangkok-lib-Children's Discovery Museum-13.803"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "King Rama IX Memorial Park",
+   "lat": 13.7629,
+   "lon": 100.5175,
+   "id": "bangkok-lib-King Rama IX Memorial Park-13.763"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Bangkok Corrections Museum",
+   "lat": 13.7487,
+   "lon": 100.5036,
+   "id": "bangkok-lib-Bangkok Corrections Museum-13.749"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Wachirabenchathat Park",
+   "lat": 13.812,
+   "lon": 100.554,
+   "id": "bangkok-lib-Wachirabenchathat Park-13.812"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Princess Mother Memorial Park",
+   "lat": 13.7366,
+   "lon": 100.4996,
+   "id": "bangkok-lib-Princess Mother Memorial Park-13.737"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Varadis Palace",
+   "lat": 13.7556,
+   "lon": 100.5133,
+   "id": "bangkok-lib-Varadis Palace-13.756"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Phra Ratchawang Bowon Sathan Mongkhon",
+   "lat": 13.7579,
+   "lon": 100.4915,
+   "id": "bangkok-lib-Phra Ratchawang Bowon Sathan Mongkhon-13.758"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Wat Dibayavari Vihara",
+   "lat": 13.7461,
+   "lon": 100.4987,
+   "id": "bangkok-lib-Wat Dibayavari Vihara-13.746"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Khlong Chong Nonsi Public Park",
+   "lat": 13.7256,
+   "lon": 100.5284,
+   "id": "bangkok-lib-Khlong Chong Nonsi Public Park-13.726"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Dan Neramit",
+   "lat": 13.8203,
+   "lon": 100.5647,
+   "id": "bangkok-lib-Dan Neramit-13.820"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Constitution Defense Monument",
+   "lat": 13.8755,
+   "lon": 100.597,
+   "id": "bangkok-lib-Constitution Defense Monument-13.876"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Bang Khun Thian Museum",
+   "lat": 13.5277,
+   "lon": 100.4205,
+   "id": "bangkok-lib-Bang Khun Thian Museum-13.528"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Wat Kamphaeng Laeng",
+   "lat": 13.1056,
+   "lon": 99.9561,
+   "id": "bangkok-lib-Wat Kamphaeng Laeng-13.106"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Dib Bangkok",
+   "lat": 13.7122,
+   "lon": 100.5797,
+   "id": "bangkok-lib-Dib Bangkok-13.712"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Saha Chat monument",
+   "lat": 13.7493,
+   "lon": 100.4963,
+   "id": "bangkok-lib-Saha Chat monument-13.749"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Queen Sirikit Gallery",
+   "lat": 13.7567,
+   "lon": 100.505,
+   "id": "bangkok-lib-Queen Sirikit Gallery-13.757"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Thai Parliament Museum",
+   "lat": 13.7742,
+   "lon": 100.5126,
+   "id": "bangkok-lib-Thai Parliament Museum-13.774"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Baan Kudichin Museum",
+   "lat": 13.7394,
+   "lon": 100.493,
+   "id": "bangkok-lib-Baan Kudichin Museum-13.739"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "King Prajadhipok Museum",
+   "lat": 13.7561,
+   "lon": 100.5065,
+   "id": "bangkok-lib-King Prajadhipok Museum-13.756"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Silpa Bhirasri National Museum",
+   "lat": 13.7528,
+   "lon": 100.4908,
+   "id": "bangkok-lib-Silpa Bhirasri National Museum-13.753"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "National Memorial",
+   "lat": 13.9521,
+   "lon": 100.6211,
+   "id": "bangkok-lib-National Memorial-13.952"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Rommaninat Park",
+   "lat": 13.7488,
+   "lon": 100.503,
+   "id": "bangkok-lib-Rommaninat Park-13.749"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Wat San Chao Chet",
+   "lat": 13.7302,
+   "lon": 100.5172,
+   "id": "bangkok-lib-Wat San Chao Chet-13.730"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "St. Louis Church (Bangkok)",
+   "lat": 13.7195,
+   "lon": 100.5214,
+   "id": "bangkok-lib-St. Louis Church (Bangkok)-13.720"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Patpong Museum",
+   "lat": 13.7287,
+   "lon": 100.5322,
+   "id": "bangkok-lib-Patpong Museum-13.729"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Santichaiprakarn Park",
+   "lat": 13.7638,
+   "lon": 100.4961,
+   "id": "bangkok-lib-Santichaiprakarn Park-13.764"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Saranrom Park",
+   "lat": 13.7483,
+   "lon": 100.495,
+   "id": "bangkok-lib-Saranrom Park-13.748"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Golden Jubilee Museum of Agriculture",
+   "lat": 14.1189,
+   "lon": 100.6193,
+   "id": "bangkok-lib-Golden Jubilee Museum of Agriculture-14.119"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "14 October 1973 Memorial",
+   "lat": 13.7567,
+   "lon": 100.4994,
+   "id": "bangkok-lib-14 October 1973 Memorial-13.757"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Bangkok Doll Museum",
+   "lat": 13.7594,
+   "lon": 100.5468,
+   "id": "bangkok-lib-Bangkok Doll Museum-13.759"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "M.R. Kukrit's House",
+   "lat": 13.7203,
+   "lon": 100.533,
+   "id": "bangkok-lib-M.R. Kukrit's House-13.720"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "วัดบรมพุทธาราม",
+   "lat": 14.3477,
+   "lon": 100.5613,
+   "id": "bangkok-lib-วัดบรมพุทธาราม-14.348"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Kamthieng House Museum",
+   "lat": 13.7398,
+   "lon": 100.5616,
+   "id": "bangkok-lib-Kamthieng House Museum-13.740"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Royal Elephant National Museum",
+   "lat": 13.7738,
+   "lon": 100.5144,
+   "id": "bangkok-lib-Royal Elephant National Museum-13.774"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Rama VIII Park",
+   "lat": 13.7683,
+   "lon": 100.495,
+   "id": "bangkok-lib-Rama VIII Park-13.768"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Plai Nern Palace",
+   "lat": 13.7212,
+   "lon": 100.5537,
+   "id": "bangkok-lib-Plai Nern Palace-13.721"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Chao Mae Thapthim Shrine, Wang Burapha",
+   "lat": 13.7432,
+   "lon": 100.5013,
+   "id": "bangkok-lib-Chao Mae Thapthim Shrine, Wang Burapha-13.743"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Si Nakhon Khuean Khan Park and Botanical Garden",
+   "lat": 13.6975,
+   "lon": 100.565,
+   "id": "bangkok-lib-Si Nakhon Khuean Khan Park and Botanical Garden-13.697"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Samphran Elephant Ground & Zoo",
+   "lat": 13.7215,
+   "lon": 100.2552,
+   "id": "bangkok-lib-Samphran Elephant Ground & Zoo-13.722"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Hall of Railway Heritage",
+   "lat": 13.8111,
+   "lon": 100.5569,
+   "id": "bangkok-lib-Hall of Railway Heritage-13.811"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Thai Human Imagery Museum",
+   "lat": 13.7728,
+   "lon": 100.208,
+   "id": "bangkok-lib-Thai Human Imagery Museum-13.773"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "The First Presbyterian Church of Bangkok",
+   "lat": 13.7052,
+   "lon": 100.4941,
+   "id": "bangkok-lib-The First Presbyterian Church of Bangkok-13.705"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Chuvit Garden",
+   "lat": 13.7386,
+   "lon": 100.5571,
+   "id": "bangkok-lib-Chuvit Garden-13.739"
+  },
+  {
+   "city": "bangkok",
+   "cityName": "Bangkok",
+   "tier": "B",
+   "kind": "lib",
+   "n": "Bangkok Noi Museum",
+   "lat": 13.7627,
+   "lon": 100.4755,
+   "id": "bangkok-lib-Bangkok Noi Museum-13.763"
+  }
+ ]
+}

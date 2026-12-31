@@ -1,0 +1,306 @@
+{
+ "id": "ipoh-2",
+ "label": "Ipoh · lot 2/2",
+ "items": [
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Gopeng Museum - Heritage House",
+   "lat": 4.4741,
+   "lon": 101.1676,
+   "id": "ipoh-lib-Gopeng Museum - Heritage House-4.474"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Paip Besar Gopeng",
+   "lat": 4.4683,
+   "lon": 101.1645,
+   "id": "ipoh-lib-Paip Besar Gopeng-4.468"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Kek Lok Seah Monument",
+   "lat": 4.5799,
+   "lon": 101.0775,
+   "id": "ipoh-lib-Kek Lok Seah Monument-4.580"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Air Terjun Balak",
+   "lat": 4.6524,
+   "lon": 101.2665,
+   "id": "ipoh-lib-Air Terjun Balak-4.652"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Air Terjun Ulu Kenas",
+   "lat": 4.6847,
+   "lon": 100.8743,
+   "id": "ipoh-lib-Air Terjun Ulu Kenas-4.685"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Tea Museum",
+   "lat": 4.5964,
+   "lon": 101.0791,
+   "id": "ipoh-lib-Tea Museum-4.596"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Ipoh World",
+   "lat": 4.5962,
+   "lon": 101.0791,
+   "id": "ipoh-lib-Ipoh World-4.596"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Small Pool follow the track at the water 2 hours to the top",
+   "lat": 4.7098,
+   "lon": 101.0689,
+   "id": "ipoh-lib-Small Pool follow the track at the water 2 hours to the top-4.710"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Miniature wonders",
+   "lat": 4.5958,
+   "lon": 101.0783,
+   "id": "ipoh-lib-Miniature wonders-4.596"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "二奶巷寓所博物館",
+   "lat": 4.598,
+   "lon": 101.0785,
+   "id": "ipoh-lib-二奶巷寓所博物館-4.598"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Kledang Viewing Platform",
+   "lat": 4.5817,
+   "lon": 101.0244,
+   "id": "ipoh-lib-Kledang Viewing Platform-4.582"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Buntong Falls",
+   "lat": 4.5963,
+   "lon": 101.0373,
+   "id": "ipoh-lib-Buntong Falls-4.596"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Lata Ulu Chepor",
+   "lat": 4.7098,
+   "lon": 101.069,
+   "id": "ipoh-lib-Lata Ulu Chepor-4.710"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Istana Kinta",
+   "lat": 4.5882,
+   "lon": 101.0998,
+   "id": "ipoh-lib-Istana Kinta-4.588"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Perak Hydro Building (#17)",
+   "lat": 4.5974,
+   "lon": 101.076,
+   "id": "ipoh-lib-Perak Hydro Building (#17)-4.597"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Chung Thye Pin Building (#12)",
+   "lat": 4.5967,
+   "lon": 101.0773,
+   "id": "ipoh-lib-Chung Thye Pin Building (#12)-4.597"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "S.P.H De Silva Building (#11)",
+   "lat": 4.597,
+   "lon": 101.0773,
+   "id": "ipoh-lib-S.P.H De Silva Building (#11)-4.597"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Mikasa Photo Shop (#20)",
+   "lat": 4.5965,
+   "lon": 101.0773,
+   "id": "ipoh-lib-Mikasa Photo Shop (#20)-4.596"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Straights Trading Building (#13)",
+   "lat": 4.597,
+   "lon": 101.0766,
+   "id": "ipoh-lib-Straights Trading Building (#13)-4.597"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Han Chin Pet Soo (#23)",
+   "lat": 4.5963,
+   "lon": 101.079,
+   "id": "ipoh-lib-Han Chin Pet Soo (#23)-4.596"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Perak Ku Kong Chow Association (#22)",
+   "lat": 4.5966,
+   "lon": 101.0787,
+   "id": "ipoh-lib-Perak Ku Kong Chow Association (#22)-4.597"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "C",
+   "kind": "lib",
+   "n": "IPOH Sign",
+   "lat": 4.4774,
+   "lon": 101.1734,
+   "id": "ipoh-lib-IPOH Sign-4.477"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "step",
+   "kind": "step",
+   "n": "Terminal bus d’Ipoh (Meru Raya, ex-Amanjaya)",
+   "lat": 4.66967,
+   "lon": 101.0734,
+   "id": "ipoh-step-Terminal bus d’Ipoh (Meru Raya, ex-Amanjaya)-4.670"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "step",
+   "kind": "step",
+   "n": "Hôtel · The Great Hotel (Ipoh)",
+   "lat": 4.630237,
+   "lon": 101.0844538,
+   "id": "ipoh-step-Hôtel · The Great Hotel (Ipoh)-4.630"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "step",
+   "kind": "step",
+   "n": "Concubine Lane · café blanc · déjeuner",
+   "lat": 4.5958,
+   "lon": 101.0775,
+   "id": "ipoh-step-Concubine Lane · café blanc · déjeuner-4.596"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "step",
+   "kind": "step",
+   "n": "Sam Poh Tong",
+   "lat": 4.5637,
+   "lon": 101.1154,
+   "id": "ipoh-step-Sam Poh Tong-4.564"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "step",
+   "kind": "step",
+   "n": "Kek Lok Tong (grotte-temple)",
+   "lat": 4.57,
+   "lon": 101.119,
+   "id": "ipoh-step-Kek Lok Tong (grotte-temple)-4.570"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "step",
+   "kind": "step",
+   "n": "Dîner de rue · Ipoh",
+   "lat": 4.596,
+   "lon": 101.08,
+   "id": "ipoh-step-Dîner de rue · Ipoh-4.596"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "step",
+   "kind": "step",
+   "n": "Hôtel · The Great Hotel (retour)",
+   "lat": 4.630237,
+   "lon": 101.0844538,
+   "id": "ipoh-step-Hôtel · The Great Hotel (retour)-4.630"
+  },
+  {
+   "city": "ipoh",
+   "cityName": "Ipoh",
+   "tier": "step",
+   "kind": "step",
+   "n": "Terminal Amanjaya (Meru Raya) · bus 9:15",
+   "lat": 4.66967,
+   "lon": 101.0734,
+   "id": "ipoh-step-Terminal Amanjaya (Meru Raya) · bus 9:15-4.670"
+  }
+ ]
+}

@@ -1,0 +1,596 @@
+{
+ "id": "kl-3",
+ "label": "Kuala Lumpur · lot 3/3",
+ "items": [
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Herbarium",
+   "lat": 3.1468,
+   "lon": 101.6869,
+   "id": "kl-lib-Herbarium-3.147"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Bukit Besi Alam Damai Cheras",
+   "lat": 3.0712,
+   "lon": 101.7309,
+   "id": "kl-lib-Bukit Besi Alam Damai Cheras-3.071"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Taksu Gallery",
+   "lat": 3.1721,
+   "lon": 101.7327,
+   "id": "kl-lib-Taksu Gallery-3.172"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Malaysia Chocolate Museum",
+   "lat": 3.1557,
+   "lon": 101.569,
+   "id": "kl-lib-Malaysia Chocolate Museum-3.156"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Air Terjun Serendah",
+   "lat": 3.3666,
+   "lon": 101.6378,
+   "id": "kl-lib-Air Terjun Serendah-3.367"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "陈嘉庚纪念碑",
+   "lat": 2.8298,
+   "lon": 101.704,
+   "id": "kl-lib-陈嘉庚纪念碑-2.830"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Upper Sungai Tua Waterfall",
+   "lat": 3.3316,
+   "lon": 101.7016,
+   "id": "kl-lib-Upper Sungai Tua Waterfall-3.332"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Lower Sungai Tua Waterfall",
+   "lat": 3.3315,
+   "lon": 101.7018,
+   "id": "kl-lib-Lower Sungai Tua Waterfall-3.332"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Batu Kapal Falls",
+   "lat": 3.3472,
+   "lon": 101.72,
+   "id": "kl-lib-Batu Kapal Falls-3.347"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Pisang Falls",
+   "lat": 3.3172,
+   "lon": 101.7326,
+   "id": "kl-lib-Pisang Falls-3.317"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Batu Asah Falls 2",
+   "lat": 3.2219,
+   "lon": 101.7928,
+   "id": "kl-lib-Batu Asah Falls 2-3.222"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Batu Asah Falls 6",
+   "lat": 3.2215,
+   "lon": 101.7934,
+   "id": "kl-lib-Batu Asah Falls 6-3.221"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Commonwealth Games 1998 Statue",
+   "lat": 2.8334,
+   "lon": 101.6612,
+   "id": "kl-lib-Commonwealth Games 1998 Statue-2.833"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Old Field Station",
+   "lat": 3.3242,
+   "lon": 101.7502,
+   "id": "kl-lib-Old Field Station-3.324"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Station 1",
+   "lat": 3.0885,
+   "lon": 101.7713,
+   "id": "kl-lib-Station 1-3.088"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Gold Station",
+   "lat": 3.0949,
+   "lon": 101.7708,
+   "id": "kl-lib-Gold Station-3.095"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Kuala Lumpur Cenotaph",
+   "lat": 3.15,
+   "lon": 101.6838,
+   "id": "kl-lib-Kuala Lumpur Cenotaph-3.150"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Station 2",
+   "lat": 3.0902,
+   "lon": 101.7717,
+   "id": "kl-lib-Station 2-3.090"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Centipede Hill",
+   "lat": 2.8166,
+   "lon": 101.7665,
+   "id": "kl-lib-Centipede Hill-2.817"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Station 3b",
+   "lat": 3.0964,
+   "lon": 101.7727,
+   "id": "kl-lib-Station 3b-3.096"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Petronas Towers Viewpoint #1",
+   "lat": 3.1589,
+   "lon": 101.7109,
+   "id": "kl-lib-Petronas Towers Viewpoint #1-3.159"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Viewpoint of KL TV Tower between 2 buildings",
+   "lat": 3.1401,
+   "lon": 101.7054,
+   "id": "kl-lib-Viewpoint of KL TV Tower between 2 buildings-3.140"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Kiara Waterfall",
+   "lat": 3.154,
+   "lon": 101.64,
+   "id": "kl-lib-Kiara Waterfall-3.154"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Malaysia Cartoon & Comic House",
+   "lat": 3.1468,
+   "lon": 101.6867,
+   "id": "kl-lib-Malaysia Cartoon & Comic House-3.147"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "双溪威新村 Kg. Baru Sg. Way",
+   "lat": 3.0871,
+   "lon": 101.6235,
+   "id": "kl-lib-双溪威新村 Kg. Baru Sg. Way-3.087"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Aveling Steam Roller",
+   "lat": 3.1511,
+   "lon": 101.6939,
+   "id": "kl-lib-Aveling Steam Roller-3.151"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Memorial Tun Hussein Onn",
+   "lat": 3.1557,
+   "lon": 101.6909,
+   "id": "kl-lib-Memorial Tun Hussein Onn-3.156"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Memorial Negarawan",
+   "lat": 3.1551,
+   "lon": 101.6912,
+   "id": "kl-lib-Memorial Negarawan-3.155"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Ketumbar Hill KL viewpoint",
+   "lat": 3.0991,
+   "lon": 101.7517,
+   "id": "kl-lib-Ketumbar Hill KL viewpoint-3.099"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Teratak Kasih Cascade 2",
+   "lat": 3.2593,
+   "lon": 101.6374,
+   "id": "kl-lib-Teratak Kasih Cascade 2-3.259"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Mutiara Damansara view from hill",
+   "lat": 3.1592,
+   "lon": 101.6338,
+   "id": "kl-lib-Mutiara Damansara view from hill-3.159"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Kuala Lumpur viewpoint",
+   "lat": 3.1657,
+   "lon": 101.6396,
+   "id": "kl-lib-Kuala Lumpur viewpoint-3.166"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Stream view",
+   "lat": 3.1611,
+   "lon": 101.6348,
+   "id": "kl-lib-Stream view-3.161"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Starbuczs Swing",
+   "lat": 3.1615,
+   "lon": 101.6355,
+   "id": "kl-lib-Starbuczs Swing-3.162"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Memorial Lim Lian Geok",
+   "lat": 3.137,
+   "lon": 101.7012,
+   "id": "kl-lib-Memorial Lim Lian Geok-3.137"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Historical Museum of Traditional Chinese Medicine in Malaysi",
+   "lat": 3.1433,
+   "lon": 101.7,
+   "id": "kl-lib-Historical Museum of Traditional Chinese Medicine in Malaysi-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Pusat Warisan Kajang",
+   "lat": 2.9919,
+   "lon": 101.7867,
+   "id": "kl-lib-Pusat Warisan Kajang-2.992"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "C",
+   "kind": "lib",
+   "n": "Prisms by Axiata",
+   "lat": 3.0534,
+   "lon": 101.6927,
+   "id": "kl-lib-Prisms by Axiata-3.053"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Parking de l’aéroport de Perth · Long Term L",
+   "lat": -31.9445,
+   "lon": 115.967,
+   "id": "kl-step-Parking de l’aéroport de Perth · Long Term L--31.945"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Aéroport de Perth (PER) · T1",
+   "lat": -31.9403,
+   "lon": 115.9669,
+   "id": "kl-step-Aéroport de Perth (PER) · T1--31.940"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Aéroport KLIA2 (T2)",
+   "lat": 2.7395,
+   "lon": 101.687,
+   "id": "kl-step-Aéroport KLIA2 (T2)-2.740"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Hôtel · Upstairs Downstairs (dépôt des bagages)",
+   "lat": 3.1434508,
+   "lon": 101.72843,
+   "id": "kl-step-Hôtel · Upstairs Downstairs (dépôt des bagages)-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Déjeuner Kampung Pandan / Maluri",
+   "lat": 3.1434508,
+   "lon": 101.72843,
+   "id": "kl-step-Déjeuner Kampung Pandan / Maluri-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Hôtel · Upstairs Downstairs (check-in, douche, sieste)",
+   "lat": 3.1434508,
+   "lon": 101.72843,
+   "id": "kl-step-Hôtel · Upstairs Downstairs (check-in, douche, sieste)-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Bukit Bintang · balade",
+   "lat": 3.1466,
+   "lon": 101.7106,
+   "id": "kl-step-Bukit Bintang · balade-3.147"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Jalan Alor · dîner de rue",
+   "lat": 3.1458,
+   "lon": 101.7087,
+   "id": "kl-step-Jalan Alor · dîner de rue-3.146"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "KLCC Park · Petronas de nuit",
+   "lat": 3.1579,
+   "lon": 101.7117,
+   "id": "kl-step-KLCC Park · Petronas de nuit-3.158"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Retour à l’hôtel (Kampung Pandan)",
+   "lat": 3.1434508,
+   "lon": 101.72843,
+   "id": "kl-step-Retour à l’hôtel (Kampung Pandan)-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Hôtel · Upstairs Downstairs",
+   "lat": 3.1434508,
+   "lon": 101.72843,
+   "id": "kl-step-Hôtel · Upstairs Downstairs-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Dataran Merdeka",
+   "lat": 3.1488,
+   "lon": 101.6935,
+   "id": "kl-step-Dataran Merdeka-3.149"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Masjid Jamek",
+   "lat": 3.1494,
+   "lon": 101.696,
+   "id": "kl-step-Masjid Jamek-3.149"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Sri Mahamariamman Temple",
+   "lat": 3.1433851,
+   "lon": 101.6964976,
+   "id": "kl-step-Sri Mahamariamman Temple-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Déjeuner + Central Market / Petaling Street",
+   "lat": 3.1445,
+   "lon": 101.6962,
+   "id": "kl-step-Déjeuner + Central Market / Petaling Street-3.144"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Hôtel · pause et repos",
+   "lat": 3.1434508,
+   "lon": 101.72843,
+   "id": "kl-step-Hôtel · pause et repos-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Dîner Kampung Pandan / Maluri",
+   "lat": 3.1434508,
+   "lon": 101.72843,
+   "id": "kl-step-Dîner Kampung Pandan / Maluri-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Hôtel · préparatifs bus et coucher",
+   "lat": 3.1434508,
+   "lon": 101.72843,
+   "id": "kl-step-Hôtel · préparatifs bus et coucher-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Hôtel · Upstairs Downstairs CoLiving Kampung Pandan",
+   "lat": 3.1434508,
+   "lon": 101.72843,
+   "id": "kl-step-Hôtel · Upstairs Downstairs CoLiving Kampung Pandan-3.143"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Terminal TBS · bus 08:15",
+   "lat": 3.0775,
+   "lon": 101.7129,
+   "id": "kl-step-Terminal TBS · bus 08:15-3.078"
+  },
+  {
+   "city": "kl",
+   "cityName": "Kuala Lumpur",
+   "tier": "step",
+   "kind": "step",
+   "n": "Perth (PER)",
+   "lat": -31.9403,
+   "lon": 115.9669,
+   "id": "kl-step-Perth (PER)--31.940"
+  }
+ ]
+}
