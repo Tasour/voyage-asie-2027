@@ -153,5 +153,13 @@ out.forEach(o=>{o.pourquoi=o.statut==='doublon'?'Déjà prévu dans l’itinéra
 const summary={total:out.length,tiers:{S:0,A:0,B:0,C:0,D:0},statuts:{},villes:{}};out.forEach(o=>{summary.tiers[o.tier]++;summary.statuts[o.statut]=(summary.statuts[o.statut]||0)+1;summary.villes[o.ville]=(summary.villes[o.ville]||0)+1});
 fs.writeFileSync(path.join(HERE,'ggy.json'),JSON.stringify({genere:'2026-12-31',source:'Liste GetYourGuide fournie (résultats Asie du Sud-Est, 2 adultes, 3–28 janv. 2027)',activites:out,summary},null,1));
 fs.writeFileSync(path.join(HERE,'benchmark.json'),JSON.stringify({summary,par_tier:Object.fromEntries(['S','A','B','C','D'].map(t=>[t,out.filter(o=>o.tier===t).map(o=>({titre:o.titre,ville:o.ville,score:o.score,prix_pour_2_aud:o.prix_pour_2_aud,statut:o.statut}))])),D:out.filter(o=>o.tier==='D')},null,1));
-fs.writeFileSync(path.join(SRC,'d_activites.js'),'/* Généré par projet/activites/build-activities.mjs */\nwindow.ACTIVITES='+JSON.stringify(out)+';\nwindow.ACTIVITES_SUMMARY='+JSON.stringify(summary)+';\n');
+const actDays=[
+ {day:18,id:'ggy-062',t:'05:00',role:'Option guidée',slotNote:'À la place du circuit autonome du matin, lever du soleil inclus. 21 A$/pers, 9 h.'},
+ {day:20,id:'ggy-064',t:'15:00',role:'Choix',slotNote:'À la place du retour hôtel et du dîner libre : village flottant en bateau, fin vers 20:00. 28 A$/pers, 5 h.'},
+ {day:22,id:'ggy-071',t:'08:15',role:'Option guidée',slotNote:'Même créneau que Tuol Sleng + Choeung Ek en autonomie : visite guidée 4 h, 30 A$/pers.'},
+ {day:22,id:'ggy-073',t:'17:00',role:'Option soirée',slotNote:'Après le marché central, avant le dîner libre : croisière coucher du soleil 1 h 30, 13 A$/pers.'},
+ {day:25,id:'ggy-074',t:'08:00',role:'Choix journée',slotNote:'Alternative journée complète guidée Kampot/Kep (8 h, 36 A$/pers) : remplace le programme J25.'},
+ {day:25,id:'ggy-075',t:'08:30',role:'Choix matinée',slotNote:'Ferme de poivre, marais salants, lac et grotte (4 h, 25 A$/pers) : empiète sur Kep 11:30, à choisir.'}
+];
+fs.writeFileSync(path.join(SRC,'d_activites.js'),'/* Généré par projet/activites/build-activities.mjs */\nwindow.ACTIVITES='+JSON.stringify(out)+';\nwindow.ACTIVITES_SUMMARY='+JSON.stringify(summary)+';\nwindow.ACT_DAY='+JSON.stringify(actDays)+';\n');
 console.log(summary);

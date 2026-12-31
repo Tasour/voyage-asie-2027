@@ -271,3 +271,6 @@ ul.k.reslist li a{word-break:keep-all}
 details.citybox>summary{font-size:.95rem}
 details.citybox .m{font-size:.8rem}
 @media(max-width:899px){#pc{line-height:1.45}}
+.lst.act{border-left:4px solid #eab308;background:#fffdf3}
+body.hc .lst.act{background:#111}
+.lst.act .lst-nm{font-size:.84rem}
