@@ -274,3 +274,6 @@ details.citybox .m{font-size:.8rem}
 .lst.act{border-left:4px solid #eab308;background:#fffdf3}
 body.hc .lst.act{background:#111}
 .lst.act .lst-nm{font-size:.84rem}
+.lst.act.opt{border-left-color:#60a5fa;background:#f5f9ff}
+body.hc .lst.act.opt{background:#111}
+details.actopt>summary{color:#1d4ed8}
