@@ -390,3 +390,9 @@ html,body{height:100%;height:100dvh}
 .wp-gallery figure{max-width:100%}
 .wp-gallery img{max-width:100%}
 .wpt td:last-child,.wpt th:last-child{white-space:normal!important}
+/* ===== Navigation humaine ===== */
+.daypick{display:block;max-width:100%;margin:5px 0 3px;font-size:.82rem;padding:5px 8px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+.todaybtn{width:44px;height:44px;border-radius:10px;border:1px solid var(--ac);background:var(--card);color:var(--ac);font-size:17px}
+.lst{cursor:pointer}
+.lst .tdrow summary{cursor:pointer}
+@media(max-width:899px){.daypick{font-size:16px!important;min-height:44px}.todaybtn{width:44px;height:44px}}
